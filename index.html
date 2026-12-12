@@ -1198,7 +1198,7 @@ if(window.speechSynthesis){pickVoice();try{speechSynthesis.addEventListener('voi
 let AUD=null,AUDS=new Set();fetch('audio/index.json').then(r=>r.ok?r.json():[]).then(a=>{AUDS=new Set(a)}).catch(()=>{});
 function hush(){try{speechSynthesis.cancel()}catch{}if(AUD){AUD.pause();AUD=null}}
 function say(t,key){t=String(t).replace(/^\(.*?\)\s*/,'');return new Promise(res=>{let done=false;const f=()=>{if(!done){done=true;res()}};
-  if(key&&AUDS.has(key)){AUD=new Audio('audio/'+key+'.m4a');AUD.onended=AUD.onerror=f;AUD.play().catch(f);return}
+  if(key&&AUDS.has(key)){AUD=new Audio('audio/'+key+'.mp4');AUD.onended=AUD.onerror=f;AUD.play().catch(f);return}
   if(!window.speechSynthesis||!VV||!t)return res();
   const u=new SpeechSynthesisUtterance(t),v=voiceFor(cur?.s?.g);u.voice=v;u.lang=v.lang;u.rate=natural()?1:.92;u.pitch=cur?.s?.g==='m'?.9:1;
   u.onend=u.onerror=f;setTimeout(f,3000+t.length*120);speechSynthesis.speak(u)})}
