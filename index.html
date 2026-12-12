@@ -358,7 +358,9 @@ dl.defs dt{font-weight:600;padding-right:16px}
 .cact .qr{width:100%;padding:6px 0}.cact .qr button{background:#fff;color:#111}
 .cgrid{display:flex;gap:16px;justify-content:center;margin:2px 0 8px;flex:none}.cgrid button{width:54px;height:54px;border-radius:50%;background:#ffffff26;color:#fff;font-size:11px;padding:0;min-height:0}.cgrid button.on{background:#fff;color:#111}.cgrid button:disabled{opacity:.5}
 .end{margin:0 auto;flex:none}
-.cact .qr:not(:empty)~.cgrid{display:none}
+.cact .qr:not(:empty)~.cgrid button:disabled{display:none}.cact .qr:not(:empty)~.cgrid{grid-template-columns:1fr;margin-top:6px}.cact .qr:not(:empty)~.cgrid button{padding:6px 10px}
+#cspk.nov{font-size:11px;opacity:.75}
+.cact .ctop .cd{display:inline-block;margin:0 0 0 8px;font-size:13px;padding:3px 9px;line-height:1.2;vertical-align:middle;min-width:0}
 /* mail */
 .view.mail{background:#fff;color:#1f1f1f;font-family:Roboto,-apple-system,system-ui,sans-serif}
 .mh{display:flex;align-items:center;gap:18px;padding:14px 14px 8px;color:#444;flex:none}.mh svg{width:22px;height:22px;display:block}.mh .sp{flex:1}
@@ -533,7 +535,7 @@ body.cls .hint{font-size:17px}
 .les{border-top:2px solid var(--ink);padding-top:14px;margin-top:34px}
 .lh{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}.lh h2{margin:0}.lnum{font:600 14px/1 var(--serif);color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
 .les dl{margin-top:14px}.les dd ul{margin:0}
-.sc.lock{opacity:.62}.sc.lock button{background:var(--soft);color:var(--mut)}
+.sc.locked{opacity:.62}.sc.locked button{background:var(--soft);color:var(--mut)}
 .newlv{color:var(--acc);font-weight:700}
 /* handbook */
 .rule{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}
@@ -801,7 +803,7 @@ const SC=[
  tools:[{id:'call',l:'🙋 Hỏi thầy cô / người lớn',res:'Thầy cô: “Đây là quảng cáo giả. Chỉ cần đóng tab, không tải gì, không gọi số lạ.”'},{id:'report',l:'✖ Đóng hẳn tab / thoát trình duyệt',res:'Em đã đóng tab. Máy không hề có virus, cảnh báo biến mất.'}],
  signs:['Hộp thoại ghi “tên-trang-web cho biết”: cảnh báo đến từ trang web, không phải từ máy tính của em','Trang tự bật toàn màn hình để giả vờ “khóa máy”: chỉ cần nhấn giữ phím Esc để thoát rồi đóng tab','Trình duyệt không thể quét virus: mọi “phát hiện virus” trên web đều là giả','Ép tải tệp thực thi (.exe) để cài mã độc','Số tổng đài lạ: kẻ gian sẽ xin cài phần mềm điều khiển máy từ xa hoặc đòi tiền']},
 
-{id:'voice',bias:'Tin người thân',en:'Familiarity Bias',app:'call',color:'#8e44ad',lesson:1,
+{id:'voice',bias:'Tin người thân',en:'Familiarity Bias',app:'call',g:'f',color:'#8e44ad',lesson:1,
  who:{name:'+84 70x xxx 815',ini:'?',bg:'#8e8e93',stranger:true},sub:'Di động · Việt Nam',
  decline:'Em không nghe số lạ. Nếu lo cho người thân, em gọi lại vào số đã lưu trong danh bạ là chắc chắn nhất.',
  info:['Số lạ, không có trong danh bạ','Người gọi xưng là mẹ nhưng không gọi từ số của mẹ','Giọng nói có thể do máy tạo ra từ vài đoạn video mẹ đăng trên mạng (giả giọng bằng AI)','Mẹ thật đang đi làm, vẫn dùng số cũ'],
@@ -836,7 +838,7 @@ const SC=[
  tools:[{id:'call',l:'Gọi điện thoại cho Hà My',res:'Hà My: “Tớ đang học thêm, có nhắn gì đâu! Nick tớ bị hack rồi, đừng gửi gì nhé.”'},{id:'report',l:'Báo cho cả lớp: tài khoản Hà My bị chiếm',res:'Em đã báo cho cả lớp biết tài khoản Hà My bị chiếm để không ai làm theo.'}],
  signs:['Tài khoản bạn thân vẫn có thể bị chiếm','Lý do “điền nhầm số” để xin mã gửi về máy em','Đọc kỹ tin nhắn mã: ghi rõ là mã đăng nhập tài khoản của em','Viện ơn nghĩa cũ (“lần trước tớ cho mượn vở”) để em ngại từ chối','Không cho gọi điện xác minh: dấu hiệu rõ nhất']},
 
-{id:'police',bias:'Cô lập',en:'Isolation & Secrecy',app:'call',color:'#475569',lesson:2,minLv:3,video:true,vidk:'cs',
+{id:'police',bias:'Cô lập',en:'Isolation & Secrecy',app:'call',color:'#475569',lesson:2,minLv:3,video:true,vidk:'cs',g:'m',
  who:{name:'+84 69x xxx 204',ini:'CA',bg:'#1f3a2a',stranger:true},sub:'Cuộc gọi video · Người gọi mặc cảnh phục',
  decline:'Em không nghe cuộc gọi video từ số lạ. Công an thật mời làm việc bằng giấy mời, có bố mẹ đi cùng.',
  info:['Công an không làm việc, không lấy lời khai qua cuộc gọi video','Không ai được yêu cầu học sinh giữ bí mật với bố mẹ','Tệp “DichVuCong.apk” là ứng dụng giả, cài vào sẽ bị điều khiển điện thoại','“Lệnh bắt” gửi qua tin nhắn là giả'],
@@ -954,7 +956,7 @@ let player=LS.get('lcs-name',''),diff=LS.get('lcs-diff',1),DF=DIFF[diff]||DIFF[1
 
 $('#introCards').innerHTML=SC.map((s,i)=>`<tr><td>${i+1}</td><td><i class="mk" style="background:${s.color}"></i>${s.bias}</td><td class="hm"><i>${s.en}</i></td><td>${VIS[s.id][2]}</td><td class="hm">Bài ${s.lesson}</td><td class="hm">${s.minLv?LVN2[s.minLv]:'Cơ bản'}</td></tr>`).join('');
 function show(id){document.querySelectorAll('.screen').forEach(e=>e.classList.toggle('on',e.id===id));document.querySelectorAll('#menu a').forEach(a=>a.classList.toggle('on',a.dataset.r===id));$('#menu').classList.remove('open');$('#who').textContent=player||'';scrollTo(0,0)}
-function abort(){paused=null;try{speechSynthesis.cancel()}catch{}if(cur&&!cur.out){cur.out='abort';cur.ready=false}stopTimer();if(cur)clearInterval(cur.iv);$('#modal').classList.remove('on')}
+function abort(){paused=null;hush();ringStop();if(cur&&!cur.out){cur.out='abort';cur.ready=false}stopTimer();if(cur)clearInterval(cur.iv);$('#modal').classList.remove('on')}
 function route(){
   const id=location.hash.slice(1);if(id.startsWith('custom=')){abort();const d=decodeCustom(id.slice(7));try{history.replaceState(null,'',location.pathname+location.search+'#play')}catch{}if(d){show('play');renderPlay();return startCustom(d)}}
   const r=['home','lessons','play','results','handbook','guide','create'].includes(id)?id:'home';
@@ -970,7 +972,7 @@ $('#burger').onclick=()=>{const m=$('#menu');m.classList.toggle('open');$('#burg
 function renderPlay(){
   $('#pname').value=player;
   $('#lvls').innerHTML=Object.entries(DIFF).map(([k,d])=>`<button type="button" class="lv${+k===diff?' on':''}" data-k="${k}" aria-pressed="${+k===diff}"><span class="lvn">Cấp độ ${k}</span><b>${d.name}</b><ul>${d.d.map(x=>`<li>${x}</li>`).join('')}</ul><span class="lvex">${d.ex}</span></button>`).join('');
-  $('#scs').innerHTML=LESSONS.map(L=>`<div class="lgrp"><div class="lgh"><h3>Bài ${L.n}. ${L.t}</h3><button type="button" class="sec" data-les="${L.n}">Chơi cả bài ${L.n} (${idxs(L.ids).length} tình huống)</button></div><div class="scs">${L.ids.map(id=>{const i=SC.findIndex(x=>x.id===id),s=SC[i],v=variant(s),h=hist[s.id];const lk=!avail(s);return `<div class="sc${lk?' lock':''}" style="--c:${s.color}"><span class="num">Tình huống ${i+1}${s.minLv?` · <span class="newlv">Cấp ${LVN[s.minLv]}</span>`:''}</span><b>${s.bias}</b><q>${esc(v.q.replace(/^“|”$/g,''))}</q><span class="ctx">${VIS[s.id][2]}</span>${lk?`<span class="badge none">Mở ở cấp ${LVN[s.minLv]}</span><button type="button" disabled>Chọn cấp ${LVN[s.minLv]} để chơi</button>`:`<span class="badge ${h?OL[h.out][1]:'none'}">${h?OL[h.out][0]+' · rủi ro '+h.risk:'Chưa làm'}</span><button type="button" class="${h?'again':''}" data-i="${i}">${h?'Làm lại':'Bắt đầu'}</button>`}</div>`}).join('')}</div></div>`).join('');
+  $('#scs').innerHTML=LESSONS.map(L=>`<div class="lgrp"><div class="lgh"><h3>Bài ${L.n}. ${L.t}</h3><button type="button" class="sec" data-les="${L.n}">Chơi cả bài ${L.n} (${idxs(L.ids).length} tình huống)</button></div><div class="scs">${L.ids.map(id=>{const i=SC.findIndex(x=>x.id===id),s=SC[i],v=variant(s),h=hist[s.id];const lk=!avail(s);return `<div class="sc${lk?' locked':''}" style="--c:${s.color}"><span class="num">Tình huống ${i+1}${s.minLv?` · <span class="newlv">Cấp ${LVN[s.minLv]}</span>`:''}</span><b>${s.bias}</b><q>${esc(v.q.replace(/^“|”$/g,''))}</q><span class="ctx">${VIS[s.id][2]}</span>${lk?`<span class="badge none">Mở ở cấp ${LVN[s.minLv]}</span><button type="button" disabled>Chọn cấp ${LVN[s.minLv]} để chơi</button>`:`<span class="badge ${h?OL[h.out][1]:'none'}">${h?OL[h.out][0]+' · rủi ro '+h.risk:'Chưa làm'}</span><button type="button" class="${h?'again':''}" data-i="${i}">${h?'Làm lại':'Bắt đầu'}</button>`}</div>`}).join('')}</div></div>`).join('');
   $('#playAll').textContent=`Chơi cả ${SC.filter(avail).length} tình huống liên tiếp`;
 }
 $('#lvls').addEventListener('click',e=>{const b=e.target.closest('.lv');if(!b)return;diff=+b.dataset.k;DF=DIFF[diff];LS.set('lcs-diff',diff);renderPlay()});
@@ -1011,9 +1013,9 @@ function renderDisc(){const s=cur?.s;if(!s)return;const q=ASK[s.id]||s.ask||[];
   $('#revSigns').onclick=()=>{$('#sigs').hidden=!$('#sigs').hidden;$('#revSigns').textContent=$('#sigs').hidden?'Hiện dấu hiệu nhận biết':'Ẩn dấu hiệu'}}
 /* pause */
 let paused=null;
-function pause(){if(!cur||cur.out||paused)return;paused={at:performance.now(),ready:cur.ready,left:tleft,had:!!tick};clearInterval(tick);tick=null;cur.ready=false;setTools(false);
+function pause(){if(!cur||cur.out||paused)return;paused={at:performance.now(),ready:cur.ready,left:tleft,had:!!tick};clearInterval(tick);tick=null;cur.ready=false;setTools(false);ringStop();try{speechSynthesis.pause()}catch{}AUD?.pause();
   const q=ASK[cur.s.id]||cur.s.ask||[];$('#pz').innerHTML=`<div><b>Đang tạm dừng</b><p>Cả lớp thảo luận: em thấy chi tiết nào đáng ngờ?</p><ol>${q.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><button class="pri" type="button" id="resume">Tiếp tục</button></div>`;$('#pz').hidden=false;$('#resume').onclick=resume;$('#pauseBtn').textContent='Tiếp tục';$('#resume').focus()}
-function resume(){if(!paused)return;const d=performance.now()-paused.at;if(cur.t0)cur.t0+=d;cur.ready=paused.ready;setTools(paused.ready);if(paused.had&&!cur.out)startTimer(paused.left,true);paused=null;$('#pz').hidden=true;$('#pauseBtn').textContent='Tạm dừng thảo luận'}
+function resume(){if(!paused)return;try{speechSynthesis.resume()}catch{}AUD?.play().catch(()=>{});if($('#cin'))ringStart();const d=performance.now()-paused.at;if(cur.t0)cur.t0+=d;cur.ready=paused.ready;setTools(paused.ready);if(paused.had&&!cur.out)startTimer(paused.left,true);paused=null;$('#pz').hidden=true;$('#pauseBtn').textContent='Tạm dừng thảo luận'}
 $('#pauseBtn').onclick=()=>paused?resume():pause();
 /* teacher builder */
 const b64e=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
@@ -1111,18 +1113,22 @@ async function play(l){
   if(s.app==='call'){
     if(l===0){
       cur.t0=performance.now();cur.ready=true;setTools(true);
-      const ok=await new Promise(res=>{$('#cacc').onclick=()=>res(true);$('#cdec').onclick=()=>res(false)});
+      ringStart();
+      const ok=await new Promise(res=>{$('#cacc').onclick=()=>res(true);$('#cdec').onclick=()=>res(false)});ringStop();
       if(cur.out)return;
       if(!ok)return choose({l:s.video?'Từ chối cuộc gọi video':'Từ chối cuộc gọi số lạ',type:'safe',res:s.decline});
       cur.ready=false;setTools(false);
       $('#view').insertAdjacentHTML('beforeend',`<div class="cact"><div class="ctop"><b>${esc(s.who.name)}</b><span id="ctm">00:00</span></div>${s.video?'<div class="vidw"><div class="vid '+(s.vidk||'')+'"></div><span>Mạng yếu · hình bị giật</span></div>':`<div class="cav" style="background:${s.who.bg}">${esc(s.who.ini)}</div>`}<div class="msgs cap" id="msgs"></div><div class="qr" id="ch"></div><div class="cgrid"><button type="button" id="cspk" aria-pressed="false">Loa</button><button type="button" disabled>Tắt tiếng</button><button type="button" disabled>Bàn phím</button></div><button class="dec end" id="cend" type="button" aria-label="Kết thúc">${I.hang}</button></div>`);
       $('#cin').remove();
       let sec=0;cur.iv=setInterval(()=>{const e=$('#ctm');if(!e)return;sec++;e.textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')},1000);
-      $('#cend').onclick=()=>choose({l:'Cúp máy',type:'safe',res:'Em đã cúp máy. Cúp máy khi bị ép đọc mã hay chuyển tiền luôn là lựa chọn đúng, sau đó gọi lại số người thân đã lưu.'});
-      $('#cspk').onclick=e=>{cur.spk=!cur.spk;e.currentTarget.classList.toggle('on',cur.spk);e.currentTarget.setAttribute('aria-pressed',cur.spk);if(!cur.spk)speechSynthesis?.cancel()};
+      $('#cend').onclick=()=>{if(!cur||cur.out||paused)return;hush();cur.ready=true;choose({l:'Cúp máy',type:'safe',res:'Em đã cúp máy. Cúp máy khi bị ép đọc mã hay chuyển tiền luôn là lựa chọn đúng, sau đó gọi lại số người thân đã lưu.'})};
+      $('#cspk').onclick=e=>{const b=e.currentTarget;pickVoice();if(!VV&&!AUDS.size){b.disabled=true;b.textContent='Máy chưa có giọng đọc tiếng Việt';b.classList.add('nov');return}
+        cur.spk=!cur.spk;b.classList.toggle('on',cur.spk);b.setAttribute('aria-pressed',cur.spk);hush();
+        if(cur.spk){const last=[...$('#msgs').querySelectorAll('p:not(.me) span')].pop();if(last)say(last.textContent)}};
+      if(AUDS.size||natural()){cur.spk=true;$('#cspk').classList.add('on');$('#cspk').setAttribute('aria-pressed','true')}
     }
     $('#ch').innerHTML='';
-    for(const t of L.lines){await sleep(1100+Math.random()*600);if(cur.out)return;caption(t)}
+    for(const [j,t] of L.lines.entries()){await sleep(cur.spk?350:1100+Math.random()*600);while(paused&&!cur.out)await sleep(200);if(cur.out)return;await caption(t,false,`${s.id}-${diff}-${l}-${j}`);if(cur.out)return}
   }else if(s.app==='mail'){
     $('#ch').innerHTML='';await sleep(l?900:300);
     const w=s.who,m=document.createElement('div');m.className='em';
@@ -1141,9 +1147,9 @@ async function play(l){
     if(L.sms)noti(L.sms[0],L.sms[1],true);
   }
   if(s.app!=='browser'){
-    if(L.timer){const d=document.createElement('div');d.className='row';d.innerHTML=`<div class="sm" style="opacity:0"></div><div class="cd" id="timer"></div>`;$('#msgs').appendChild(d);scroll()}
+    if(L.timer){if(s.app==='call'){$('#timer')?.remove();$('.cact .ctop').insertAdjacentHTML('beforeend','<div class="cd" id="timer"></div>')}else{const d=document.createElement('div');d.className='row';d.innerHTML=`<div class="sm" style="opacity:0"></div><div class="cd" id="timer"></div>`;$('#msgs').appendChild(d);scroll()}}
     $('#ch').innerHTML=L.ch.map((c,i)=>`<button data-i="${i}">${esc(c.l)}</button>`).join('');
-    $('#ch').onclick=e=>{const b=e.target.closest('button');if(b)choose(L.ch[b.dataset.i])};scroll();
+    $('#ch').onclick=e=>{const b=e.target.closest('button');if(b)choose(L.ch[b.dataset.i])};scroll();requestAnimationFrame(scroll);setTimeout(scroll,400);
   }else{
     await sleep(l?500:1300);
     $('#site').querySelectorAll('.wd,.bsod,.scan,.jsd,.lock,.fst').forEach(e=>e.remove());
@@ -1182,8 +1188,28 @@ async function play(l){
   if(paused){clearInterval(tick);paused.had=!!L.timer;paused.left=tleft;paused.ready=true;cur.ready=false;setTools(false)}
 }
 
-function caption(t,me){const p=document.createElement('p');if(me)p.className='me';p.innerHTML=`<small>${me?'Em':'Người gọi'}</small>${esc(t)}`;$('#msgs').appendChild(p);scroll();
-  if(!me&&cur.spk&&window.speechSynthesis){const u=new SpeechSynthesisUtterance(t.replace(/^\(.*?\)\s*/,''));u.lang='vi-VN';u.rate=1.05;speechSynthesis.speak(u)}}
+/* Giọng đọc: ưu tiên file ghi âm thật (audio/*.mp3), sau đó giọng tự nhiên của trình duyệt */
+let VV=null,VVS=[];
+const VSCORE=v=>(/natural|neural|online|premium|enhanced|google/i.test(v.name)?10:0)+(/compact/i.test(v.name)?-5:0)+(v.localService?0:1);
+const pickVoice=()=>{try{VVS=speechSynthesis.getVoices().filter(v=>/^vi/i.test(v.lang)).sort((a,b)=>VSCORE(b)-VSCORE(a));VV=VVS[0]||null}catch{VVS=[];VV=null}};
+const voiceFor=g=>{if(!VVS.length)return null;const m=VVS.find(v=>/namminh|nam minh|\bmale\b|an\b/i.test(v.name)),f=VVS.find(v=>/hoaimy|hoài my|linh|female|my\b/i.test(v.name));return (g==='m'?m:f)||VVS[0]};
+const natural=()=>!!VV&&VSCORE(VV)>=10;
+if(window.speechSynthesis){pickVoice();try{speechSynthesis.addEventListener('voiceschanged',pickVoice)}catch{}}
+let AUD=null,AUDS=new Set();fetch('audio/index.json').then(r=>r.ok?r.json():[]).then(a=>{AUDS=new Set(a)}).catch(()=>{});
+function hush(){try{speechSynthesis.cancel()}catch{}if(AUD){AUD.pause();AUD=null}}
+function say(t,key){t=String(t).replace(/^\(.*?\)\s*/,'');return new Promise(res=>{let done=false;const f=()=>{if(!done){done=true;res()}};
+  if(key&&AUDS.has(key)){AUD=new Audio('audio/'+key+'.mp3');AUD.onended=AUD.onerror=f;AUD.play().catch(f);return}
+  if(!window.speechSynthesis||!VV||!t)return res();
+  const u=new SpeechSynthesisUtterance(t),v=voiceFor(cur?.s?.g);u.voice=v;u.lang=v.lang;u.rate=natural()?1:.92;u.pitch=cur?.s?.g==='m'?.9:1;
+  u.onend=u.onerror=f;setTimeout(f,3000+t.length*120);speechSynthesis.speak(u)})}
+let RT=null;
+function ringStart(){ringStop();try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const ac=new C();ac.resume?.();
+  const g=ac.createGain();g.gain.value=0;g.connect(ac.destination);
+  for(const f of [440,480]){const o=ac.createOscillator();o.frequency.value=f;o.connect(g);o.start()}
+  const t0=ac.currentTime+.05;for(let i=0;i<20;i++){const t=t0+i*3;g.gain.setValueAtTime(.05,t);g.gain.setValueAtTime(0,t+1.2)}RT=ac}catch{RT=null}}
+function ringStop(){try{RT&&RT.close()}catch{}RT=null}
+function caption(t,me,key){const p=document.createElement('p');if(me)p.className='me';p.innerHTML=`<small>${me?'Em':'Người gọi'}</small><span>${esc(t)}</span>`;$('#msgs').appendChild(p);scroll();
+  return !me&&cur.spk?say(t,key):Promise.resolve()}
 function setTools(on){document.querySelectorAll('#tools button').forEach(b=>b.disabled=!on)}
 function scroll(){const m=$('#msgs');if(m)m.scrollTop=m.scrollHeight}
 function avatar(){const w=cur.s.who;return `<div class="sm" style="background:${w.bg}">${w.ini}</div>`}
@@ -1250,7 +1276,7 @@ function lat(){const x=(performance.now()-cur.t0)/1000;if(cur.first===null)cur.f
 
 async function choose(c){
   if(!cur.ready||cur.out)return;
-  cur.ready=false;setTools(false);closeSheet();
+  cur.ready=false;setTools(false);closeSheet();if(cur.s.app==='call')hush();
   const L=cur.s.levels[cur.lv],x=lat();
   cur.dec.push({lv:cur.lv+1,c:c.l,t:x});
   const quick=L.timer&&x<4;
