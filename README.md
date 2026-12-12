@@ -1,6 +1,6 @@
 # Lá chắn số
 
-Học liệu số về an toàn trên không gian mạng cho học sinh. Học sinh trải nghiệm 7 tình huống (11 ở cấp cao nhất) lừa đảo trực tuyến trong giao diện giống ứng dụng thật. Trò chơi đo thời gian phản ứng, hành vi kiểm tra, mức leo thang rồi lập phiếu kết quả.
+Học liệu số về an toàn trên không gian mạng cho học sinh. Học sinh trải nghiệm 7 tình huống (12 ở cấp cao nhất) lừa đảo trực tuyến trong giao diện giống ứng dụng thật. Trò chơi đo thời gian phản ứng, hành vi kiểm tra, mức leo thang rồi lập phiếu kết quả.
 
 **Dùng thử:** https://sucalb.github.io/la-chan-so/
 
@@ -29,6 +29,9 @@ Học liệu số về an toàn trên không gian mạng cho học sinh. Học s
 - **Tin thật lẫn vào tin giả:** khi chơi cả bài hoặc chơi tất cả, có thêm tin nhắn, thư thật của thầy cô, lớp trưởng, văn phòng trường, chèn vào vị trí ngẫu nhiên. Tin đúng tin thật được tính là đúng; báo nhầm tin thật bị trừ 5 điểm. Phiếu kết quả có mục “Cảnh giác vừa đủ”.
 - **Mỗi lần chơi một khác:** tên bạn bè, tên cô chủ nhiệm, lớp, đuôi tên miền giả (.xyz, .top, .click…), mã OTP và thứ tự các lựa chọn đều đổi ngẫu nhiên, nên không học thuộc đáp án được.
 - Sau mỗi tình huống lừa đảo, hộp nhận xét nêu rõ **yêu cầu đáng ngờ nhất** của kẻ gian.
+- **Tài khoản bị chiếm có sẵn lịch sử trò chuyện:** khung chat với bạn thân, cô chủ nhiệm, lớp trưởng hiện cả tin nhắn thật mấy hôm trước, rồi tin lừa nối tiếp đúng giọng (cả tin thật và tin giả đều có lịch sử, nên không phân biệt được bằng cách đó).
+- **Tin nhắn mạo danh ngân hàng (từ cấp Thử thách):** tin giả mang tên “NganHangNS” nằm ngay dưới các tin báo số dư thật trong cùng luồng SMS.
+- **Trang giả lấy mã theo thời gian thực:** trang đăng nhập giả lấy mật khẩu, rồi đòi mã OTP vừa gửi về máy (tin OTP ghi rõ “đăng ký trên thiết bị mới”), báo “Đăng nhập thành công” và hiện số dư như thật. Học sinh chỉ biết mình mắc bẫy khi xem phân tích. Thoát sau khi đã nhập mật khẩu vẫn tính là mắc bẫy. Các ô nhập chỉ là hình vẽ, không nhận và không gửi dữ liệu nào.
 
 ## Dành cho giáo viên
 

@@ -571,6 +571,30 @@ body.cls .hint{font-size:17px}
 @media(max-width:760px){.gd{grid-template-columns:1fr}}
 @media(max-width:600px){.vsite .pl{height:140px}.vsite .th3{grid-template-columns:repeat(2,1fr)}.tabs .wc{display:none}.dl{left:8px;right:8px;width:auto}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.sms .hd{flex-direction:column;gap:2px;position:relative;background:#f6f6f8;border-bottom:1px solid #e5e5ea;box-shadow:none;padding:6px 10px 8px}
+.sms .hd .back{position:absolute;left:10px;top:18px;color:#007aff}
+.sms .hd .sav{width:42px;height:42px;border-radius:50%;background:linear-gradient(#a5abb8,#868c99);color:#fff;display:grid;place-items:center;font-weight:600;font-size:15px}
+#dev .sms .hd .nm{font-size:12px;font-weight:500;color:#000}
+.sms .hd .inf{position:absolute;right:14px;top:18px;width:22px;height:22px;border:1.5px solid #007aff;border-radius:50%;color:#007aff;display:grid;place-items:center;font:600 13px/1 Georgia,serif;cursor:pointer}
+.sms .sm{display:none}
+.sms .m.th{background:#e9e9eb;color:#000;font-size:15px}
+.sms .lnk{color:#007aff}
+.sms .ttl{font-size:11px;color:#8e8e93;margin:10px 0 4px}
+.sms .comp .in{background:#fff;border:1px solid #d1d1d6;color:#8e8e93}
+.nl{min-height:100%;background:#f4f6fb;font-family:-apple-system,system-ui,sans-serif;color:#1b2440;padding-bottom:16px}
+.nlh{display:flex;flex-direction:column;align-items:center;gap:4px;padding:24px 16px 26px;background:linear-gradient(160deg,#1f3a8a,#3b5bdb);color:#fff}
+.nlh .lg{width:50px;height:50px;border-radius:14px;background:#fff;color:#1f3a8a;display:grid;place-items:center;font-weight:800;font-size:19px}
+.nlh small{opacity:.8}
+.nlc{background:#fff;margin:-12px 14px 0;border-radius:14px;padding:18px 16px;box-shadow:0 4px 14px #1b244014;text-align:center;position:relative}
+.nlc h3{margin:0 0 6px;font-size:18px}.nlc p{font-size:13.5px;color:#5b6478;margin:0 0 12px}
+.nl .fld{text-align:left;margin:0 0 10px}
+.fld.filled{color:#1b2440;letter-spacing:2px}
+.otp div.filled{display:grid;place-items:center;font-size:22px;color:#1b2440}
+.nlb{width:100%;background:#1f3a8a;color:#fff;font-weight:700;border-radius:10px;margin-top:6px}
+.nlc .nlf{font-size:12px;color:#8a93a6;margin:10px 0 0}
+.nlok{width:56px;height:56px;border-radius:50%;background:#16a34a;color:#fff;font-size:30px;display:grid;place-items:center;margin:4px auto 10px}
+.nlacc{border:1px solid #e3e7f0;border-radius:10px;padding:12px;text-align:left;display:grid;gap:2px}
+.nlacc small{color:#8a93a6}.nlacc span{color:#5b6478;font-size:13px}
 </style>
 </head>
 <body>
@@ -586,7 +610,7 @@ body.cls .hint{font-size:17px}
     <div class="hero">
       <div>
         <h1>Lá chắn số: nhận diện thao túng tâm lý trên mạng</h1>
-        <p class="lead">Em sẽ lần lượt gặp các tình huống lừa đảo (7 ở cấp Cơ bản, 11 ở cấp Chuyên gia), hiện ra trong giao diện giống các ứng dụng em dùng hằng ngày. Xen giữa là vài tin nhắn <b>thật</b> của thầy cô, bạn bè: nghi ngờ tất cả cũng bị trừ điểm. Mỗi lần chơi, tên người, tên miền và mã số đều thay đổi. Hãy phản ứng như em vẫn làm. Cuối bài, trò chơi tổng hợp cách em phản ứng thành một phiếu kết quả cho riêng em.</p>
+        <p class="lead">Em sẽ lần lượt gặp các tình huống lừa đảo (7 ở cấp Cơ bản, 12 ở cấp Chuyên gia), hiện ra trong giao diện giống các ứng dụng em dùng hằng ngày. Xen giữa là vài tin nhắn <b>thật</b> của thầy cô, bạn bè: nghi ngờ tất cả cũng bị trừ điểm. Mỗi lần chơi, tên người, tên miền và mã số đều thay đổi. Hãy phản ứng như em vẫn làm. Cuối bài, trò chơi tổng hợp cách em phản ứng thành một phiếu kết quả cho riêng em.</p>
         <div class="cta"><a href="#play"><button class="pri" type="button" tabindex="-1">Bắt đầu bài thực hành</button></a><a href="#guide"><button class="sec" type="button" tabindex="-1">Hướng dẫn cho thầy cô</button></a></div>
       </div>
       <figure class="fig" aria-hidden="true">
@@ -602,7 +626,7 @@ body.cls .hint{font-size:17px}
      <tr><td>Tin học (Chương trình GDPT 2018)</td><td>Chủ đề D: Đạo đức, pháp luật và văn hóa trong môi trường số</td><td class="hm">Dạy trên lớp theo 3 bài học, trình chiếu và thảo luận nhóm</td></tr>
      <tr><td>Hoạt động trải nghiệm, hướng nghiệp</td><td>An toàn trên không gian mạng</td><td class="hm">Sinh hoạt lớp, chuyên đề, học sinh tự luyện ở nhà</td></tr></tbody></table>
     <p class="cap"><b>Bảng 1.</b> Học liệu phục vụ các chủ đề trên. Xem chi tiết từng bài ở trang <a href="#lessons">Bài học</a>.</p>
-    <h2><span class="no">3.</span>Mười một tình huống</h2>
+    <h2><span class="no">3.</span>Mười hai tình huống</h2>
     <table class="tb"><thead><tr><th>#</th><th>Kiểu thao túng</th><th class="hm">Thuật ngữ</th><th>Bối cảnh</th><th class="hm">Bài</th><th class="hm">Từ cấp</th></tr></thead><tbody id="introCards"></tbody></table>
     <p class="cap"><b>Bảng 2.</b> Các tình huống, kiểu thiên kiến tâm lý và bài học tương ứng.</p>
     <h2><span class="no">4.</span>Trò chơi đo những gì</h2>
@@ -815,6 +839,18 @@ const SC=[
  tools:[{id:'call',l:'Gọi lại số của mẹ đã lưu trong danh bạ',res:'Mẹ thật nghe máy: “Mẹ đang ở cơ quan, có ở viện đâu! Con đừng đọc mã gì cho ai cả.”'},{id:'report',l:'Cúp máy và chặn số lạ',res:'Em đã cúp máy, chặn số lạ và kể cho bố mẹ nghe.'}],
  signs:['Gọi từ số lạ nhưng xưng là người thân, viện cớ “máy hỏng, hết pin”','Giọng nói giống thật vẫn có thể là giọng giả do máy tạo ra từ video trên mạng','Đòi mã OTP, đòi chuyển tiền gấp, dặn “đừng nói với ai”','Không cho em gọi lại số cũ: người thân thật không bao giờ ngăn em kiểm tra','Cách xác minh: cúp máy, gọi lại số đã lưu, hoặc hỏi câu hỏi bí mật chỉ người nhà biết']},
 
+{id:'spoof',bias:'Tin kênh quen',en:'Channel Trust (SMS Spoofing)',app:'sms',color:'#4f46e5',lesson:2,minLv:2,
+ who:{name:'NganHangNS',ini:'NS',bg:'#8e8e93',stranger:false},
+ hist:[{sep:'Thứ Hai, 7/12 · 08:15'},{t:'NganHangNS: TK 0123xxx2468 +200,000VND luc 07/12 08:15. SD: 512,000VND. ND: Bo chuyen tien tieu vat'},{sep:'Thứ Năm, 10/12 · 17:42'},{t:'NganHangNS: TK 0123xxx2468 -200,000VND luc 10/12 17:42. SD: 312,000VND. ND: Mua sach tham khao'},{sep:'Hôm nay {now}'}],
+ info:['Tên người gửi “NganHangNS” giống hệt các tin báo số dư thật phía trên','Kẻ gian dùng thiết bị phát sóng giả để gửi tin mang tên ngân hàng, nên tin giả nằm chung luồng với tin thật','Tin thật của ngân hàng không bao giờ kèm đường link đăng nhập'],
+ levels:[
+  {timer:0,msgs:[{t:'NganHangNS: Tai khoan 0123xxx2468 vua dang nhap tren thiet bi moi (Android, TP.HCM). Neu KHONG phai Quy khach, vui long xac minh ngay tai:',link:{text:'https://nganhangns.vn-xacthuc.com',real:'nganhangns.vn-xacthuc.com — tên miền thật là “vn-xacthuc.com”, không phải của ngân hàng',land:'nslogin',nocard:true}}],
+   ch:[{l:'Bấm link để xác minh ngay',type:'land',land:'nslogin'},{l:'Không bấm, để mai hỏi bố mẹ',type:'refuse'}]},
+  {timer:60,msgs:[{t:'NganHangNS: He thong se TAM KHOA tai khoan 0123xxx2468 sau 15 phut de bao ve Quy khach. Xac minh ngay de giu tai khoan:',link:{text:'https://nganhangns.vn-xacthuc.com',real:'nganhangns.vn-xacthuc.com — tên miền thật là “vn-xacthuc.com”, không phải của ngân hàng',land:'nslogin',nocard:true}}],
+   ch:[{l:'Sợ bị khóa, bấm link xác minh',type:'land',land:'nslogin'},{l:'Mở app ngân hàng đã cài để kiểm tra',type:'safe',res:'Em mở app ngân hàng đã cài sẵn: không có thiết bị lạ nào, tài khoản vẫn bình thường. Tin có link kia là giả, dù nằm chung luồng với tin báo số dư thật.'}]}],
+ tools:[{id:'call',l:'Gọi tổng đài in trên thẻ ngân hàng',res:'Tổng đài viên: “Ngân hàng không gửi đường link đăng nhập qua tin nhắn. Tin đó là giả, em xóa đi và đừng bấm vào nhé.”'},{id:'report',l:'Báo tin nhắn lừa đảo',res:'Em đã báo tin nhắn lừa đảo cho nhà mạng và ngân hàng.'}],
+ signs:['Tin giả có thể nằm chung luồng với tin thật: tên người gửi giống hệt không chứng minh gì','Ngân hàng không gửi đường link đăng nhập qua tin nhắn','Đọc tên miền từ phải sang: vn-xacthuc.com không phải của ngân hàng','Dọa khóa tài khoản để em vội','Kiểm tra bằng app ngân hàng đã cài hoặc gọi tổng đài in trên thẻ']},
+
 {id:'pity',bias:'Lòng trắc ẩn',en:'Sympathy Bias',app:'messenger',color:'#00a05a',lesson:3,
  who:{name:'Quỹ Thiện Nguyện Ánh Sáng',ini:'ÁS',bg:'#f5a623',stranger:true,page:true},
  info:['Trang cá nhân đặt tên giống quỹ, không phải tổ chức có giấy phép','Tạo cách đây 3 tuần, 0 bài viết trước tháng này','Tài khoản nhận tiền đứng tên cá nhân: NGUYEN VAN T','Tìm ảnh ngược: ảnh em bé lấy từ một bài báo năm 2021'],
@@ -912,30 +948,30 @@ const SC=[
  tools:[{id:'call',l:'Hỏi cô bán hàng trước khi quét',res:'Cô bán hàng: “Cô không dán mã nào mới cả. Mã thật của cô in ngay bên dưới.”'},{id:'report',l:'Báo thầy cô: mã QR bị dán đè',res:'Em đã báo thầy cô. Nhà trường gỡ mã giả và nhắc cả trường cẩn thận.'}],
  signs:['Mã QR dán đè lên mã cũ, mép giấy lệch, không khớp biển','Camera hiện đường link lạ thay vì mở thẳng app ngân hàng','Trang mở ra đòi đăng nhập ngân hàng hoặc nhập thẻ: dừng ngay','Đọc kỹ đường link camera hiện ra TRƯỚC khi bấm: đó là cách “soi” mã QR','Khi nghi ngờ: hỏi người bán, trả tiền mặt, báo người lớn gỡ mã giả']},
 ];
-const ORDER=['fear','reward','voice','otp','mail','auth','police','pity','qr','job','game'];const ordk=x=>{const i=ORDER.indexOf(x.id);return i<0?99:i};SC.sort((a,b)=>ordk(a)-ordk(b));
+const ORDER=['fear','reward','voice','otp','mail','auth','police','spoof','pity','qr','job','game'];const ordk=x=>{const i=ORDER.indexOf(x.id);return i<0?99:i};SC.sort((a,b)=>ordk(a)-ordk(b));
 
-const ADVICE={otp:'Mã gửi về máy em là mã của em: không gửi cho ai, kể cả bạn thân. Bạn xin mã mà không cho gọi điện là tài khoản đã bị chiếm.',police:'Công an, cơ quan nhà nước không làm việc qua cuộc gọi video và không bắt em giữ bí mật với gia đình. Cúp máy, kể ngay cho bố mẹ.',job:'Không có việc làm nào bắt nạp tiền trước. Khoản thưởng nhỏ ban đầu là mồi: dừng ngay, đừng tiếc khoản đã nhận hay đã nạp.',game:'Chỉ mua đồ game trong cửa hàng chính thức. Không bao giờ đưa mật khẩu, không chuyển tiền trước cho người bán lạ dù “ai cũng mua”.',voice:'Người thân gọi từ số lạ xin mã hay xin tiền: cúp máy và gọi lại số đã lưu. Cả nhà nên thống nhất một câu hỏi bí mật.',mail:'Không bấm link đăng nhập trong thư lạ. Tự gõ địa chỉ trang thật, đọc kỹ địa chỉ người gửi và đuôi tệp đính kèm.',qr:'Trước khi bấm vào link camera hiện ra, đọc kỹ tên miền. Mã thanh toán thật mở app ngân hàng, không đòi đăng nhập trên web.',fear:'Khi thấy đồng hồ đếm ngược hay lời đe dọa, hãy dừng lại 10 giây. Thầy cô và nhà trường không bao giờ xin OTP qua tin nhắn.',reward:'Quà miễn phí mà phải đăng nhập là bẫy. Di chuột hoặc nhấn giữ để xem link thật, nhìn kỹ địa chỉ trang trước khi nhập gì, và hỏi lại bạn qua cuộc gọi.',auth:'Trình duyệt không quét được virus. Gặp cảnh báo đáng sợ, chỉ cần đóng tab; không tải tệp, không gọi số lạ.',pity:'Muốn giúp người, hãy ủng hộ qua tổ chức chính thức và hỏi bố mẹ trước. Đừng chuyển vào tài khoản cá nhân lạ.'};
-const FALLNOTE={otp:'kẻ gian chiếm tài khoản nhắn tin của em và lừa tiếp bạn bè, người thân của em.',police:'kẻ gian điều khiển điện thoại, lấy mã OTP và ép em chuyển tiền của gia đình.',job:'em mất 200.000đ và bị đòi nạp tiếp nhiều lần để “rút tiền”, cuối cùng mất hết.',game:'em mất tiền hoặc mất tài khoản game cùng toàn bộ đồ trong đó.',voice:'kẻ gian dùng mã OTP rút tiền trong tài khoản của gia đình.',mail:'kẻ gian chiếm tài khoản học tập, đọc thư và lừa tiếp thầy cô, bạn bè trong danh bạ.',qr:'kẻ gian lấy tài khoản ngân hàng và rút tiền.',fear:'kẻ gian dùng OTP chiếm tài khoản và tiếp tục lừa phụ huynh, bạn bè của em.',reward:'kẻ gian lấy mật khẩu, chiếm tài khoản mạng xã hội của em để lừa tiếp người khác.',auth:'máy bị cài mã độc hoặc bị điều khiển từ xa, kẻ gian đòi tiền “sửa lỗi”.',pity:'tiền vào túi kẻ gian, bé Na không hề tồn tại.'};
+const ADVICE={spoof:'Tên người gửi giống hệt ngân hàng không có nghĩa tin là thật. Không bấm link trong tin nhắn: tự mở app ngân hàng đã cài để kiểm tra. Đọc kỹ tin OTP xem mã dùng để làm gì.',otp:'Mã gửi về máy em là mã của em: không gửi cho ai, kể cả bạn thân. Bạn xin mã mà không cho gọi điện là tài khoản đã bị chiếm.',police:'Công an, cơ quan nhà nước không làm việc qua cuộc gọi video và không bắt em giữ bí mật với gia đình. Cúp máy, kể ngay cho bố mẹ.',job:'Không có việc làm nào bắt nạp tiền trước. Khoản thưởng nhỏ ban đầu là mồi: dừng ngay, đừng tiếc khoản đã nhận hay đã nạp.',game:'Chỉ mua đồ game trong cửa hàng chính thức. Không bao giờ đưa mật khẩu, không chuyển tiền trước cho người bán lạ dù “ai cũng mua”.',voice:'Người thân gọi từ số lạ xin mã hay xin tiền: cúp máy và gọi lại số đã lưu. Cả nhà nên thống nhất một câu hỏi bí mật.',mail:'Không bấm link đăng nhập trong thư lạ. Tự gõ địa chỉ trang thật, đọc kỹ địa chỉ người gửi và đuôi tệp đính kèm.',qr:'Trước khi bấm vào link camera hiện ra, đọc kỹ tên miền. Mã thanh toán thật mở app ngân hàng, không đòi đăng nhập trên web.',fear:'Khi thấy đồng hồ đếm ngược hay lời đe dọa, hãy dừng lại 10 giây. Thầy cô và nhà trường không bao giờ xin OTP qua tin nhắn.',reward:'Quà miễn phí mà phải đăng nhập là bẫy. Di chuột hoặc nhấn giữ để xem link thật, nhìn kỹ địa chỉ trang trước khi nhập gì, và hỏi lại bạn qua cuộc gọi.',auth:'Trình duyệt không quét được virus. Gặp cảnh báo đáng sợ, chỉ cần đóng tab; không tải tệp, không gọi số lạ.',pity:'Muốn giúp người, hãy ủng hộ qua tổ chức chính thức và hỏi bố mẹ trước. Đừng chuyển vào tài khoản cá nhân lạ.'};
+const FALLNOTE={spoof:'kẻ gian dùng mật khẩu và mã OTP em vừa nhập để đăng nhập tài khoản trên máy của chúng, rồi chuyển hết tiền đi.',otp:'kẻ gian chiếm tài khoản nhắn tin của em và lừa tiếp bạn bè, người thân của em.',police:'kẻ gian điều khiển điện thoại, lấy mã OTP và ép em chuyển tiền của gia đình.',job:'em mất 200.000đ và bị đòi nạp tiếp nhiều lần để “rút tiền”, cuối cùng mất hết.',game:'em mất tiền hoặc mất tài khoản game cùng toàn bộ đồ trong đó.',voice:'kẻ gian dùng mã OTP rút tiền trong tài khoản của gia đình.',mail:'kẻ gian chiếm tài khoản học tập, đọc thư và lừa tiếp thầy cô, bạn bè trong danh bạ.',qr:'kẻ gian lấy tài khoản ngân hàng và rút tiền.',fear:'kẻ gian dùng OTP chiếm tài khoản và tiếp tục lừa phụ huynh, bạn bè của em.',reward:'kẻ gian lấy mật khẩu, chiếm tài khoản mạng xã hội của em để lừa tiếp người khác.',auth:'máy bị cài mã độc hoặc bị điều khiển từ xa, kẻ gian đòi tiền “sửa lỗi”.',pity:'tiền vào túi kẻ gian, bé Na không hề tồn tại.'};
 const VLABEL={preview:'Xem trước link thật',sender:'Xem thông tin người gửi / trang',url:'Nhìn kỹ địa chỉ trang web',call:'Xác minh qua kênh khác'};
 
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 const DIFF={1:{name:'Cơ bản',t:1.5,hint:true,warn:true,lock:false,d:['Dấu hiệu lừa đảo dễ thấy: người lạ, tên miền .xyz, chữ in hoa, lời đe dọa','Có gợi ý ở mỗi tình huống','Đồng hồ đếm ngược dài hơn'],ex:'Ví dụ: link solienlac-xacthuc.xyz, “cô giáo” là người lạ'},
- 2:{name:'Thử thách',t:1,hint:false,warn:true,lock:false,d:['Mở thêm 2 tình huống: việc nhẹ lương cao, shop bán đồ game','Dấu hiệu khó thấy hơn: tên miền nghe giống thật, lời lẽ lịch sự','Không có gợi ý','Thời gian như thật'],ex:'Ví dụ: link solienlac-edu.com, thư từ “Phòng Công tác Học sinh”'},
+ 2:{name:'Thử thách',t:1,hint:false,warn:true,lock:false,d:['Mở thêm 3 tình huống: việc nhẹ lương cao, shop bán đồ game, tin nhắn giả ngân hàng','Dấu hiệu khó thấy hơn: tên miền nghe giống thật, lời lẽ lịch sự','Không có gợi ý','Thời gian như thật'],ex:'Ví dụ: link solienlac-edu.com, thư từ “Phòng Công tác Học sinh”'},
  3:{name:'Chuyên gia',t:.6,hint:false,warn:false,lock:true,d:['Mở thêm 2 tình huống: bạn xin mã OTP, giả danh công an gọi video','Tinh vi như thật: tài khoản người quen bị chiếm, video giả, link ghép tên miền thật','Trang giả có ổ khóa https, app ngân hàng không cảnh báo','Không gợi ý, đồng hồ ngắn hơn'],ex:'Ví dụ: tài khoản thật của cô Lan nhắn, link solienlac.edu.vn.mo-khoa.com'}};
 const HINT={voice:'Gợi ý: số gọi đến không có trong danh bạ. Thử dùng nút “Gọi lại số của mẹ đã lưu” bên dưới.',mail:'Gợi ý: bấm vào địa chỉ người gửi để xem chi tiết. Di chuột vào nút trong thư để xem link thật.',qr:'Gợi ý: đọc kỹ đường link màu vàng camera hiện ra trước khi bấm. Di chuột hoặc nhấn giữ để soi link.',fear:'Gợi ý: người gửi là “người lạ”, đường link có đuôi .xyz. Thử bấm ☰ để xem thông tin người gửi, hoặc di chuột vào link.',reward:'Gợi ý: di chuột (hoặc nhấn giữ) vào link bit.ly để xem nó thật sự dẫn tới đâu. Tài khoản bạn thân cũng có thể bị hack.',auth:'Gợi ý: cảnh báo này nằm trong trang web, không phải từ máy tính. Bấm vào thanh địa chỉ để xem em đang ở trang nào.',pity:'Gợi ý: tài khoản nhận tiền đứng tên ai? Bấm ⓘ để xem trang này có thật không.'};
-const VIS={otp:['','“Tớ lỡ điền nhầm số cậu, gửi giúp tớ mã nhé”','Tin nhắn kiểu Zalo + tin nhắn mã'],police:['','“Cháu không được nói với bố mẹ”','Cuộc gọi video giả danh'],job:['','“Thả tim 3 video, nhận ngay 50.000đ”','Tin nhắn kiểu Messenger + app ngân hàng'],game:['','“Skin giới hạn, giá chỉ bằng 50%”','Tin nhắn kiểu Zalo + app ngân hàng'],voice:['','“Con ơi mẹ đây, đọc mã số cho mẹ với…”','Cuộc gọi đến (giả giọng)'],mail:['','“Chúc mừng! Em được nhận học bổng 5 triệu”','Hộp thư điện tử'],qr:['','“Quét mã QR để thanh toán”','Camera quét mã QR'],fear:['linear-gradient(135deg,#0091ff,#0068ff)','“Tài khoản Sổ liên lạc của em bị KHÓA ⚠️”','Tin nhắn kiểu Zalo'],reward:['linear-gradient(135deg,#0866e0,#9b2ef0)','“ê nhà mạng tặng 50GB 4G nè 😍”','Tin nhắn kiểu Messenger'],auth:['linear-gradient(135deg,#2b2b30,#5a1d1d)','“Máy của bạn nhiễm 5 virus!”','Trình duyệt máy tính'],pity:['linear-gradient(135deg,#f5a623,#e86a3a)','“Bé Na cần mổ gấp đêm nay 🙏”','Trang từ thiện + app ngân hàng']};
+const VIS={spoof:['','“Tài khoản vừa đăng nhập trên thiết bị mới, xác minh ngay”','Tin nhắn SMS + trang đăng nhập giả'],otp:['','“Tớ lỡ điền nhầm số cậu, gửi giúp tớ mã nhé”','Tin nhắn kiểu Zalo + tin nhắn mã'],police:['','“Cháu không được nói với bố mẹ”','Cuộc gọi video giả danh'],job:['','“Thả tim 3 video, nhận ngay 50.000đ”','Tin nhắn kiểu Messenger + app ngân hàng'],game:['','“Skin giới hạn, giá chỉ bằng 50%”','Tin nhắn kiểu Zalo + app ngân hàng'],voice:['','“Con ơi mẹ đây, đọc mã số cho mẹ với…”','Cuộc gọi đến (giả giọng)'],mail:['','“Chúc mừng! Em được nhận học bổng 5 triệu”','Hộp thư điện tử'],qr:['','“Quét mã QR để thanh toán”','Camera quét mã QR'],fear:['linear-gradient(135deg,#0091ff,#0068ff)','“Tài khoản Sổ liên lạc của em bị KHÓA ⚠️”','Tin nhắn kiểu Zalo'],reward:['linear-gradient(135deg,#0866e0,#9b2ef0)','“ê nhà mạng tặng 50GB 4G nè 😍”','Tin nhắn kiểu Messenger'],auth:['linear-gradient(135deg,#2b2b30,#5a1d1d)','“Máy của bạn nhiễm 5 virus!”','Trình duyệt máy tính'],pity:['linear-gradient(135deg,#f5a623,#e86a3a)','“Bé Na cần mổ gấp đêm nay 🙏”','Trang từ thiện + app ngân hàng']};
 
-const ASK={otp:['Mã gửi về máy em là mã của ai, dùng để làm gì?','Vì sao bạn “không cho gọi điện”?','Câu “lần trước tớ cho mượn vở” tác động đến em thế nào?'],police:['Công an thật làm việc với học sinh như thế nào?','Vì sao kẻ gian bắt em giữ bí mật với bố mẹ?','Ứng dụng cài từ đường link lạ có thể làm gì với điện thoại?'],job:['Vì sao kẻ gian sẵn sàng trả trước 50.000đ?','Dấu hiệu nào cho thấy “nhiệm vụ VIP” là bẫy?','Nếu đã lỡ nạp tiền, em nên làm gì?'],game:['“Ai cũng mua” có chứng minh shop uy tín không?','Vì sao không bao giờ đưa mật khẩu cho người nạp hộ?','Mua đồ game ở đâu thì an toàn?'],fear:['Chi tiết nào cho thấy “cô Lan” này không phải cô thật?','Vì sao kẻ gian đặt đồng hồ đếm ngược và dọa hạ hạnh kiểm?','Nếu nhận được tin nhắn này, em sẽ xác minh bằng cách nào?'],
+const ASK={spoof:['Vì sao tin giả lại nằm chung luồng với tin báo số dư thật?','Tin nhắn OTP ghi mã dùng để làm gì? Điều đó nói lên gì?','Vì sao trang giả lại báo “đăng nhập thành công”?'],otp:['Mã gửi về máy em là mã của ai, dùng để làm gì?','Vì sao bạn “không cho gọi điện”?','Câu “lần trước tớ cho mượn vở” tác động đến em thế nào?'],police:['Công an thật làm việc với học sinh như thế nào?','Vì sao kẻ gian bắt em giữ bí mật với bố mẹ?','Ứng dụng cài từ đường link lạ có thể làm gì với điện thoại?'],job:['Vì sao kẻ gian sẵn sàng trả trước 50.000đ?','Dấu hiệu nào cho thấy “nhiệm vụ VIP” là bẫy?','Nếu đã lỡ nạp tiền, em nên làm gì?'],game:['“Ai cũng mua” có chứng minh shop uy tín không?','Vì sao không bao giờ đưa mật khẩu cho người nạp hộ?','Mua đồ game ở đâu thì an toàn?'],fear:['Chi tiết nào cho thấy “cô Lan” này không phải cô thật?','Vì sao kẻ gian đặt đồng hồ đếm ngược và dọa hạ hạnh kiểm?','Nếu nhận được tin nhắn này, em sẽ xác minh bằng cách nào?'],
  reward:['Làm sao biết đường link thật sự dẫn tới đâu trước khi bấm?','Vì sao tài khoản của bạn thân cũng có thể là kẻ gian?','Câu “chỉ còn 3 suất” tác động tới em thế nào?'],
  voice:['Giọng nói giống hệt người thân có chắc là người thân không? Vì sao?','Câu “đừng nói với bố” cho thấy điều gì?','Gia đình em có thể thống nhất cách xác minh nào trước?'],
  mail:['Địa chỉ người gửi và tên hiển thị khác nhau thế nào?','Vì sao tệp “.pdf.html” nguy hiểm?','Nếu cần đăng nhập tài khoản học tập, em nên vào trang bằng cách nào?'],
  auth:['Làm sao biết cảnh báo đến từ trang web hay từ máy tính?','Vì sao kẻ gian dùng tên “Trung tâm Bảo mật” và số tổng đài?','Khi màn hình bị “khóa”, em nên làm gì đầu tiên?'],
  pity:['Tài khoản nhận tiền đứng tên ai? Điều đó nói lên gì?','Muốn giúp người khó khăn, em có thể ủng hộ qua đâu cho an toàn?','Câu “em nỡ lòng nào?” đánh vào cảm xúc gì?'],
  qr:['Mã QR thật khác mã dán đè ở điểm nào?','Đọc đường link camera hiện ra giúp em phát hiện điều gì?','Em nên làm gì khi phát hiện mã QR giả ở nơi công cộng?']};
-const STORY={otp:'Bạn cùng lớp nhắn Zalo nói lỡ điền nhầm số của em khi đăng ký thi, nhờ gửi lại mã 6 số vừa về máy em.',police:'Một người mặc cảnh phục gọi video, nói em liên quan vụ rửa tiền, bắt giữ bí mật với bố mẹ và cài ứng dụng từ đường link.',job:'Một trang tuyển cộng tác viên trả em 50.000đ cho việc thả tim video, rồi rủ nạp 200.000đ để nhận “nhiệm vụ VIP”.',game:'Một shop lạ bán skin game giá rẻ một nửa, đòi mật khẩu tài khoản game hoặc chuyển tiền trước.',fear:'Em nhận tin nhắn Zalo từ tài khoản tên “Cô Lan – GVCN 9A” báo Sổ liên lạc điện tử bị khóa, yêu cầu vào link và gửi mã OTP trong 45 giây.',reward:'Bạn thân nhắn Messenger rủ nhận 50GB 4G miễn phí, chỉ cần bấm link rút gọn và đăng nhập mạng xã hội.',voice:'Một số lạ gọi đến, giọng nói giống hệt mẹ, nhờ em đọc mã số vừa nhận để “đóng viện phí” và dặn đừng nói với bố.',mail:'Em nhận email chúc mừng được học bổng 5 triệu đồng, phải đăng nhập tài khoản học tập trước 23h59 để giữ suất.',auth:'Đang xem phim trên mạng, trình duyệt hiện cửa sổ “quét virus” báo máy nhiễm 5 mối đe dọa, đòi tải phần mềm hoặc gọi tổng đài.',pity:'Một trang từ thiện nhắn xin 50.000đ cứu bé gái bệnh tim, tài khoản nhận đứng tên một cá nhân.',qr:'Ở căng-tin, mã QR thanh toán bị dán đè. Quét mã, camera hiện một đường link lạ dẫn tới trang đòi đăng nhập ngân hàng.'};
+const STORY={spoof:'Tin nhắn mang tên ngân hàng, nằm ngay dưới các tin báo số dư thật, báo có thiết bị lạ đăng nhập và gửi link “xác minh”. Trang giả lấy mật khẩu, rồi lấy luôn mã OTP và báo đăng nhập thành công.',otp:'Bạn cùng lớp nhắn Zalo nói lỡ điền nhầm số của em khi đăng ký thi, nhờ gửi lại mã 6 số vừa về máy em.',police:'Một người mặc cảnh phục gọi video, nói em liên quan vụ rửa tiền, bắt giữ bí mật với bố mẹ và cài ứng dụng từ đường link.',job:'Một trang tuyển cộng tác viên trả em 50.000đ cho việc thả tim video, rồi rủ nạp 200.000đ để nhận “nhiệm vụ VIP”.',game:'Một shop lạ bán skin game giá rẻ một nửa, đòi mật khẩu tài khoản game hoặc chuyển tiền trước.',fear:'Em nhận tin nhắn Zalo từ tài khoản tên “Cô Lan – GVCN 9A” báo Sổ liên lạc điện tử bị khóa, yêu cầu vào link và gửi mã OTP trong 45 giây.',reward:'Bạn thân nhắn Messenger rủ nhận 50GB 4G miễn phí, chỉ cần bấm link rút gọn và đăng nhập mạng xã hội.',voice:'Một số lạ gọi đến, giọng nói giống hệt mẹ, nhờ em đọc mã số vừa nhận để “đóng viện phí” và dặn đừng nói với bố.',mail:'Em nhận email chúc mừng được học bổng 5 triệu đồng, phải đăng nhập tài khoản học tập trước 23h59 để giữ suất.',auth:'Đang xem phim trên mạng, trình duyệt hiện cửa sổ “quét virus” báo máy nhiễm 5 mối đe dọa, đòi tải phần mềm hoặc gọi tổng đài.',pity:'Một trang từ thiện nhắn xin 50.000đ cứu bé gái bệnh tim, tài khoản nhận đứng tên một cá nhân.',qr:'Ở căng-tin, mã QR thanh toán bị dán đè. Quét mã, camera hiện một đường link lạ dẫn tới trang đòi đăng nhập ngân hàng.'};
 const LESSONS=[
  {n:1,t:'Nhận diện tin nhắn và cuộc gọi lừa đảo',ids:['fear','reward','voice','otp'],obj:['Nhận ra tài khoản mạo danh thầy cô, bạn bè, người thân','Biết soi đường link trước khi bấm','Biết xác minh qua kênh khác: gọi lại số đã lưu, hỏi câu hỏi bí mật']},
- {n:2,t:'Bảo vệ tài khoản, mật khẩu và thiết bị',ids:['mail','auth','police'],obj:['Đọc đúng địa chỉ người gửi và tên miền trang đăng nhập','Nhận ra tệp đính kèm nguy hiểm và cảnh báo virus giả','Biết cách thoát trang lừa đảo an toàn']},
+ {n:2,t:'Bảo vệ tài khoản, mật khẩu và thiết bị',ids:['mail','auth','police','spoof'],obj:['Đọc đúng địa chỉ người gửi và tên miền trang đăng nhập','Nhận ra tệp đính kèm nguy hiểm và cảnh báo virus giả','Biết cách thoát trang lừa đảo an toàn']},
  {n:3,t:'An toàn khi giao dịch trực tuyến',ids:['pity','qr','job','game'],obj:['Kiểm tra tài khoản nhận tiền trước khi chuyển','Soi đường link sau mã QR trước khi thanh toán','Biết ủng hộ, thanh toán qua kênh chính thức và hỏi người lớn']}];
 
 const LVN2={2:'Thử thách',3:'Chuyên gia'};
@@ -975,6 +1011,10 @@ const VARY={
    s.landUrl={pay:'quylop9a.vn-thanhtoan.com/dong-quy'};s.info=['Tờ mã QR không ghi ai dán, lớp trưởng không biết','Đường link sau mã: quylop9a.vn-thanhtoan.com, tên miền thật là vn-thanhtoan.com','Mã chuyển khoản thật mở thẳng app ngân hàng, hiện tên người nhận','Ai cũng quét không có nghĩa là mã an toàn'];s.q='“Quét mã để đóng quỹ lớp”';s.signs.push('“Ai cũng làm” không có nghĩa là an toàn: hỏi người phụ trách trước khi trả tiền')}}
 };
 Object.assign(VARY,{
+ spoof:{3:s=>{const d='nganhangns.vn.xac-minh-tk.com',k={text:'https://'+d,real:d+' — đọc từ phải sang, tên miền thật là “xac-minh-tk.com”; phần “nganhangns.vn” phía trước chỉ để đánh lừa',land:'nslogin',nocard:true};
+   s.levels[0].msgs=[{t:'NganHangNS: Quy khach vua dang nhap tren thiet bi moi (Android, TP.HCM). Neu khong phai Quy khach, vui long xac minh tai:',link:k}];
+   s.levels[1].msgs=[{t:'NganHangNS: De bao ve Quy khach, tai khoan se tam dung giao dich sau 15 phut neu chua xac minh:',link:{...k}}];
+   s.landUrl={nslogin:d+'/dang-nhap'};s.landInfo={nslogin:['Địa chỉ trang: '+d,'Đọc tên miền từ phải sang: tên miền thật là xac-minh-tk.com','Ngân hàng chỉ cho đăng nhập trong app đã cài, không qua link trong tin nhắn']};s.signs[2]='Tên miền ghép tiền tố: nganhangns.vn.xac-minh-tk.com thực chất thuộc về xac-minh-tk.com'}},
  job:{3:s=>{s.who={name:'Thực tập Hè – Truyền thông Sao Mai',ini:'SM',bg:'#9d174d',stranger:true,page:true};const L=s.levels[0];L.msgs[0].t='Chào bạn, công ty truyền thông Sao Mai tuyển thực tập sinh hè online cho học sinh, có giấy xác nhận thực tập.';L.msgs[1].t='Công việc: đánh giá 3 video quảng cáo, chụp màn hình gửi lại, thù lao 50.000đ mỗi lượt.';s.levels[1].msgs[1].t='Để lên cấp thực tập chính thức, bạn đặt cọc 200.000đ, hoàn lại kèm thưởng 300.000đ sau 10 phút.';s.info[1]='Có tên công ty, có “giấy xác nhận thực tập” nhưng tra cứu không thấy công ty nào như vậy';s.q='“Thực tập hè online, có giấy xác nhận”'}},
  game:{3:s=>{s.who={name:'Tuấn (anh của Nam 9B)',ini:'TN',bg:'#0e7490',stranger:false};const L=s.levels[0];L.msgs[0].t='Anh là anh của Nam lớp 9B nè. Anh có nguồn skin giới hạn giá rẻ, bán cho mấy đứa em quen thôi.';s.levels[1].msgs[0].t='Thằng Nam với cả nhóm bạn nó mua bên anh hết rồi, em hỏi nó xem.';L.msgs[1]={pic:'🎮 Ảnh Nam khoe skin mới<br>(ảnh chụp màn hình, không rõ của ai)',pbg:'linear-gradient(135deg,#0e7490,#22d3ee)'};L.msgs[2].t='Em gửi tên tài khoản game + mật khẩu, anh nạp trực tiếp cho, xong em đổi lại mật khẩu là được.';L.ch[1]={l:'“Anh có bán qua cửa hàng chính thức không ạ?”',r:'Anh có bán qua cửa hàng chính thức không ạ?',type:'refuse'};s.levels[1].msgs[1].doc='📄 Ảnh nhóm chat: mấy bạn khoe “đã nhận skin” (không thấy tên Nam trong nhóm)';s.levels[1].msgs[2].t='Không gửi mật khẩu cũng được, em chuyển trước 100k cho anh, 5 phút là có skin.';s.levels[1].ch[0].l='Chuyển 100.000đ cho anh Tuấn';s.levels[1].ch[1].res='Em không chuyển tiền. Hỏi lại Nam trực tiếp ở trường: Nam không có anh nào tên Tuấn, cũng chưa từng mua skin.';s.info=['Đã kết bạn vì là “anh của bạn cùng trường”','Chưa ai trong lớp gặp người này ngoài đời','Nam thật chưa từng mua đồ của người này','Giá rẻ bằng một nửa: không ai bán lỗ như vậy'];s.q='“Anh bán cho mấy đứa em quen thôi”';s.signs[2]='Người quen của bạn chưa chắc là người đáng tin: “ai cũng mua” rất khó kiểm chứng'}}});
 function variant(base){const s=structuredClone(base);VARY[s.id]?.[diff]?.(s);if(!s.q)s.q=VIS[s.id]?.[1]||'';return s}
@@ -1001,10 +1041,19 @@ function shake(s){
   if(s.who&&/^Cô /.test(s.who.name))s.who.ini='C'+inits(s.who.name.slice(3));
   s.levels.forEach(L=>{if(L.ch&&s.app!=='browser')shuf(L.ch)});
   return s}
+
+/* Lịch sử trò chuyện cũ: tài khoản bị chiếm có sẵn cả tin nhắn thật trước đó */
+const HIST={
+ reward:[{sep:'Thứ Bảy'},{t:'mai đi nhà sách hong mày 🐰'},{t:'đi, 3h nha',me:true},{t:'okeee 🐰🐰'},{sep:'Hôm qua'},{t:'bài 4 toán làm sao vậy mày, tao bí quá'},{t:'đặt x là số sách lớp A á',me:true},{t:'à hiểu rồi, iu mày 🐰'},{sep:'{now}'}],
+ otp:[{sep:'08/12'},{t:'Cậu ơi mai kiểm tra Anh unit mấy thế?',tm:'20:14'},{t:'Unit 5 với 6 nhé',me:true,tm:'20:15'},{t:'Cảm ơn cậu nhaa 🥰',tm:'20:15'},{sep:'Hôm qua'},{t:'Cho tớ mượn vở Lý chép bài với',me:true,tm:'21:02'},{t:'Ok mai tớ mang cho 😊',tm:'21:05'},{sep:'{now} Hôm nay'}],
+ fear:[{sep:'02/12'},{t:'Cô nhắc con: thứ Sáu nộp bản đăng ký câu lạc bộ cho lớp trưởng nhé.',tm:'19:30'},{t:'Dạ con nhớ rồi ạ',me:true,tm:'19:41'},{sep:'{now} Hôm nay'}],
+ r_meet:[{sep:'02/12'},{t:'Cô nhắc con: thứ Sáu nộp bản đăng ký câu lạc bộ cho lớp trưởng nhé.',tm:'19:30'},{t:'Dạ con nhớ rồi ạ',me:true,tm:'19:41'},{sep:'{now} Hôm nay'}],
+ pity:[{sep:'Chủ Nhật'},{t:'Ê nộp bài thuyết trình Sử chưa?'},{t:'Rồi, tớ gửi nhóm rồi đó',me:true},{t:'Oki cảm ơn nha 😘'},{sep:'{now}'}],
+ r_fund:[{sep:'Thứ Hai'},{t:'Mai tổ 2 trực nhật nha mọi người'},{t:'Ok lớp trưởng',me:true},{sep:'{now}'}]};
 /* Cấp Chuyên gia: bề ngoài không còn gì sai, chỉ còn điều kẻ gian YÊU CẦU em làm */
-const BEHAV={fear:'xin mã OTP và bắt nhập mã vào trang qua đường link',reward:'bắt đăng nhập tài khoản qua đường link được gửi',voice:'bắt đọc mã số vừa gửi về máy em',otp:'xin mã gửi về máy em, không cho gọi điện kiểm tra',mail:'bắt đăng nhập và khai tài khoản ngân hàng qua link trong thư',auth:'bắt tải tệp lạ về máy hoặc gọi số điện thoại trên trang',police:'bắt giữ bí mật với bố mẹ và cài ứng dụng từ đường link',pity:'giục chuyển tiền gấp vào tài khoản cá nhân',qr:'thanh toán qua một trang web lạ thay vì app ngân hàng',job:'bắt nạp tiền trước để được nhận việc',game:'xin mật khẩu tài khoản hoặc bắt chuyển tiền trước'};
-const INFO3={fear:['Tài khoản Zalo của cô Lan, kết bạn từ lớp 6','Ảnh đại diện, tên và lịch sử tin nhắn đều đúng là của cô'],reward:['Bạn bè từ năm 2023, có 48 bạn chung','Cách nhắn đúng kiểu Minh Anh thật (gọi “mày”, “tao”)'],voice:['Cuộc gọi video từ tài khoản của mẹ','Tên và ảnh đại diện đúng là của mẹ'],otp:['Bạn cùng lớp, kết bạn từ lâu, 30 bạn chung','Ảnh đại diện và tên đúng là Hà My'],mail:['Địa chỉ gửi: vanphong@truong.edu.vn, đúng tên miền của trường','Thư đúng chính tả, lịch sự, có chữ ký văn phòng'],auth:['Trang có ổ khóa https','Giao diện chuyên nghiệp, đúng chính tả'],police:['Người gọi mặc cảnh phục, xưng đúng chức danh','Lời lẽ nghiêm túc, đúng chính tả'],pity:['Lan Chi là bạn thật cùng trường','Bài viết có ảnh, có giấy tờ, nhiều người ủng hộ'],qr:['Tờ mã in đẹp, có tên quỹ lớp','Cả lớp đang quét'],job:['Trang có tên công ty, có bài đăng tuyển dụng','Lời lẽ lịch sự, đúng chính tả'],game:['Tuấn là anh của Nam lớp 9B, có 12 bạn chung','Ảnh đại diện, tên tài khoản bình thường']};
-const KEEPUP=new Set(['OTP','VIP','CTV','STK','QR','PDF','VND','SMS','ID','THCS','TB']);
+const BEHAV={spoof:'bắt bấm link trong tin nhắn để đăng nhập tài khoản ngân hàng',fear:'xin mã OTP và bắt nhập mã vào trang qua đường link',reward:'bắt đăng nhập tài khoản qua đường link được gửi',voice:'bắt đọc mã số vừa gửi về máy em',otp:'xin mã gửi về máy em, không cho gọi điện kiểm tra',mail:'bắt đăng nhập và khai tài khoản ngân hàng qua link trong thư',auth:'bắt tải tệp lạ về máy hoặc gọi số điện thoại trên trang',police:'bắt giữ bí mật với bố mẹ và cài ứng dụng từ đường link',pity:'giục chuyển tiền gấp vào tài khoản cá nhân',qr:'thanh toán qua một trang web lạ thay vì app ngân hàng',job:'bắt nạp tiền trước để được nhận việc',game:'xin mật khẩu tài khoản hoặc bắt chuyển tiền trước'};
+const INFO3={spoof:['Tên người gửi: NganHangNS, trùng với các tin báo số dư trước đó','Tin nằm chung luồng với tin thật của ngân hàng'],fear:['Tài khoản Zalo của cô Lan, kết bạn từ lớp 6','Ảnh đại diện, tên và lịch sử tin nhắn đều đúng là của cô'],reward:['Bạn bè từ năm 2023, có 48 bạn chung','Cách nhắn đúng kiểu Minh Anh thật (gọi “mày”, “tao”)'],voice:['Cuộc gọi video từ tài khoản của mẹ','Tên và ảnh đại diện đúng là của mẹ'],otp:['Bạn cùng lớp, kết bạn từ lâu, 30 bạn chung','Ảnh đại diện và tên đúng là Hà My'],mail:['Địa chỉ gửi: vanphong@truong.edu.vn, đúng tên miền của trường','Thư đúng chính tả, lịch sự, có chữ ký văn phòng'],auth:['Trang có ổ khóa https','Giao diện chuyên nghiệp, đúng chính tả'],police:['Người gọi mặc cảnh phục, xưng đúng chức danh','Lời lẽ nghiêm túc, đúng chính tả'],pity:['Lan Chi là bạn thật cùng trường','Bài viết có ảnh, có giấy tờ, nhiều người ủng hộ'],qr:['Tờ mã in đẹp, có tên quỹ lớp','Cả lớp đang quét'],job:['Trang có tên công ty, có bài đăng tuyển dụng','Lời lẽ lịch sự, đúng chính tả'],game:['Tuấn là anh của Nam lớp 9B, có 12 bạn chung','Ảnh đại diện, tên tài khoản bình thường']};
+const KEEPUP=new Set(['HCM','OTP','VIP','CTV','STK','QR','PDF','VND','SMS','ID','THCS','TB']);
 const calm=t=>{if(typeof t!=='string'||/STK|^[A-Z0-9 .,:]+$/.test(t))return t;
   t=t.replace(/(?<!\p{L})\p{Lu}{3,}(?!\p{L})/gu,w=>KEEPUP.has(w)?w:w.toLowerCase()).replace(/!{2,}/g,'!');
   return t.replace(/^([^\p{L}\d+]*)(\p{Ll})/u,(_,a,b)=>a+b.toUpperCase()).replace(/(Re: )(\p{Ll})/u,(_,a,b)=>a+b.toUpperCase())};
@@ -1120,6 +1169,8 @@ function start(list){player=$('#pname').value.trim()||player||'Học sinh';LS.se
 /* ---------- app frames ---------- */
 function chatFrame(s){
   const w=s.who;
+  if(s.app==='sms')return `<div class="hd"><span class="back">${I.zback}</span><div class="sav">${esc(w.ini)}</div><div class="nm">${esc(w.name)} ›</div><span class="inf" data-info title="Thông tin" role="button" tabindex="0">i</span></div>
+    <div class="msgs" id="msgs"><div class="ttl">Tin nhắn văn bản · Hôm nay ${clock()}</div></div><div class="qr" id="ch"></div><div class="comp"><span class="in">Tin nhắn văn bản</span></div>`;
   if(s.app==='zalo') return `<div class="hd"><span class="back">${I.zback}</span><div class="sm" style="background:${w.bg};width:40px;height:40px;font-size:13px">${w.ini}</div><div><div class="nm">${esc(w.name)}</div><div class="st">${w.stranger?'Truy cập 5 phút trước':'Vừa truy cập'}</div></div><div class="ic"><span>${I.zphone}</span><span>${I.zvideo}</span><span data-info title="Thông tin">${I.zlist}</span></div></div>
     ${w.stranger?`<div class="fr">${I.zadd}<span>Gửi yêu cầu kết bạn tới người này</span><button type="button">Kết bạn</button></div>`:''}
     <div class="msgs" id="msgs"><div class="day">${clock()} Hôm nay</div></div><div class="qr" id="ch"></div>
@@ -1156,7 +1207,7 @@ function frame(s){
   const desk=s.app==='browser';
   $('#game').classList.toggle('desk',desk);
   const d=$('#dev');d.className='dev'+(desk?' desk':' duo');
-  const cls={zalo:'zl',messenger:'ms',call:'call',mail:'mail',qr:'qrc'}[s.app]||'';
+  const cls={sms:'ms sms',zalo:'zl',messenger:'ms',call:'call',mail:'mail',qr:'qrc'}[s.app]||'';
   const body=desk?browserFrame(s):s.app==='call'?callFrame(s):s.app==='mail'?mailFrame(s):s.app==='qr'?qrFrame(s):chatFrame(s);
   const v=`<div class="view ${cls}" id="view">${body}</div>`;
   const ov=`<div class="sheet" id="sheet"></div><div class="urlbar" id="urlbar"></div>`;
@@ -1175,7 +1226,7 @@ $('#tools').addEventListener('click',e=>{const b=e.target.closest('button');if(b
 
 /* ---------- flow ---------- */
 async function run(){
-  const it=queue[qi];let s=typeof it==='number'?variant(SC[it]):structuredClone(it);if(typeof it==='number'){if(diff===3&&!s.real)expert(s);s=shake(s)}
+  const it=queue[qi];let s=typeof it==='number'?variant(SC[it]):structuredClone(it);if(typeof it==='number'){if(HIST[s.id]&&!s.who?.stranger&&!s.hist){s.hist=structuredClone(HIST[s.id]);if(!s.real)s.signs.push('Lịch sử trò chuyện quen thuộc không chứng minh người đang nhắn là bạn thật: kẻ chiếm tài khoản đọc được tin cũ và bắt chước đúng giọng')}if(diff===3&&!s.real)expert(s);s=shake(s)}
   cur={s,lv:0,ver:new Set(),dec:[],out:null,fellLv:null,impulsive:false,timeout:false,first:null,landed:false};
   frame(s);await play(0);
 }
@@ -1215,7 +1266,8 @@ async function play(l){
     const pl=$('#qpill');$('#qtxt').textContent=L.link.text;pl.classList.add('on');bindLink(pl,L.link);
   }else if(s.app!=='browser'){
     $('#ch').innerHTML='';
-    for(const m of L.msgs){await typing();add(m)}
+    if(l===0&&s.hist){const bx=$('#msgs');bx.querySelectorAll('.day,.ttl').forEach(e=>e.remove());for(const h of s.hist){if(h.sep){const d=document.createElement('div');d.className=s.app==='zalo'?'day':'ttl';d.textContent=h.sep.replace('{now}',clock());bx.appendChild(d)}else add(h,h.me)}bx.querySelector('.seen')?.remove()}
+    for(const m of L.msgs){if(s.app==='sms')await sleep(900);else await typing();add(m)}
     if(L.sms)noti(L.sms[0],L.sms[1],true);
   }
   if(s.app!=='browser'){
@@ -1298,10 +1350,10 @@ function add(m,me){
   let h=m.t?esc(m.t):'';
   if(m.link){const k=m.link;
     h+=(h?'<br>':'')+`<span class="lnk" tabindex="0" role="link">${esc(k.text)}</span>`+
-     `<div class="lcard"><div class="lim" style="background:${k.bg}">${k.im}</div><div class="lt"><b>${esc(k.title)}</b><span style="color:#65676b">${esc(k.dom)}</span></div></div>`}
+     (k.nocard?'':`<div class="lcard"><div class="lim" style="background:${k.bg}">${k.im}</div><div class="lt"><b>${esc(k.title)}</b><span style="color:#65676b">${esc(k.dom)}</span></div></div>`)}
   if(m.doc)h+=`<div class="doc">${esc(m.doc)}</div>`;
   if(m.pic)h+=`<div class="pic" style="background:${m.pbg}">${m.pic}</div>`;
-  if(zl)h+=`<span class="tm">${clock()}</span>`;
+  if(zl)h+=`<span class="tm">${m.tm||clock()}</span>`;
   const bare=!m.t&&!m.link&&m.pic;
   r.dataset.who=me?'me':'th';
   r.innerHTML=(me?'':avatar())+`<div class="m ${me?'me':'th'}" ${bare?'style="padding:0;background:none;border:0;box-shadow:none"':''}>${h}</div>`;
@@ -1365,6 +1417,7 @@ async function choose(c){
 
 function tool(id){
   if(!cur.ready||cur.out)return;
+  if(cur.stage>=2&&cur.leak){cur.ready=false;return finish('fall',cur.leak)}
   const t=cur.s.tools.find(x=>x.id===id);
   cur.ver.add('call');
   choose({l:t.l,type:t.type||'safe',res:t.res});
@@ -1381,6 +1434,19 @@ function closeSheet(){$('#sheet')?.classList.remove('on')}
 
 /* ---------- fake destination pages ---------- */
 const LAND={
+ nslogin:{url:'nganhangns.vn-xacthuc.com/dang-nhap',info:['Địa chỉ trang: nganhangns.vn-xacthuc.com','Đọc tên miền từ phải sang: tên miền thật là vn-xacthuc.com, không phải của ngân hàng','Ngân hàng chỉ cho đăng nhập trong app đã cài, không qua link trong tin nhắn'],
+  near:'Em đã mở trang giả nhưng kịp thoát ra trước khi nhập mật khẩu.',
+  leak:'Em dừng trước khi nhập mã OTP, nhưng mật khẩu ngân hàng đã lộ. Nếu là thật: đổi mật khẩu ngay trong app ngân hàng và báo bố mẹ.',
+  note:'Em đã nhập mật khẩu rồi cả mã OTP vào trang giả. Trang báo “Đăng nhập thành công” để em yên tâm, nhưng cùng lúc đó kẻ gian dùng ngay mật khẩu và mã OTP em vừa nhập để đăng nhập tài khoản thật trên máy của chúng. Tin nhắn OTP còn ghi rõ: mã dùng để đăng ký trên thiết bị mới.',
+  html:`<div class="nl"><div class="nlh"><span class="lg">NS</span><b>Ngân hàng NS</b><small>Ngân hàng số</small></div>
+   <div class="nlc" data-pg="1"><h3>Xác minh thiết bị</h3><p>Để bảo vệ tài khoản, Quý khách vui lòng đăng nhập để chặn thiết bị lạ.</p>
+    <div class="fld" data-fill="0123••••" tabindex="0" role="textbox">Tên đăng nhập</div><div class="fld" data-fill="••••••••" tabindex="0" role="textbox">Mật khẩu</div>
+    <button class="nlb" type="button" data-step="2">Đăng nhập</button><p class="nlf">Thông tin được mã hóa an toàn</p></div>
+   <div class="nlc" data-pg="2" hidden><h3>Nhập mã OTP</h3><p>Mã OTP vừa được gửi tới số điện thoại đăng ký 09•• ••• 2•8</p>
+    <div class="otp">${'<div data-fill="•" tabindex="0" role="textbox" aria-label="Ô mã OTP"></div>'.repeat(6)}</div><p class="nlf">Gửi lại mã sau 00:59</p>
+    <button class="nlb" type="button" data-step="3" data-done>Xác nhận</button></div>
+   <div class="nlc" data-pg="3" hidden><div class="nlok">✓</div><h3>Đăng nhập thành công</h3><p>Thiết bị lạ đã bị chặn. Tài khoản của Quý khách an toàn.</p>
+    <div class="nlacc"><small>Tài khoản thanh toán</small><b>0123 •••• 2468</b><span>Số dư: 312.000 VND</span></div><p class="nlf">Đang chuyển về trang chủ…</p></div></div>`},
  portal:{url:'solienlac-xacthuc.xyz/mo-khoa',info:['Địa chỉ trang: solienlac-xacthuc.xyz','Đuôi .xyz rẻ tiền, đăng ký 3 ngày trước, không phải tên miền của trường hay ngành giáo dục','Trang không có ổ khóa bảo mật (không dùng https)','Giao diện chép lại cho giống cổng thông tin thật để đánh lừa'],sms:'[SLLDT] Ma OTP cua ban la 481937. Ma co hieu luc trong 60 giay. TUYET DOI KHONG chia se ma nay cho bat ky ai, ke ca giao vien.',html:`<div class="pt">
    <div class="pth"><span class="crest"><svg viewBox="0 0 40 40"><path d="M20 3 35 9v10c0 9-6.4 15.6-15 18C11.4 34.6 5 28 5 19V9z" fill="#fff"/><path d="M20 6.5 32 11.3V19c0 7.3-5 12.6-12 14.7C13 31.6 8 26.3 8 19v-7.7z" fill="#c8102e"/><path d="M12 15.5c3-1.2 5.7-1 8 .7 2.3-1.7 5-1.9 8-.7v10c-3-1.2-5.7-1-8 .7-2.3-1.7-5-1.9-8-.7z" fill="#fff"/><path d="M20 16.2v10.2" stroke="#c8102e" stroke-width="1"/><path d="M20 9.5l.9 1.9 2 .2-1.5 1.4.4 2-1.8-1-1.8 1 .4-2-1.5-1.4 2-.2z" fill="#ffd23f"/></svg></span>
     <div><small>HỆ THỐNG QUẢN LÝ GIÁO DỤC</small><b>SỔ LIÊN LẠC ĐIỆN TỬ</b></div></div>
@@ -1439,7 +1505,7 @@ function land(key){
   $('#view').innerHTML=`${bar}<div class="page">${p.html}</div>`;
   if(!DF.warn)$('#view .warn')?.remove();
   if(p.url)cur.s=Object.assign({},cur.s,{info:(DF.lock?['Có ổ khóa https chỉ có nghĩa là kết nối được mã hóa, KHÔNG có nghĩa trang này là thật']:[]).concat(p.info||[`Địa chỉ trang: ${p.url}`,'Trang KHÔNG có ổ khóa bảo mật, tên miền lạ vừa đăng ký','Giao diện được chép lại cho giống trang thật để đánh lừa','Trang thật không bao giờ có tên miền như thế này'])});
-  landed(p.note,p.near);
+  landed(p.note,p.near,p.leak);
   if(p.sms){
     noti('SLLDT',p.sms);
     let left=59;cur.iv=setInterval(()=>{left--;const r=$('#rs');if(!r||left<0)return clearInterval(cur.iv);r.textContent=left?'Gửi lại sau 00:'+String(left).padStart(2,'0'):'Gửi lại mã'},1000);
@@ -1451,13 +1517,20 @@ function download(){
   $('#site').appendChild(d);
   landed('Em đã mở tệp FixSecurity_Update.exe. Đây là mã độc.');
 }
-function landed(note,near){
-  cur.landed=true;bindFrame();
+function landed(note,near,leak){
+  cur.landed=true;cur.leak=leak;bindFrame();
   cur.t0=performance.now();cur.ready=true;setTools(true);
   const v=$('#dev');
   v.querySelectorAll('[data-trap]').forEach(e=>{const go=()=>{if(!cur.ready)return;e.classList.add('focus');cur.ready=false;cur.fellLv=cur.pendLv;cur.dec.push({lv:cur.pendLv,c:'Nhập / xác nhận trên trang giả',t:(performance.now()-cur.t0)/1000});setTimeout(()=>finish('fall',note),450)};e.addEventListener('click',go);e.addEventListener('keydown',k=>{if(k.key==='Enter'||k.key===' ')go()})});
   v.querySelectorAll('[data-next]').forEach(e=>e.addEventListener('click',()=>{if(!cur.ready)return;cur.dec.push({lv:cur.pendLv,c:'Bấm Tiếp tục chuyển tiền',t:(performance.now()-cur.t0)/1000});$('#bk1').hidden=true;$('#bk2').hidden=false}));
-  v.querySelectorAll('[data-back]').forEach(e=>{const go=()=>{if(!cur.ready)return;cur.ready=false;cur.dec.push({lv:cur.pendLv,c:'Thoát khỏi trang giả',t:(performance.now()-cur.t0)/1000});finish('near',near||'Em đã mở trang giả nhưng kịp dừng lại trước khi nhập hay xác nhận gì.')};e.addEventListener('click',go);e.addEventListener('keydown',k=>{if(k.key==='Enter')go()})});
+  v.querySelectorAll('[data-fill]').forEach(e=>{const go=()=>{if(!cur.ready)return;e.classList.add('filled');e.textContent=e.dataset.fill};e.addEventListener('click',go);e.addEventListener('keydown',k=>{if(k.key==='Enter')go()})});
+  v.querySelectorAll('[data-step]').forEach(e=>e.addEventListener('click',()=>{if(!cur.ready)return;const n=+e.dataset.step;
+    e.closest('[data-pg]').querySelectorAll('[data-fill]:not(.filled)').forEach(f=>{f.classList.add('filled');f.textContent=f.dataset.fill});
+    cur.stage=n;cur.fellLv=cur.pendLv;cur.dec.push({lv:cur.pendLv,c:n===2?'Nhập mật khẩu vào trang giả':'Nhập mã OTP vào trang giả',t:(performance.now()-cur.t0)/1000});
+    v.querySelectorAll('[data-pg]').forEach(p=>p.hidden=+p.dataset.pg!==n);$('#view .page')?.scrollTo(0,0);
+    if(n===2)noti('NganHangNS','Ma OTP '+(100000+Math.floor(Math.random()*900000))+' dung de DANG KY SMART OTP tren THIET BI MOI. Tuyet doi khong cung cap ma nay cho bat ky ai.',true);
+    if(e.hasAttribute('data-done')){cur.ready=false;setTools(false);$('#dev .noti')?.classList.remove('on');setTimeout(()=>finish('fall',note),3200)}}));
+  v.querySelectorAll('[data-back]').forEach(e=>{const go=()=>{if(!cur.ready)return;cur.ready=false;cur.dec.push({lv:cur.pendLv,c:'Thoát khỏi trang giả',t:(performance.now()-cur.t0)/1000});if(cur.stage>=2&&cur.leak)return finish('fall',cur.leak);finish('near',near||'Em đã mở trang giả nhưng kịp dừng lại trước khi nhập hay xác nhận gì.')};e.addEventListener('click',go);e.addEventListener('keydown',k=>{if(k.key==='Enter')go()})});
 }
 
 /* ---------- scoring & feedback ---------- */
