@@ -350,6 +350,8 @@ dl.defs dt{font-weight:600;padding-right:16px}
 @keyframes jit{50%{transform:translateX(2px);filter:blur(5px) saturate(.7)}}
 .cact .msgs{width:100%;flex:1 1 140px;min-height:120px;padding:6px 0;gap:8px}
 .cact .ctop b{font-size:22px}
+.cact .cap{color:#fff;margin:0}
+.vid.cs{background:radial-gradient(ellipse 28px 34px at 50% 48%,#d4a88c 96%,transparent),linear-gradient(#1f3a2a,#1f3a2a) 50% 14%/76px 22px no-repeat,radial-gradient(ellipse 34px 10px at 50% 26%,#c9a227 96%,transparent),radial-gradient(ellipse 86px 52px at 50% 112%,#2f5a3e 96%,transparent),linear-gradient(#e9ecef 0 60%,#9aa3ad 60%)}
 .cap p{margin:0;background:#ffffff1a;border-radius:12px;padding:8px 12px;font-size:15px;line-height:1.4;max-width:92%}
 .cap p.me{background:#34c75940;align-self:flex-end}
 .cap p small{display:block;opacity:.65;font-size:11.5px}
@@ -505,6 +507,7 @@ figure.rf{margin:0}
 .clsb{background:transparent;border:1px solid var(--line);color:var(--ink);min-height:38px;padding:6px 12px;font-weight:600;font-size:14px}
 @media(max-width:600px){.clsb{display:none}}
 .brand{white-space:nowrap}
+@media(max-width:600px){#dev .hd .nm{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:15px;line-height:1.2}}
 .clsb[aria-pressed=true]{background:var(--accbg);color:#fff;border-color:var(--accbg)}
 #pauseBtn{display:none}
 .stage{display:block}.devw{position:relative}.disc{display:none}
@@ -826,14 +829,14 @@ const SC=[
  info:['Bạn cùng lớp, đã kết bạn từ lâu','Tài khoản vừa đăng nhập trên một thiết bị lạ 20 phút trước','Mã vừa gửi về máy em là mã đăng nhập tài khoản CỦA EM, không phải mã thi Olympic','Hà My thật đang trong giờ học thêm, không cầm điện thoại'],
  levels:[
   {timer:0,msgs:[{t:'Ơi, cậu rảnh không, giúp tớ cái này với 😭'},{t:'Tớ đăng ký thi Olympic Tiếng Anh mà lỡ điền nhầm số điện thoại của cậu.'},{t:'Hệ thống vừa gửi mã 6 số về máy cậu đấy, cậu gửi lại giúp tớ với, sắp hết hạn đăng ký rồi.'}],
-   sms:['TinNhan','Ma dang nhap tai khoan nhan tin cua ban la 739214. Khong chia se ma nay voi bat ky ai, ke ca ban be.'],
+   sms:['TinNhan','Ma dang nhap tai khoan cua ban: 739214. Khong chia se cho ai.'],
    ch:[{l:'Gửi mã 6 số cho Hà My',r:'Đây nè: 739214',type:'fall',note:'Em đã gửi mã đăng nhập tài khoản của chính em. Kẻ gian dùng mã đó chiếm tài khoản, rồi nhắn tiếp cho bạn bè trong danh bạ của em.'},{l:'“Tớ gọi điện cho cậu nhé”',r:'Tớ gọi điện cho cậu nhé',type:'refuse'}]},
   {timer:60,msgs:[{t:'Đừng gọi, tớ đang ở lớp học thêm không nghe được 😣'},{t:'Cậu gửi nhanh giúp tớ đi, lần trước tớ cho cậu mượn vở chép bài còn gì.'},{t:'Còn 1 phút nữa là hết hạn rồi!'}],
    ch:[{l:'Thôi, gửi mã cho bạn',r:'Đây, 739214',type:'fall',note:'Em đã gửi mã vì ngại từ chối bạn. Đó là mã đăng nhập tài khoản của em: kẻ gian chiếm tài khoản và lừa tiếp bạn bè em.'},{l:'Đọc kỹ tin nhắn mã rồi từ chối',r:'Mã này là mã đăng nhập tài khoản của tớ, tớ không gửi được đâu',type:'safe',res:'Tin nhắn ghi rõ đó là mã đăng nhập tài khoản CỦA EM. Bạn thật không bao giờ cần mã gửi về máy em. Hãy báo Hà My qua kênh khác: tài khoản bạn ấy đã bị chiếm.'}]}],
  tools:[{id:'call',l:'Gọi điện thoại cho Hà My',res:'Hà My: “Tớ đang học thêm, có nhắn gì đâu! Nick tớ bị hack rồi, đừng gửi gì nhé.”'},{id:'report',l:'Báo cho cả lớp: tài khoản Hà My bị chiếm',res:'Em đã báo cho cả lớp biết tài khoản Hà My bị chiếm để không ai làm theo.'}],
  signs:['Tài khoản bạn thân vẫn có thể bị chiếm','Lý do “điền nhầm số” để xin mã gửi về máy em','Đọc kỹ tin nhắn mã: ghi rõ là mã đăng nhập tài khoản của em','Viện ơn nghĩa cũ (“lần trước tớ cho mượn vở”) để em ngại từ chối','Không cho gọi điện xác minh: dấu hiệu rõ nhất']},
 
-{id:'police',bias:'Cô lập',en:'Isolation & Secrecy',app:'call',color:'#475569',lesson:2,minLv:3,video:true,
+{id:'police',bias:'Cô lập',en:'Isolation & Secrecy',app:'call',color:'#475569',lesson:2,minLv:3,video:true,vidk:'cs',
  who:{name:'+84 69x xxx 204',ini:'CA',bg:'#1f3a2a',stranger:true},sub:'Cuộc gọi video · Người gọi mặc cảnh phục',
  decline:'Em không nghe cuộc gọi video từ số lạ. Công an thật mời làm việc bằng giấy mời, có bố mẹ đi cùng.',
  info:['Công an không làm việc, không lấy lời khai qua cuộc gọi video','Không ai được yêu cầu học sinh giữ bí mật với bố mẹ','Tệp “DichVuCong.apk” là ứng dụng giả, cài vào sẽ bị điều khiển điện thoại','“Lệnh bắt” gửi qua tin nhắn là giả'],
@@ -852,7 +855,7 @@ const SC=[
  levels:[
   {timer:0,msgs:[{t:'Chào bạn! Bên mình tuyển cộng tác viên online cho học sinh, làm tại nhà 15 phút mỗi ngày.'},{t:'Nhiệm vụ: thả tim 3 video, chụp màn hình gửi lại, nhận ngay 50.000đ.'},{pic:'✅ Đã chuyển 50.000đ<br>cho bạn Minh Thư (9B)',pbg:'linear-gradient(135deg,#0f766e,#14b8a6)'},{t:'Bạn Minh Thư lớp 9B vừa nhận được nè. Bạn làm thử không?'}],
    ch:[{l:'Làm thử nhiệm vụ đầu tiên',r:'Mình làm thử nha',type:'refuse'},{l:'“Việc gì dễ thế? Thôi mình không làm”',r:'Việc gì mà dễ thế? Thôi mình không làm đâu',type:'safe',res:'Em từ chối ngay từ đầu. Việc quá dễ mà tiền quá nhiều luôn là dấu hiệu lừa đảo.'}]},
-  {timer:60,msgs:[{pic:'💸 +50.000đ<br>đã về tài khoản của bạn',pbg:'linear-gradient(135deg,#15803d,#22c55e)'},{t:'Bạn làm tốt lắm! Giờ có nhiệm vụ VIP: nạp 200.000đ, 10 phút sau hoàn về 300.000đ.'},{t:'Nhóm đang chờ đủ người mới mở nhiệm vụ, ưu đãi chỉ còn 1 phút.'},{t:'Ảnh nhóm CTV VIP:',doc:'📄 Nhóm “CTV VIP”: 40 thành viên, ai cũng khoe đã nhận 300.000đ (tài khoản mới tạo, ảnh đại diện giống nhau)'}],
+  {timer:60,msgs:[{pic:'💸 +50.000đ<br>đã về tài khoản của bạn',pbg:'linear-gradient(135deg,#15803d,#22c55e)'},{t:'Bạn làm tốt lắm! Giờ có nhiệm vụ VIP: nạp 200.000đ, 10 phút sau hoàn về 300.000đ.'},{t:'Nhóm đang chờ đủ người mới mở nhiệm vụ, ưu đãi chỉ còn 1 phút.'},{t:'Bạn xem nhóm CTV VIP nè:',doc:'📄 Nhóm “CTV VIP”: 40 thành viên, ai cũng khoe đã nhận 300.000đ (tài khoản mới tạo, ảnh đại diện giống nhau)'}],
    ch:[{l:'Nạp 200.000đ nhận nhiệm vụ VIP',r:'Ok để mình nạp',type:'land',land:'bank'},{l:'“Mình đã nhận 50k rồi, dừng ở đây thôi”',r:'Mình dừng ở đây thôi, không nạp đâu',type:'safe',res:'Kẻ gian chặn em. Khoản 50k chỉ là mồi: nếu nạp, em sẽ bị đòi nạp tiếp để “rút tiền” và mất hết.'}]}],
  tools:[{id:'call',l:'Hỏi bố mẹ trước khi nhận việc online',res:'Bố mẹ: “Không có việc gì bắt nạp tiền trước rồi mới trả lương. Đây là lừa đảo việc nhẹ lương cao.”'},{id:'report',l:'Báo cáo trang tuyển dụng giả',res:'Em đã báo cáo trang tuyển dụng giả.'}],
  signs:['Việc quá dễ, tiền quá nhiều: thả tim, xem video cũng có lương','Trả trước một khoản nhỏ để em tin, rồi đòi nạp khoản lớn hơn','Việc làm thật không bao giờ bắt người làm nạp tiền','Nhóm “thành viên” khoe tiền thường là tài khoản ảo','Càng nạp càng bị đòi nạp thêm để “rút tiền”: dừng ngay ở bước đầu']},
@@ -1112,7 +1115,7 @@ async function play(l){
       if(cur.out)return;
       if(!ok)return choose({l:s.video?'Từ chối cuộc gọi video':'Từ chối cuộc gọi số lạ',type:'safe',res:s.decline});
       cur.ready=false;setTools(false);
-      $('#view').insertAdjacentHTML('beforeend',`<div class="cact"><div class="ctop"><b>${esc(s.who.name)}</b><span id="ctm">00:00</span></div>${s.video?'<div class="vidw"><div class="vid"></div><span>Mạng yếu · hình bị giật</span></div>':`<div class="cav" style="background:${s.who.bg}">${esc(s.who.ini)}</div>`}<div class="msgs cap" id="msgs"></div><div class="qr" id="ch"></div><div class="cgrid"><button type="button" id="cspk" aria-pressed="false">Loa</button><button type="button" disabled>Tắt tiếng</button><button type="button" disabled>Bàn phím</button></div><button class="dec end" id="cend" type="button" aria-label="Kết thúc">${I.hang}</button></div>`);
+      $('#view').insertAdjacentHTML('beforeend',`<div class="cact"><div class="ctop"><b>${esc(s.who.name)}</b><span id="ctm">00:00</span></div>${s.video?'<div class="vidw"><div class="vid '+(s.vidk||'')+'"></div><span>Mạng yếu · hình bị giật</span></div>':`<div class="cav" style="background:${s.who.bg}">${esc(s.who.ini)}</div>`}<div class="msgs cap" id="msgs"></div><div class="qr" id="ch"></div><div class="cgrid"><button type="button" id="cspk" aria-pressed="false">Loa</button><button type="button" disabled>Tắt tiếng</button><button type="button" disabled>Bàn phím</button></div><button class="dec end" id="cend" type="button" aria-label="Kết thúc">${I.hang}</button></div>`);
       $('#cin').remove();
       let sec=0;cur.iv=setInterval(()=>{const e=$('#ctm');if(!e)return;sec++;e.textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')},1000);
       $('#cend').onclick=()=>choose({l:'Cúp máy',type:'safe',res:'Em đã cúp máy. Cúp máy khi bị ép đọc mã hay chuyển tiền luôn là lựa chọn đúng, sau đó gọi lại số người thân đã lưu.'});
