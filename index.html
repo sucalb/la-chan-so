@@ -1196,9 +1196,10 @@ const voiceFor=g=>{if(!VVS.length)return null;const m=VVS.find(v=>/namminh|nam m
 const natural=()=>!!VV&&VSCORE(VV)>=10;
 if(window.speechSynthesis){pickVoice();try{speechSynthesis.addEventListener('voiceschanged',pickVoice)}catch{}}
 let AUD=null,AUDS=new Set();fetch('audio/index.json').then(r=>r.ok?r.json():[]).then(a=>{AUDS=new Set(a)}).catch(()=>{});
-function hush(){try{speechSynthesis.cancel()}catch{}if(AUD){AUD.pause();AUD=null}}
-function say(t,key){t=String(t).replace(/^\(.*?\)\s*/,'');return new Promise(res=>{let done=false;const f=()=>{if(!done){done=true;res()}};
-  if(key&&AUDS.has(key)){AUD=new Audio('audio/'+key+'.mp4');AUD.onended=AUD.onerror=f;AUD.play().catch(f);return}
+let SAYDONE=null;
+function hush(){try{speechSynthesis.cancel()}catch{}if(AUD){AUD.pause();AUD=null}const f=SAYDONE;SAYDONE=null;f&&f()}
+function say(t,key){t=String(t).replace(/^\(.*?\)\s*/,'');hush();return new Promise(res=>{let done=false;const f=()=>{if(!done){done=true;if(SAYDONE===f)SAYDONE=null;res()}};SAYDONE=f;
+  if(key&&AUDS.has(key)){const a=new Audio('audio/'+key+'.mp4');AUD=a;a.onended=a.onerror=f;a.play().catch(f);const g=()=>{if(done)return;if(a.paused&&!paused&&AUD!==a)return f();if(!paused&&a.duration&&a.currentTime>=a.duration-.05)return f();setTimeout(g,500)};setTimeout(g,1000);setTimeout(()=>{if(!paused)f()},20000);return}
   if(!window.speechSynthesis||!VV||!t)return res();
   const u=new SpeechSynthesisUtterance(t),v=voiceFor(cur?.s?.g);u.voice=v;u.lang=v.lang;u.rate=natural()?1:.92;u.pitch=cur?.s?.g==='m'?.9:1;
   u.onend=u.onerror=f;setTimeout(f,3000+t.length*120);speechSynthesis.speak(u)})}
