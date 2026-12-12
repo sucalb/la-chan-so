@@ -36,6 +36,6 @@ Toàn bộ học liệu nằm trong `index.html`.
 
 ## Giọng đọc cuộc gọi
 
-Lời thoại trong các tình huống cuộc gọi được đọc bằng file ghi âm trong thư mục `audio/`, tên file theo mẫu `<tình huống>-<cấp>-<lượt>-<câu>.mp3` (ví dụ `voice-1-0-2.mp3`). Danh sách file nằm trong `audio/index.json`.
+Lời thoại trong các tình huống cuộc gọi được đọc bằng file ghi âm trong thư mục `audio/`, tên file theo mẫu `<tình huống>-<cấp>-<lượt>-<câu>.m4a` (ví dụ `voice-1-0-2.m4a`). Danh sách file nằm trong `audio/index.json`.
 
-Các file hiện có được tạo bằng giọng đọc tiếng Việt tổng hợp (giọng nữ HoaiMy, giọng nam NamMinh). Thầy cô có thể thay bằng giọng ghi âm thật: ghi lại câu thoại, lưu thành mp3 cùng tên rồi ghi đè file cũ. Câu nào không có file thì trò chơi dùng giọng đọc sẵn có của trình duyệt.
+Các file hiện có được tạo bằng giọng đọc tiếng Việt tổng hợp (giọng nữ HoaiMy, giọng nam NamMinh). Thầy cô có thể thay bằng giọng ghi âm thật: ghi lại câu thoại, lưu thành file .m4a cùng tên rồi ghi đè file cũ. Câu nào không có file thì trò chơi dùng giọng đọc sẵn có của trình duyệt.

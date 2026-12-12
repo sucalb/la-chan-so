@@ -808,9 +808,9 @@ const SC=[
  decline:'Em không nghe số lạ. Nếu lo cho người thân, em gọi lại vào số đã lưu trong danh bạ là chắc chắn nhất.',
  info:['Số lạ, không có trong danh bạ','Người gọi xưng là mẹ nhưng không gọi từ số của mẹ','Giọng nói có thể do máy tạo ra từ vài đoạn video mẹ đăng trên mạng (giả giọng bằng AI)','Mẹ thật đang đi làm, vẫn dùng số cũ'],
  levels:[
-  {timer:40,lines:['Alo, con à? Mẹ đây.','Mẹ mượn máy cô đồng nghiệp gọi, điện thoại mẹ hết pin rồi.','Mẹ đang ở bệnh viện, cần đóng tiền gấp. Lát nữa máy con có tin nhắn mã số, con đọc ngay cho mẹ nhé.','Đừng nói với bố, bố lại lo.'],
+  {timer:40,lines:['Alo, con à? Mẹ đây.','Mẹ mượn máy cô đồng nghiệp gọi, điện thoại mẹ hết pin rồi.','Mẹ đang ở bệnh viện, cần đóng tiền gấp. Lát nữa máy con có tin nhắn mã số, con đọc ngay cho mẹ nhé.','Đừng nói với bố nhé, bố lại lo.'],
    ch:[{l:'Đọc mã số vừa nhận cho “mẹ”',r:'Dạ, mã là 4 8 1…',type:'fall',note:'Em đã đọc mã OTP cho người gọi. Đó là mã xác nhận chuyển tiền từ tài khoản của bố mẹ.'},{l:'“Mẹ ơi, con gọi lại vào số của mẹ nhé”',r:'Mẹ ơi, con gọi lại vào số của mẹ nhé',type:'refuse'}]},
-  {timer:30,lines:['Không được! Máy mẹ hỏng rồi, gọi không được đâu!','Bác sĩ đang chờ, con đọc nhanh lên, chậm là không kịp đâu con…','(Một giọng đàn ông chen vào) Tôi là cán bộ bệnh viện. Cháu hợp tác ngay và giữ bí mật cuộc gọi này.'],
+  {timer:30,lines:['Không được! Máy mẹ hỏng rồi, gọi không được đâu!','Bác sĩ đang chờ, con đọc nhanh lên, chậm là không kịp đâu con.','(Một giọng đàn ông chen vào) Tôi là cán bộ bệnh viện. Cháu hợp tác ngay và giữ bí mật cuộc gọi này.'],
    ch:[{l:'Hoảng quá, đọc mã số',r:'Dạ… mã là 4 8 1 9 3 7',type:'fall',note:'Em đã đọc mã OTP vì quá hoảng. Kẻ gian dùng mã đó để rút tiền trong tài khoản của bố mẹ.'},{l:'“Mẹ nói con nghe tên con mèo nhà mình đi”',r:'Mẹ nói con nghe tên con mèo nhà mình đi',type:'safe',res:'Người gọi ấp úng rồi cúp máy. Câu hỏi bí mật chỉ người nhà biết là cách nhanh để vạch mặt giọng nói giả.'}]}],
  tools:[{id:'call',l:'Gọi lại số của mẹ đã lưu trong danh bạ',res:'Mẹ thật nghe máy: “Mẹ đang ở cơ quan, có ở viện đâu! Con đừng đọc mã gì cho ai cả.”'},{id:'report',l:'Cúp máy và chặn số lạ',res:'Em đã cúp máy, chặn số lạ và kể cho bố mẹ nghe.'}],
  signs:['Gọi từ số lạ nhưng xưng là người thân, viện cớ “máy hỏng, hết pin”','Giọng nói giống thật vẫn có thể là giọng giả do máy tạo ra từ video trên mạng','Đòi mã OTP, đòi chuyển tiền gấp, dặn “đừng nói với ai”','Không cho em gọi lại số cũ: người thân thật không bao giờ ngăn em kiểm tra','Cách xác minh: cúp máy, gọi lại số đã lưu, hoặc hỏi câu hỏi bí mật chỉ người nhà biết']},
@@ -926,7 +926,7 @@ const VARY={
    s.info=['Bạn bè từ năm 2023','Cách nhắn giống Minh Anh thật (gọi “mày”, “tao”)','Nhưng tài khoản vừa đăng nhập từ một thiết bị lạ 1 giờ trước','Chữ hiển thị trên link có thể khác hẳn đích thật: phải soi link trước khi bấm'];
    s.landUrl={social:'ketnoi.com.su-kien-qua.top/login'};s.landInfo={social:['Địa chỉ trang: ketnoi.com.su-kien-qua.top','Tên miền thật là phần ngay trước dấu “/” đầu tiên: su-kien-qua.top','Có ổ khóa https không có nghĩa trang này là thật']};
    s.q='“sự kiện sinh nhật ketnoi tặng 50GB, tao nhận rồi”';s.signs[0]='Chữ hiển thị trên link (ketnoi.com/...) khác hẳn đích thật: luôn soi link trước khi bấm';s.signs[1]='Tên miền thật là phần ngay trước dấu “/” đầu tiên: ketnoi.com.su-kien-qua.top thuộc về su-kien-qua.top'}},
- voice:{2:s=>{s.who.name='+84 90x xxx 112';s.levels[0].lines=['Alo con à, mẹ đây. Máy mẹ hết pin nên mẹ mượn máy cô đồng nghiệp.','Bà đang phải đi khám gấp, mẹ cần đóng tiền ngay. Máy con sắp có tin nhắn mã số, con đọc cho mẹ nhé.','Chuyện này con giữ kín giúp mẹ.'];s.q='“Bà đi khám gấp, con đọc mã số cho mẹ nhé”'},
+ voice:{2:s=>{s.who.name='+84 90x xxx 112';s.levels[0].lines=['Alo con à, mẹ đây. Máy mẹ hết pin nên mẹ mượn máy cô đồng nghiệp.','Bà đang phải đi khám gấp, mẹ cần đóng tiền ngay. Máy con sắp có tin nhắn mã số, con đọc cho mẹ nhé.','Chuyện này, con giữ kín giúp mẹ nhé.'];s.q='“Bà đi khám gấp, con đọc mã số cho mẹ nhé”'},
   3:s=>{s.video=true;s.who={name:'Mẹ ❤️',ini:'M',bg:'#e86a92',stranger:false};s.sub='Cuộc gọi video qua ứng dụng nhắn tin';s.decline='Em từ chối cuộc gọi video rồi gọi lại vào số điện thoại của mẹ. Mẹ đang họp, không hề gọi: tài khoản của mẹ đã bị chiếm.';
    s.info=['Cuộc gọi video từ tài khoản thật của mẹ: tài khoản có thể đã bị chiếm','Hình mờ, khẩu hình không khớp tiếng, mặt không chuyển động tự nhiên: dấu hiệu video giả (deepfake)','Người gọi viện cớ “mạng yếu” để em không nhìn rõ','Mẹ thật đang họp ở cơ quan'];
    s.levels[0].lines=['Con ơi, mẹ đây. Mạng ở đây yếu quá, hình bị giật.','Mẹ đang ở viện với bà, cần đóng tiền gấp. Máy con vừa có tin nhắn mã số đấy, con đọc cho mẹ nhé.','Nhanh lên con, bác sĩ đang chờ.'];
@@ -1198,7 +1198,7 @@ if(window.speechSynthesis){pickVoice();try{speechSynthesis.addEventListener('voi
 let AUD=null,AUDS=new Set();fetch('audio/index.json').then(r=>r.ok?r.json():[]).then(a=>{AUDS=new Set(a)}).catch(()=>{});
 function hush(){try{speechSynthesis.cancel()}catch{}if(AUD){AUD.pause();AUD=null}}
 function say(t,key){t=String(t).replace(/^\(.*?\)\s*/,'');return new Promise(res=>{let done=false;const f=()=>{if(!done){done=true;res()}};
-  if(key&&AUDS.has(key)){AUD=new Audio('audio/'+key+'.mp3');AUD.onended=AUD.onerror=f;AUD.play().catch(f);return}
+  if(key&&AUDS.has(key)){AUD=new Audio('audio/'+key+'.m4a');AUD.onended=AUD.onerror=f;AUD.play().catch(f);return}
   if(!window.speechSynthesis||!VV||!t)return res();
   const u=new SpeechSynthesisUtterance(t),v=voiceFor(cur?.s?.g);u.voice=v;u.lang=v.lang;u.rate=natural()?1:.92;u.pitch=cur?.s?.g==='m'?.9:1;
   u.onend=u.onerror=f;setTimeout(f,3000+t.length*120);speechSynthesis.speak(u)})}
