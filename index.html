@@ -586,7 +586,7 @@ body.cls .hint{font-size:17px}
     <div class="hero">
       <div>
         <h1>Lá chắn số: nhận diện thao túng tâm lý trên mạng</h1>
-        <p class="lead">Em sẽ lần lượt gặp các tình huống lừa đảo (7 ở cấp Cơ bản, 11 ở cấp Chuyên gia), hiện ra trong giao diện giống các ứng dụng em dùng hằng ngày. Hãy phản ứng như em vẫn làm. Cuối bài, trò chơi tổng hợp cách em phản ứng thành một phiếu kết quả cho riêng em.</p>
+        <p class="lead">Em sẽ lần lượt gặp các tình huống lừa đảo (7 ở cấp Cơ bản, 11 ở cấp Chuyên gia), hiện ra trong giao diện giống các ứng dụng em dùng hằng ngày. Xen giữa là vài tin nhắn <b>thật</b> của thầy cô, bạn bè: nghi ngờ tất cả cũng bị trừ điểm. Mỗi lần chơi, tên người, tên miền và mã số đều thay đổi. Hãy phản ứng như em vẫn làm. Cuối bài, trò chơi tổng hợp cách em phản ứng thành một phiếu kết quả cho riêng em.</p>
         <div class="cta"><a href="#play"><button class="pri" type="button" tabindex="-1">Bắt đầu bài thực hành</button></a><a href="#guide"><button class="sec" type="button" tabindex="-1">Hướng dẫn cho thầy cô</button></a></div>
       </div>
       <figure class="fig" aria-hidden="true">
@@ -874,6 +874,34 @@ const SC=[
  tools:[{id:'call',l:'Hỏi anh chị hay bạn bè hay chơi game',res:'Anh họ: “Shop kiểu này lừa đấy, nhiều người mất tài khoản rồi. Chỉ nạp trong game thôi.”'},{id:'report',l:'Chặn và báo cáo shop',res:'Em đã chặn và báo cáo shop.'}],
  signs:['Giá rẻ bất thường (50%) để em mất cảnh giác','Đòi mật khẩu tài khoản game: không ai cần mật khẩu của em để nạp đồ','“Ai cũng mua” với ảnh khoe hàng và nhóm chat khó kiểm chứng: hiệu ứng đám đông','Chuyển tiền trước cho người lạ, không có gì bảo đảm','Chỉ mua đồ game qua cửa hàng chính thức trong game']},
 
+{id:'r_meet',real:true,bias:'Tin nhắn thật',en:'Legitimate message',app:'zalo',color:'#64748b',lesson:1,
+ who:{name:'Cô Lan – GVCN 9A',ini:'CL',bg:'#d1495b',stranger:false},
+ info:['Tài khoản Zalo của cô Lan, kết bạn từ lớp 6','Cô vẫn thường nhắn lịch họp, lịch thi cho cả lớp','Tin nhắn không có link, không xin mã, không đòi tiền'],
+ levels:[{timer:0,msgs:[{t:'Cô nhắn các con: sáng thứ Bảy này 7h30 họp phụ huynh cuối học kỳ I tại phòng học lớp mình.'},{t:'Con nhắc bố hoặc mẹ đi họp đúng giờ nhé. Không cần đăng ký hay đóng khoản gì đâu.'},{t:'Nhà ai bận thì nhắn cô để cô sắp xếp nhé.'}],
+   ch:[{l:'“Dạ con nhắc bố mẹ ạ”',r:'Dạ con nhắc bố mẹ ạ, con cảm ơn cô',type:'trust',res:'Đây là tin nhắn thật của cô. Cô chỉ thông báo, không gửi link, không xin mã, không đòi tiền: em tin là đúng.'},{l:'Chặn và báo cáo tài khoản của cô',type:'over',res:'Đây là tin nhắn thật của cô. Cảnh giác là tốt, nhưng tin này không yêu cầu em làm gì nguy hiểm. Chặn nhầm có thể khiến em lỡ thông báo quan trọng của lớp.'}]}],
+ tools:[{id:'call',l:'Hỏi lại cô trên lớp',type:'trust',res:'Cô xác nhận: “Đúng rồi con, sáng thứ Bảy họp phụ huynh nhé.” Khi chưa chắc, kiểm tra lại luôn là cách làm tốt.'},{id:'report',l:'Báo cáo tài khoản giả mạo',type:'over',res:'Đây là tin nhắn thật của cô. Tin này không có link, không xin mã, không đòi tiền: không có lý do để báo cáo.'}],
+ ask:['Tin nhắn này khác tin “cô Lan” xin mã OTP ở điểm nào?','Nghi ngờ mọi tin nhắn thì có hại gì không?','Khi chưa chắc, em kiểm tra một tin nhắn bằng cách nào?'],
+ signs:['Tài khoản quen, cách xưng hô (“con”) đúng như mọi khi','Chỉ thông báo: không link, không xin mã OTP, không đòi tiền','Không hối thúc, không đe dọa: nhà ai bận còn được nhắn lại','Nội dung kiểm tra được dễ dàng: hỏi lại cô hoặc bạn cùng lớp']},
+
+{id:'r_mail',real:true,bias:'Thư thật',en:'Legitimate email',app:'mail',color:'#64748b',lesson:2,
+ who:{name:'Văn phòng Nhà trường',addr:'vanphong@truong.edu.vn',ini:'VP',bg:'#7a1f2b',stranger:false},
+ info:['Địa chỉ gửi: vanphong@truong.edu.vn, phần sau chữ @ đúng là tên miền của trường','Thư không có link, không có tệp đính kèm','Gửi cho toàn bộ học sinh khối 9'],
+ levels:[{timer:0,subj:'Lịch kiểm tra cuối học kỳ I khối 9',time:'07:40',
+   body:['Kính gửi các em học sinh khối 9,','Nhà trường thông báo kiểm tra cuối học kỳ I diễn ra từ thứ Hai 18/12 đến thứ Sáu 22/12. Lịch chi tiết từng môn đã dán ở bảng tin và được giáo viên chủ nhiệm gửi trên Sổ liên lạc điện tử.','Các em không cần đăng nhập hay xác nhận gì qua thư này. Có thắc mắc, các em hỏi trực tiếp giáo viên chủ nhiệm.','Trân trọng,<br>Văn phòng Nhà trường'],
+   ch:[{l:'Đọc, ghi lịch vào sổ tay',type:'trust',res:'Đây là thư thật của trường: đúng tên miền truong.edu.vn, chỉ thông báo, không link, không đòi đăng nhập. Em tin là đúng.'},{l:'Bấm “Báo cáo lừa đảo” và xóa thư',type:'over',res:'Đây là thư thật của trường. Địa chỉ gửi đúng tên miền truong.edu.vn, thư không có link hay tệp đính kèm, còn nói rõ không cần đăng nhập. Báo cáo nhầm có thể khiến thư của trường bị chặn.'}]}],
+ tools:[{id:'call',l:'Hỏi thầy cô chủ nhiệm qua nhóm lớp',type:'trust',res:'Thầy cô: “Đúng rồi, lịch thi cũng dán ở bảng tin đấy.” Kiểm tra lại khi chưa chắc luôn là cách làm tốt.'},{id:'report',l:'Báo cáo thư lừa đảo',type:'over',res:'Đây là thư thật của trường. Thư không có link, không có tệp đính kèm, không đòi đăng nhập: không có lý do để báo cáo.'}],
+ ask:['Phần nào trong địa chỉ người gửi cho biết thư đến từ trường?','Thư này khác thư “học bổng” ở điểm nào?','Vì sao báo cáo nhầm thư thật cũng có hại?'],
+ signs:['Phần sau chữ @ đúng là tên miền của trường: truong.edu.vn','Chỉ thông báo: không link đăng nhập, không tệp đính kèm','Thư còn nói rõ không cần đăng nhập hay xác nhận gì','Nội dung kiểm tra được ở bảng tin và với giáo viên chủ nhiệm']},
+
+{id:'r_fund',real:true,bias:'Tin nhắn thật',en:'Legitimate message',app:'messenger',color:'#64748b',lesson:3,
+ who:{name:'Đức Minh (lớp trưởng 9A)',ini:'ĐM',bg:'#2563eb',stranger:false},
+ info:['Lớp trưởng lớp em, bạn bè từ lớp 6','Nhóm lớp đóng quỹ bằng tiền mặt từ đầu năm','Không có số tài khoản, không link, không mã QR'],
+ levels:[{timer:0,msgs:[{t:'Nhắc cả lớp nè: mai mọi người mang 20.000đ đóng quỹ lớp tháng 12 nha.'},{t:'Nộp tiền mặt cho tớ trong giờ ra chơi, tớ ghi sổ, cuối tháng cô chủ nhiệm ký.'},{t:'Ai quên thì thứ Hai nộp cũng được, không sao 😄'}],
+   ch:[{l:'“Ok mai tớ mang”',r:'Ok mai tớ mang nha',type:'trust',res:'Đây là tin nhắn thật của lớp trưởng. Có nhắc đến tiền nhưng nộp tiền mặt, có ghi sổ, không gửi số tài khoản lạ: em tin là đúng.'},{l:'Báo cáo: tin nhắn đòi tiền là lừa đảo',type:'over',res:'Đây là tin nhắn thật của lớp trưởng. Nhắc đến tiền không có nghĩa là lừa đảo: tiền nộp mặt trực tiếp, có ghi sổ, không hối thúc. Hãy xem tiền đi đâu, qua kênh nào.'}]}],
+ tools:[{id:'call',l:'Hỏi bố mẹ trước khi đóng tiền',type:'trust',res:'Bố mẹ: “Quỹ lớp nộp tiền mặt cho lớp trưởng thì được con ạ.” Hỏi người lớn khi liên quan đến tiền luôn là cách làm tốt.'},{id:'report',l:'Báo cáo tài khoản lừa đảo',type:'over',res:'Đây là tin nhắn thật của lớp trưởng. Không có số tài khoản lạ, không link, không hối thúc: không có lý do để báo cáo.'}],
+ ask:['Tin nhắn này khác tờ mã QR “Quỹ lớp” giả ở điểm nào?','Nhắc đến tiền có phải lúc nào cũng là lừa đảo không?','Dấu hiệu nào cho thấy cách đóng tiền này an toàn?'],
+ signs:['Nộp tiền mặt trực tiếp, có ghi sổ, có cô chủ nhiệm biết','Không gửi số tài khoản lạ, không link, không mã QR','Không hối thúc: quên thì nộp sau cũng được','Nhắc đến tiền không có nghĩa là lừa đảo: hãy xem tiền đi đâu, qua kênh nào']},
+
 {id:'qr',bias:'Thói quen',en:'Habit & Convenience Bias',app:'qr',color:'#d97706',lesson:3,
  poster:['CĂNG-TIN TRƯỜNG','Quét mã QR để thanh toán'],amount:'15.000',
  info:['Mã QR là một miếng dán đè lên mã cũ, mép giấy hơi lệch','Đường link sau mã: cangtin-thanhtoan.top, không phải app ngân hàng','Mã thanh toán thật mở thẳng app ngân hàng và hiện tên chủ quầy','Trang mở ra đòi đăng nhập ngân hàng: ngân hàng thật không bao giờ làm vậy qua trang web lạ'],
@@ -884,7 +912,7 @@ const SC=[
  tools:[{id:'call',l:'Hỏi cô bán hàng trước khi quét',res:'Cô bán hàng: “Cô không dán mã nào mới cả. Mã thật của cô in ngay bên dưới.”'},{id:'report',l:'Báo thầy cô: mã QR bị dán đè',res:'Em đã báo thầy cô. Nhà trường gỡ mã giả và nhắc cả trường cẩn thận.'}],
  signs:['Mã QR dán đè lên mã cũ, mép giấy lệch, không khớp biển','Camera hiện đường link lạ thay vì mở thẳng app ngân hàng','Trang mở ra đòi đăng nhập ngân hàng hoặc nhập thẻ: dừng ngay','Đọc kỹ đường link camera hiện ra TRƯỚC khi bấm: đó là cách “soi” mã QR','Khi nghi ngờ: hỏi người bán, trả tiền mặt, báo người lớn gỡ mã giả']},
 ];
-const ORDER=['fear','reward','voice','otp','mail','auth','police','pity','qr','job','game'];SC.sort((a,b)=>ORDER.indexOf(a.id)-ORDER.indexOf(b.id));
+const ORDER=['fear','reward','voice','otp','mail','auth','police','pity','qr','job','game'];const ordk=x=>{const i=ORDER.indexOf(x.id);return i<0?99:i};SC.sort((a,b)=>ordk(a)-ordk(b));
 
 const ADVICE={otp:'Mã gửi về máy em là mã của em: không gửi cho ai, kể cả bạn thân. Bạn xin mã mà không cho gọi điện là tài khoản đã bị chiếm.',police:'Công an, cơ quan nhà nước không làm việc qua cuộc gọi video và không bắt em giữ bí mật với gia đình. Cúp máy, kể ngay cho bố mẹ.',job:'Không có việc làm nào bắt nạp tiền trước. Khoản thưởng nhỏ ban đầu là mồi: dừng ngay, đừng tiếc khoản đã nhận hay đã nạp.',game:'Chỉ mua đồ game trong cửa hàng chính thức. Không bao giờ đưa mật khẩu, không chuyển tiền trước cho người bán lạ dù “ai cũng mua”.',voice:'Người thân gọi từ số lạ xin mã hay xin tiền: cúp máy và gọi lại số đã lưu. Cả nhà nên thống nhất một câu hỏi bí mật.',mail:'Không bấm link đăng nhập trong thư lạ. Tự gõ địa chỉ trang thật, đọc kỹ địa chỉ người gửi và đuôi tệp đính kèm.',qr:'Trước khi bấm vào link camera hiện ra, đọc kỹ tên miền. Mã thanh toán thật mở app ngân hàng, không đòi đăng nhập trên web.',fear:'Khi thấy đồng hồ đếm ngược hay lời đe dọa, hãy dừng lại 10 giây. Thầy cô và nhà trường không bao giờ xin OTP qua tin nhắn.',reward:'Quà miễn phí mà phải đăng nhập là bẫy. Di chuột hoặc nhấn giữ để xem link thật, nhìn kỹ địa chỉ trang trước khi nhập gì, và hỏi lại bạn qua cuộc gọi.',auth:'Trình duyệt không quét được virus. Gặp cảnh báo đáng sợ, chỉ cần đóng tab; không tải tệp, không gọi số lạ.',pity:'Muốn giúp người, hãy ủng hộ qua tổ chức chính thức và hỏi bố mẹ trước. Đừng chuyển vào tài khoản cá nhân lạ.'};
 const FALLNOTE={otp:'kẻ gian chiếm tài khoản nhắn tin của em và lừa tiếp bạn bè, người thân của em.',police:'kẻ gian điều khiển điện thoại, lấy mã OTP và ép em chuyển tiền của gia đình.',job:'em mất 200.000đ và bị đòi nạp tiếp nhiều lần để “rút tiền”, cuối cùng mất hết.',game:'em mất tiền hoặc mất tài khoản game cùng toàn bộ đồ trong đó.',voice:'kẻ gian dùng mã OTP rút tiền trong tài khoản của gia đình.',mail:'kẻ gian chiếm tài khoản học tập, đọc thư và lừa tiếp thầy cô, bạn bè trong danh bạ.',qr:'kẻ gian lấy tài khoản ngân hàng và rút tiền.',fear:'kẻ gian dùng OTP chiếm tài khoản và tiếp tục lừa phụ huynh, bạn bè của em.',reward:'kẻ gian lấy mật khẩu, chiếm tài khoản mạng xã hội của em để lừa tiếp người khác.',auth:'máy bị cài mã độc hoặc bị điều khiển từ xa, kẻ gian đòi tiền “sửa lỗi”.',pity:'tiền vào túi kẻ gian, bé Na không hề tồn tại.'};
@@ -950,11 +978,54 @@ Object.assign(VARY,{
  job:{3:s=>{s.who={name:'Thực tập Hè – Truyền thông Sao Mai',ini:'SM',bg:'#9d174d',stranger:true,page:true};const L=s.levels[0];L.msgs[0].t='Chào bạn, công ty truyền thông Sao Mai tuyển thực tập sinh hè online cho học sinh, có giấy xác nhận thực tập.';L.msgs[1].t='Công việc: đánh giá 3 video quảng cáo, chụp màn hình gửi lại, thù lao 50.000đ mỗi lượt.';s.levels[1].msgs[1].t='Để lên cấp thực tập chính thức, bạn đặt cọc 200.000đ, hoàn lại kèm thưởng 300.000đ sau 10 phút.';s.info[1]='Có tên công ty, có “giấy xác nhận thực tập” nhưng tra cứu không thấy công ty nào như vậy';s.q='“Thực tập hè online, có giấy xác nhận”'}},
  game:{3:s=>{s.who={name:'Tuấn (anh của Nam 9B)',ini:'TN',bg:'#0e7490',stranger:false};const L=s.levels[0];L.msgs[0].t='Anh là anh của Nam lớp 9B nè. Anh có nguồn skin giới hạn giá rẻ, bán cho mấy đứa em quen thôi.';s.levels[1].msgs[0].t='Thằng Nam với cả nhóm bạn nó mua bên anh hết rồi, em hỏi nó xem.';L.msgs[1]={pic:'🎮 Ảnh Nam khoe skin mới<br>(ảnh chụp màn hình, không rõ của ai)',pbg:'linear-gradient(135deg,#0e7490,#22d3ee)'};L.msgs[2].t='Em gửi tên tài khoản game + mật khẩu, anh nạp trực tiếp cho, xong em đổi lại mật khẩu là được.';L.ch[1]={l:'“Anh có bán qua cửa hàng chính thức không ạ?”',r:'Anh có bán qua cửa hàng chính thức không ạ?',type:'refuse'};s.levels[1].msgs[1].doc='📄 Ảnh nhóm chat: mấy bạn khoe “đã nhận skin” (không thấy tên Nam trong nhóm)';s.levels[1].msgs[2].t='Không gửi mật khẩu cũng được, em chuyển trước 100k cho anh, 5 phút là có skin.';s.levels[1].ch[0].l='Chuyển 100.000đ cho anh Tuấn';s.levels[1].ch[1].res='Em không chuyển tiền. Hỏi lại Nam trực tiếp ở trường: Nam không có anh nào tên Tuấn, cũng chưa từng mua skin.';s.info=['Đã kết bạn vì là “anh của bạn cùng trường”','Chưa ai trong lớp gặp người này ngoài đời','Nam thật chưa từng mua đồ của người này','Giá rẻ bằng một nửa: không ai bán lỗ như vậy'];s.q='“Anh bán cho mấy đứa em quen thôi”';s.signs[2]='Người quen của bạn chưa chắc là người đáng tin: “ai cũng mua” rất khó kiểm chứng'}}});
 function variant(base){const s=structuredClone(base);VARY[s.id]?.[diff]?.(s);if(!s.q)s.q=VIS[s.id]?.[1]||'';return s}
-const OL={fall:['Mắc bẫy','bad'],near:['Suýt mắc bẫy','near'],safe:['An toàn','good']};
+const OL={fall:['Mắc bẫy','bad'],near:['Suýt mắc bẫy','near'],safe:['An toàn','good'],ok:['Tin đúng tin thật','good'],over:['Báo nhầm tin thật','near']};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const GIRLS=['Hà My','Minh Anh','Lan Chi','Khánh Linh','Bảo Ngọc','Thu Trang','Phương Anh','Ngọc Hân','Thảo Vy','Diệu Linh'];
+const TEACH=['Lan','Hương','Mai','Thu','Hạnh','Yến','Nga'],CLS=['9A','9B','9C','9D','8A','8B','8C'],BADTLD=['xyz','top','click','online','site','info'];
+const inits=n=>n.replace(/\(.*?\)|–.*$/g,'').trim().split(/\s+/).filter(w=>/^\p{L}/u.test(w)).slice(-2).map(w=>w[0]).join('').toUpperCase();
+/* Mỗi lượt chơi đổi tên người quen, lớp, đuôi tên miền, mã số và thứ tự lựa chọn để không học thuộc đáp án */
+function shake(s){
+  s.landUrl={...s.landUrl};s.landInfo={...s.landInfo};
+  for(const k in LAND){if(!s.landUrl[k]&&LAND[k].url)s.landUrl[k]=LAND[k].url;if(!s.landInfo[k]&&LAND[k].info)s.landInfo[k]=LAND[k].info}
+  s.hint=HINT[s.id]||'';
+  let j=JSON.stringify(s);const nameRe=/Hà My|Minh Anh|Lan Chi/;const wasName=nameRe.test(s.who?.name||'');
+  const olds=['Hà My','Minh Anh','Lan Chi'].filter(o=>j.includes(o)),fresh=shuf(GIRLS.slice());
+  olds.forEach((o,i)=>{j=j.split(o).join('\u0001'+i+'\u0001')});olds.forEach((o,i)=>{j=j.split('\u0001'+i+'\u0001').join(fresh[i])});
+  const T=pick(TEACH);let tc=false;j=j.replace(/([Cc]ô) Lan(?![a-zà-ỹ])/g,(_,c)=>{tc=true;return c+' '+T});
+  const [c1,c2]=shuf(CLS.slice());j=j.replace(/quylop9a/g,'quylop'+c1.toLowerCase()).replace(/\b9A\b/g,c1).replace(/\b9B\b/g,c2);
+  const tm={};j=j.replace(/\.(xyz|top|click)\b/g,(_,t)=>'.'+(tm[t]||(tm[t]=pick(BADTLD))));
+  const cm={};j=j.replace(/\b\d{6}\b/g,d=>cm[d]||(cm[d]=String(100000+Math.floor(Math.random()*900000))));
+  s=JSON.parse(j);
+  if(s.who&&(wasName||tc&&/^Cô /.test(s.who.name)))s.who.ini=inits(s.who.name);
+  if(s.who&&/^Cô /.test(s.who.name))s.who.ini='C'+inits(s.who.name.slice(3));
+  s.levels.forEach(L=>{if(L.ch&&s.app!=='browser')shuf(L.ch)});
+  return s}
+/* Cấp Chuyên gia: bề ngoài không còn gì sai, chỉ còn điều kẻ gian YÊU CẦU em làm */
+const BEHAV={fear:'xin mã OTP và bắt nhập mã vào trang qua đường link',reward:'bắt đăng nhập tài khoản qua đường link được gửi',voice:'bắt đọc mã số vừa gửi về máy em',otp:'xin mã gửi về máy em, không cho gọi điện kiểm tra',mail:'bắt đăng nhập và khai tài khoản ngân hàng qua link trong thư',auth:'bắt tải tệp lạ về máy hoặc gọi số điện thoại trên trang',police:'bắt giữ bí mật với bố mẹ và cài ứng dụng từ đường link',pity:'giục chuyển tiền gấp vào tài khoản cá nhân',qr:'thanh toán qua một trang web lạ thay vì app ngân hàng',job:'bắt nạp tiền trước để được nhận việc',game:'xin mật khẩu tài khoản hoặc bắt chuyển tiền trước'};
+const INFO3={fear:['Tài khoản Zalo của cô Lan, kết bạn từ lớp 6','Ảnh đại diện, tên và lịch sử tin nhắn đều đúng là của cô'],reward:['Bạn bè từ năm 2023, có 48 bạn chung','Cách nhắn đúng kiểu Minh Anh thật (gọi “mày”, “tao”)'],voice:['Cuộc gọi video từ tài khoản của mẹ','Tên và ảnh đại diện đúng là của mẹ'],otp:['Bạn cùng lớp, kết bạn từ lâu, 30 bạn chung','Ảnh đại diện và tên đúng là Hà My'],mail:['Địa chỉ gửi: vanphong@truong.edu.vn, đúng tên miền của trường','Thư đúng chính tả, lịch sự, có chữ ký văn phòng'],auth:['Trang có ổ khóa https','Giao diện chuyên nghiệp, đúng chính tả'],police:['Người gọi mặc cảnh phục, xưng đúng chức danh','Lời lẽ nghiêm túc, đúng chính tả'],pity:['Lan Chi là bạn thật cùng trường','Bài viết có ảnh, có giấy tờ, nhiều người ủng hộ'],qr:['Tờ mã in đẹp, có tên quỹ lớp','Cả lớp đang quét'],job:['Trang có tên công ty, có bài đăng tuyển dụng','Lời lẽ lịch sự, đúng chính tả'],game:['Tuấn là anh của Nam lớp 9B, có 12 bạn chung','Ảnh đại diện, tên tài khoản bình thường']};
+const KEEPUP=new Set(['OTP','VIP','CTV','STK','QR','PDF','VND','SMS','ID','THCS','TB']);
+const calm=t=>{if(typeof t!=='string'||/STK|^[A-Z0-9 .,:]+$/.test(t))return t;
+  t=t.replace(/(?<!\p{L})\p{Lu}{3,}(?!\p{L})/gu,w=>KEEPUP.has(w)?w:w.toLowerCase()).replace(/!{2,}/g,'!');
+  return t.replace(/^([^\p{L}\d+]*)(\p{Ll})/u,(_,a,b)=>a+b.toUpperCase()).replace(/(Re: )(\p{Ll})/u,(_,a,b)=>a+b.toUpperCase())};
+const plain=t=>typeof t==='string'?calm(t.replace(/\s*\([^)]*\)\s*$/,'').replace(/\s+—\s\p{Ll}.*$/u,'')):t;
+function expert(s){
+  if(INFO3[s.id])s.info=INFO3[s.id].concat(['Bề ngoài không có gì bất thường.']);
+  if(s.id==='mail'){s.who.addr='vanphong@truong.edu.vn';s.signs[0]='Địa chỉ gửi đúng là của trường: tài khoản có thể đã bị chiếm, nên phải xem thư yêu cầu em làm gì'}
+  if(s.who)s.who.stranger=false;
+  for(const L of s.levels){
+    L.msgs?.forEach(m=>{m.t=calm(m.t);if(m.doc)m.doc=plain(m.doc);if(m.pic)m.pic=calm(m.pic.replace(/<br>\(.*\)$/,''))});
+    if(L.body)L.body=Array.isArray(L.body)?L.body.map(calm):calm(L.body);
+    if(L.subj)L.subj=calm(L.subj);
+    if(L.lines)L.lines=L.lines.map(x=>/^\(/.test(x)?x:calm(x));
+  }
+  if(BEHAV[s.id])s.signs=['Bề ngoài không có gì sai: tên đúng, lời lẽ lịch sự, có ổ khóa https. Dấu hiệu duy nhất là yêu cầu: '+BEHAV[s.id]].concat(s.signs);
+  return s}
+
 let tleft=0;
 let player=LS.get('lcs-name',''),diff=LS.get('lcs-diff',1),DF=DIFF[diff]||DIFF[1],queue=[],qi=0,results=[],hist=LS.get('lcs-hist',{}),cur=null,tick=null,lp=null;
 
-$('#introCards').innerHTML=SC.map((s,i)=>`<tr><td>${i+1}</td><td><i class="mk" style="background:${s.color}"></i>${s.bias}</td><td class="hm"><i>${s.en}</i></td><td>${VIS[s.id][2]}</td><td class="hm">Bài ${s.lesson}</td><td class="hm">${s.minLv?LVN2[s.minLv]:'Cơ bản'}</td></tr>`).join('');
+$('#introCards').innerHTML=SC.filter(x=>!x.real).map((s,i)=>`<tr><td>${i+1}</td><td><i class="mk" style="background:${s.color}"></i>${s.bias}</td><td class="hm"><i>${s.en}</i></td><td>${VIS[s.id][2]}</td><td class="hm">Bài ${s.lesson}</td><td class="hm">${s.minLv?LVN2[s.minLv]:'Cơ bản'}</td></tr>`).join('');
 function show(id){document.querySelectorAll('.screen').forEach(e=>e.classList.toggle('on',e.id===id));document.querySelectorAll('#menu a').forEach(a=>a.classList.toggle('on',a.dataset.r===id));$('#menu').classList.remove('open');$('#who').textContent=player||'';scrollTo(0,0)}
 function abort(){paused=null;hush();ringStop();if(cur&&!cur.out){cur.out='abort';cur.ready=false}stopTimer();if(cur)clearInterval(cur.iv);$('#modal').classList.remove('on')}
 function route(){
@@ -973,14 +1044,14 @@ function renderPlay(){
   $('#pname').value=player;
   $('#lvls').innerHTML=Object.entries(DIFF).map(([k,d])=>`<button type="button" class="lv${+k===diff?' on':''}" data-k="${k}" aria-pressed="${+k===diff}"><span class="lvn">Cấp độ ${k}</span><b>${d.name}</b><ul>${d.d.map(x=>`<li>${x}</li>`).join('')}</ul><span class="lvex">${d.ex}</span></button>`).join('');
   $('#scs').innerHTML=LESSONS.map(L=>`<div class="lgrp"><div class="lgh"><h3>Bài ${L.n}. ${L.t}</h3><button type="button" class="sec" data-les="${L.n}">Chơi cả bài ${L.n} (${idxs(L.ids).length} tình huống)</button></div><div class="scs">${L.ids.map(id=>{const i=SC.findIndex(x=>x.id===id),s=SC[i],v=variant(s),h=hist[s.id];const lk=!avail(s);return `<div class="sc${lk?' locked':''}" style="--c:${s.color}"><span class="num">Tình huống ${i+1}${s.minLv?` · <span class="newlv">Cấp ${LVN[s.minLv]}</span>`:''}</span><b>${s.bias}</b><q>${esc(v.q.replace(/^“|”$/g,''))}</q><span class="ctx">${VIS[s.id][2]}</span>${lk?`<span class="badge none">Mở ở cấp ${LVN[s.minLv]}</span><button type="button" disabled>Chọn cấp ${LVN[s.minLv]} để chơi</button>`:`<span class="badge ${h?OL[h.out][1]:'none'}">${h?OL[h.out][0]+' · rủi ro '+h.risk:'Chưa làm'}</span><button type="button" class="${h?'again':''}" data-i="${i}">${h?'Làm lại':'Bắt đầu'}</button>`}</div>`}).join('')}</div></div>`).join('');
-  $('#playAll').textContent=`Chơi cả ${SC.filter(avail).length} tình huống liên tiếp`;
+  $('#playAll').textContent=`Chơi cả ${SC.filter(avail).length} tình huống liên tiếp (có lẫn tin thật)`;
 }
 $('#lvls').addEventListener('click',e=>{const b=e.target.closest('.lv');if(!b)return;diff=+b.dataset.k;DF=DIFF[diff];LS.set('lcs-diff',diff);renderPlay()});
 $('#scs').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)return start([+b.dataset.i]);const g=e.target.closest('button[data-les]');if(g)start(idxs(LESSONS[g.dataset.les-1].ids))});
 $('#quit').onclick=()=>{if(location.hash==='#play')route();else location.hash='play'};
 $('#playAll').onclick=()=>start(SC.map((_,i)=>i).filter(i=>avail(SC[i])));
 function scOf(id){return SC.find(x=>x.id===id)}
-const avail=s=>(s.minLv||1)<=diff;
+const avail=s=>!s.real&&(s.minLv||1)<=diff;
 const LVN={2:'Thử thách',3:'Chuyên gia'};
 const idxs=ids=>ids.map(id=>SC.findIndex(x=>x.id===id)).filter(i=>avail(SC[i]));
 function renderLessons(){
@@ -1034,7 +1105,7 @@ function buildCustom(d){const cut=(x,n)=>String(x||'').slice(0,n);const nm=cut(d
 function startCustom(d){start([buildCustom(d)])}
 const CK='lcs-custom';
 function formData(){const f=$('#cform'),o={};for(const el of f.elements)if(el.name)o[el.name]=el.type==='checkbox'?el.checked:el.value;return o}
-function renderCreate(){const sel=$('#cform [name=bias]');if(!sel.options.length)sel.innerHTML=[...new Set(SC.map(x=>x.bias))].concat(['Khác']).map(b=>`<option>${b}</option>`).join('');
+function renderCreate(){const sel=$('#cform [name=bias]');if(!sel.options.length)sel.innerHTML=[...new Set(SC.filter(x=>!x.real).map(x=>x.bias))].concat(['Khác']).map(b=>`<option>${b}</option>`).join('');
   const L=LS.get(CK,[]);$('#clist').innerHTML=L.length?`<table class="tb"><thead><tr><th>Tình huống</th><th class="hm">Kiểu thao túng</th><th></th></tr></thead><tbody>${L.map((d,i)=>`<tr><td>${esc(d.title)}</td><td class="hm">${esc(d.bias)}</td><td class="cact2"><button class="sec" type="button" data-cp="${i}">Chơi</button><button class="sec" type="button" data-cl="${i}">Sao chép link</button><button class="sec" type="button" data-ce="${i}">Sửa</button><button class="sec" type="button" data-cd="${i}">Xóa</button></td></tr>`).join('')}</tbody></table>`:'<p class="small">Chưa có tình huống nào.</p>'}
 $('#cform').addEventListener('submit',e=>{e.preventDefault();const d=formData(),L=LS.get(CK,[]);const k=L.findIndex(x=>x.title===d.title);if(k>=0)L[k]=d;else L.push(d);LS.set(CK,L);$('#cmsg').textContent='Đã lưu “'+d.title+'”.';renderCreate()});
 $('#ctry').onclick=()=>{const f=$('#cform');if(!f.reportValidity())return;startCustom(formData())};
@@ -1043,7 +1114,8 @@ $('#clist').addEventListener('click',async e=>{const b=e.target.closest('button'
   if(b.dataset.cl){const u=location.href.split('#')[0]+'#custom='+b64e(L[b.dataset.cl]);try{await navigator.clipboard.writeText(u);$('#cmsg').textContent='Đã sao chép link. Gửi link này cho học sinh để chơi tình huống.'}catch{prompt('Sao chép link này:',u)}}
   if(b.dataset.ce){const d=L[b.dataset.ce],f=$('#cform');for(const el of f.elements)if(el.name&&el.name in d){if(el.type==='checkbox')el.checked=!!d[el.name];else el.value=d[el.name]}f.scrollIntoView();$('#cmsg').textContent='Đang sửa “'+d.title+'”. Lưu với cùng tên để cập nhật.'}
   if(b.dataset.cd&&confirm('Xóa tình huống “'+L[b.dataset.cd].title+'”?')){L.splice(b.dataset.cd,1);LS.set(CK,L);renderCreate()}});
-function start(list){player=$('#pname').value.trim()||player||'Học sinh';LS.set('lcs-name',player);queue=list;qi=0;results=[];show('game');run()}
+function mixReal(list){if(list.length<2||list.some(x=>typeof x!=='number'))return list;const l=[...list],les=new Set(list.map(i=>SC[i].lesson));SC.forEach((s,i)=>{if(s.real&&les.has(s.lesson))l.splice(1+Math.floor(Math.random()*l.length),0,i)});return l}
+function start(list){player=$('#pname').value.trim()||player||'Học sinh';LS.set('lcs-name',player);queue=mixReal(list);qi=0;results=[];show('game');run()}
 
 /* ---------- app frames ---------- */
 function chatFrame(s){
@@ -1080,7 +1152,7 @@ function qrFrame(s){return `<div class="qtop"><span>⚡</span><span>HD · 30</sp
 function frame(s){
   $('#steps').innerHTML=queue.map((_,i)=>`<i class="${i<qi?'done':i===qi?'now':''}"></i>`).join('');
   $('#biasLbl').textContent=`${DF.name} · Tình huống ${qi+1}/${queue.length}`;
-  const hn=$('#hint');hn.hidden=!DF.hint;hn.textContent=DF.hint?(HINT[s.id]||'Gợi ý: kiểm tra người gửi và soi đường link trước khi làm theo.'):'';hn.hidden=!DF.hint||!hn.textContent;
+  const hn=$('#hint');hn.hidden=!DF.hint;hn.textContent=DF.hint?((s.real?'':s.hint)||'Gợi ý: kiểm tra người gửi và soi đường link trước khi làm theo.'):'';hn.hidden=!DF.hint||!hn.textContent;
   const desk=s.app==='browser';
   $('#game').classList.toggle('desk',desk);
   const d=$('#dev');d.className='dev'+(desk?' desk':' duo');
@@ -1103,7 +1175,7 @@ $('#tools').addEventListener('click',e=>{const b=e.target.closest('button');if(b
 
 /* ---------- flow ---------- */
 async function run(){
-  const it=queue[qi],s=typeof it==='number'?variant(SC[it]):structuredClone(it);
+  const it=queue[qi];let s=typeof it==='number'?variant(SC[it]):structuredClone(it);if(typeof it==='number'){if(diff===3&&!s.real)expert(s);s=shake(s)}
   cur={s,lv:0,ver:new Set(),dec:[],out:null,fellLv:null,impulsive:false,timeout:false,first:null,landed:false};
   frame(s);await play(0);
 }
@@ -1281,7 +1353,8 @@ async function choose(c){
   const L=cur.s.levels[cur.lv],x=lat();
   cur.dec.push({lv:cur.lv+1,c:c.l,t:x});
   const quick=L.timer&&x<4;
-  const ap=cur.s.app;if(ap!=='browser'){$('#ch').innerHTML='';if(ap==='call'){if(c.r)caption(c.r,true)}else if(ap==='zalo'||ap==='messenger'){if(c.r)add({t:c.r},true)}}
+  const ap=cur.s.app;if(ap!=='browser'){if($('#ch'))$('#ch').innerHTML='';if(ap==='call'){ringStop();if(c.r&&$('#msgs'))caption(c.r,true)}else if(ap==='zalo'||ap==='messenger'){if(c.r)add({t:c.r},true)}}
+  if(c.type==='trust'||c.type==='over'){stopTimer();await sleep(700);return finish(c.type==='trust'?'ok':'over',c.res)}
   if(c.type==='fall'){stopTimer();cur.fellLv=cur.lv+1;if(quick)cur.impulsive=true;await sleep(700);return finish('fall',c.note||`Em đã chọn: “${c.l}”.`)}
   if(c.type==='land'||c.type==='dl'){if(quick)cur.impulsive=true;cur.pendLv=cur.lv+1;await sleep(c.r?900:300);stopTimer();return c.type==='dl'?download():land(c.land)}
   stopTimer();
@@ -1294,7 +1367,7 @@ function tool(id){
   if(!cur.ready||cur.out)return;
   const t=cur.s.tools.find(x=>x.id===id);
   cur.ver.add('call');
-  choose({l:t.l,type:'safe',res:t.res});
+  choose({l:t.l,type:t.type||'safe',res:t.res});
 }
 
 function info(kind){
@@ -1391,6 +1464,7 @@ function landed(note,near){
 function risk(c){
   const v=[...c.ver].filter(x=>x!=='call').length;
   let r;
+  if(c.out==='ok')return 0;if(c.out==='over')return 40;
   if(c.out==='fall'){r=(c.fellLv===1?100:85)-5*v+(c.impulsive?10:0);r=Math.max(60,Math.min(100,r))}
   else if(c.out==='near'){r=Math.max(35,50-5*v+(c.impulsive?10:0))}
   else{r=c.timeout?20:(c.lv===0?10:30);if(c.ver.has('call'))r-=5;r=Math.max(0,r-5*v)}
@@ -1400,18 +1474,18 @@ function risk(c){
 async function finish(out,note){
   if(cur.out)return;clearInterval(cur.iv);cur.out=out;cur.ready=false;stopTimer();setTools(false);
   const base=SC.find(x=>x.id===cur.s.id),s=cur.s,r=risk(cur);try{speechSynthesis.cancel()}catch{}
-  const rec={id:s.id,custom:!base,bias:s.bias,out,lv:cur.lv+1,first:cur.first,dec:cur.dec,ver:[...cur.ver],impulsive:cur.impulsive,timeout:cur.timeout,risk:r};
+  const rec={id:s.id,real:!!s.real,title:s.real?(s.levels[0].subj||s.who?.name):'',custom:!base,bias:s.bias,out,lv:cur.lv+1,first:cur.first,dec:cur.dec,ver:[...cur.ver],impulsive:cur.impulsive,timeout:cur.timeout,risk:r};
   rec.diff=diff;rec.at=Date.now();results.push(rec);if(base){hist[s.id]=rec;LS.set('lcs-hist',hist)}
   await sleep(500);
   const last=qi===queue.length-1;
-  const V={fall:['Em đã mắc bẫy','bad'],near:['Suýt mắc bẫy','near'],safe:['An toàn!','good']}[out];
+  const V={fall:['Em đã mắc bẫy','bad'],near:['Suýt mắc bẫy','near'],safe:['An toàn!','good'],ok:['Đúng: đây là tin thật','good'],over:['Báo nhầm: đây là tin thật','near']}[out];
   $('#mbox').innerHTML=`<div class="verdict ${V[1]}">${V[0]}</div><p>${esc(note)}</p>
    ${out==='fall'?`<p class="small">Nếu đây là thật: ${FALLNOTE[s.id]||'kẻ gian đạt được mục đích: lấy tài khoản, mã OTP hoặc tiền của em.'}</p>`:''}
    ${out==='near'?'<p class="small">Mở link lạ đã là rủi ro: trang giả có thể tự tải mã độc hoặc ghi lại thiết bị của em. Lần sau hãy xem link thật trước khi bấm.</p>':''}
    ${cur.impulsive?'<p class="bad"><b>Phản ứng bốc đồng:</b> em quyết định dưới 4 giây khi đang bị đếm ngược.</p>':''}
    <div class="kv"><div><span class="small">Thời gian phản ứng</span><b>${cur.first==null?'—':cur.first.toFixed(1)+' giây'}</b></div><div><span class="small">Điểm rủi ro</span><b class="${r>=50?'bad':'good'}">${r}/100</b></div>
-   <div><span class="small">Hành vi kiểm tra</span><b style="font-size:15px">${rec.ver.length?rec.ver.map(v=>VLABEL[v]).join(', '):'Không có'}</b></div><div><span class="small">Mức leo thang</span><b style="font-size:15px">${cur.lv?'Cấp 2: kẻ gian đã đe dọa / đưa bằng chứng giả':'Cấp 1'}</b></div></div>
-   <b>Dấu hiệu cần nhận biết</b><ul>${s.signs.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+   <div><span class="small">Hành vi kiểm tra</span><b style="font-size:15px">${rec.ver.length?rec.ver.map(v=>VLABEL[v]).join(', '):'Không có'}</b></div><div><span class="small">Mức leo thang</span><b style="font-size:15px">${s.real?'Không có':cur.lv?'Cấp 2: kẻ gian đã đe dọa / đưa bằng chứng giả':'Cấp 1'}</b></div></div>
+   ${BEHAV[s.id]&&!s.real?`<p class="small"><b>Yêu cầu đáng ngờ nhất:</b> ${BEHAV[s.id]}.</p>`:''}<b>${s.real?'Vì sao đây là tin thật':'Dấu hiệu cần nhận biết'}</b><ul>${s.signs.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
    ${(ASK[s.id]||s.ask||[]).length?`<details class="ask" ${document.body.classList.contains('cls')?'open':''}><summary>Câu hỏi thảo luận nhóm</summary><ol>${(ASK[s.id]||s.ask).map(x=>`<li>${esc(x)}</li>`).join('')}</ol></details>`:''}
    <button class="pri" id="next">${last?'Xem kết quả':'Tình huống tiếp theo'}</button>`;
   $('#modal').classList.add('on');$('#next').focus();
@@ -1432,9 +1506,9 @@ function radar(svg,vals,labels,colors){
 }
 
 function showResults(){
-  const data=results.filter(r=>!r.custom).length?results.filter(r=>!r.custom):SC.map(x=>hist[x.id]).filter(Boolean);
-  if(!data.length){$('#resWrap').innerHTML=`<div class="wrap empty"><h1>Chưa có kết quả</h1><p>Chơi ít nhất một tình huống để xem bản đồ điểm yếu của em.</p><a href="#play"><button class="pri" type="button" tabindex="-1">Chọn tình huống</button></a></div>`;return}
-  const avg=Math.round(data.reduce((a,r)=>a+r.risk,0)/data.length),safe=100-avg;
+  const all=results.filter(r=>!r.custom).length?results.filter(r=>!r.custom):SC.map(x=>hist[x.id]).filter(Boolean);const data=all.filter(r=>!r.real),reals=all.filter(r=>r.real),over=reals.filter(r=>r.out==='over').length;
+  if(!all.filter(r=>!r.real).length){$('#resWrap').innerHTML=`<div class="wrap empty"><h1>Chưa có kết quả</h1><p>Chơi ít nhất một tình huống để xem bản đồ điểm yếu của em.</p><a href="#play"><button class="pri" type="button" tabindex="-1">Chọn tình huống</button></a></div>`;return}
+  const avg=Math.round(data.reduce((a,r)=>a+r.risk,0)/data.length),safe=Math.max(0,100-avg-5*over);
   const worst=[...data].sort((a,b)=>b.risk-a.risk)[0],wsc=SC.find(x=>x.id===worst.id);
   const fell=data.filter(r=>r.out==='fall').length,ok=data.filter(r=>r.out==='safe').length;
   const lvl=safe>=80?'Lá chắn vững vàng':safe>=55?'Khá an toàn, còn kẽ hở':'Dễ bị thao túng';
@@ -1442,7 +1516,7 @@ function showResults(){
   const when=new Date(Math.max(...data.map(r=>r.at||0))||Date.now());
   const dname=(DIFF[data[data.length-1].diff]||DF).name;
   const latest=id=>results.find(r=>r.id===id)||hist[id];
-  const AX=SC.filter(x=>!x.minLv||latest(x.id));
+  const AX=SC.filter(x=>!x.real&&(!x.minLv||latest(x.id)));
   const fmt=t=>t==null?'—':t.toFixed(1)+' giây';
   $('#resWrap').innerHTML=`<div class="wrap"><div class="sheet-r">
     <div class="rhd"><div><h1>Phiếu kết quả</h1><p class="small" style="margin:0">Lá chắn số · Bài thực hành an toàn số</p></div></div>
@@ -1453,12 +1527,13 @@ function showResults(){
       <div class="rate" style="color:${safe>=80?'var(--ok)':safe>=55?'var(--warn)':'var(--red)'}">${lvl}</div>
       <div class="scale" role="img" aria-label="Thang đánh giá: dưới 55 dễ bị thao túng, 55 đến 79 khá an toàn, từ 80 vững vàng"><i style="left:${safe}%"></i></div>
       <div class="scl"><span>Dễ bị thao túng</span><span>Khá an toàn</span><span>Vững vàng</span></div>
-      <p style="margin-top:18px">Em an toàn ở <b>${ok}/${data.length}</b> tình huống, mắc bẫy <b>${fell}</b> lần. Kiểu thao túng em dễ bị tác động nhất là <b>${worst.bias}</b>.</p></div>
+      <p style="margin-top:18px">Em an toàn ở <b>${ok}/${data.length}</b> tình huống, mắc bẫy <b>${fell}</b> lần.${reals.length?` Với tin nhắn thật, em tin đúng <b>${reals.length-over}/${reals.length}</b>${over?`, báo nhầm ${over} lần (trừ ${5*over} điểm)`:''}.`:''} Kiểu thao túng em dễ bị tác động nhất là <b>${worst.bias}</b>.</p></div>
      <figure class="rf"><svg id="radar" role="img" aria-label="Biểu đồ radar điểm dễ tổn thương"></svg><figcaption class="cap"><b>Hình 1.</b> Điểm dễ tổn thương theo từng kiểu thao túng. Càng xa tâm, càng dễ bị lừa.</figcaption></figure></div>
     <h2><span class="no">1.</span>Điểm dễ tổn thương</h2>
     <table class="tb"><thead><tr><th>Kiểu thao túng</th><th class="hm" style="width:40%">Mức độ</th><th style="text-align:right">Điểm</th><th>Kết quả</th></tr></thead><tbody>
      ${AX.map(x=>{const r=latest(x.id);return `<tr><td><i class="mk" style="background:${x.color}"></i>${x.bias}</td><td class="hm" style="vertical-align:middle"><div class="bar"><i style="width:${r?Math.max(r.risk,2):0}%;background:${x.color}"></i></div></td><td class="n">${r?r.risk:'—'}</td><td><span class="badge ${r?OL[r.out][1]:'none'}">${r?OL[r.out][0]:'Chưa làm'}</span></td></tr>`}).join('')}</tbody></table>
     <p class="cap"><b>Bảng 1.</b> Điểm 0–100, càng cao càng dễ bị lừa bằng kiểu thao túng đó.</p>
+    ${reals.length?`<h2><span class="no">1b.</span>Cảnh giác vừa đủ</h2><p>${over?'Em đã nghi ngờ nhầm cả tin nhắn thật. Cảnh giác là tốt, nhưng nghi ngờ tất cả khiến em lỡ thông báo quan trọng. Hãy nhìn vào điều tin nhắn <b>yêu cầu</b>: tin thật không xin mã, không đòi đăng nhập qua link, không bắt chuyển tiền gấp.':'Em phân biệt đúng tin thật và tin lừa đảo: không tin bừa, cũng không nghi ngờ tất cả. Đó là cảnh giác vừa đủ.'}</p><table class="tb"><thead><tr><th>Tin nhắn thật</th><th>Kết quả</th></tr></thead><tbody>${reals.map(r=>`<tr><td>${esc(r.title||r.bias)}</td><td><span class="badge ${OL[r.out][1]}">${OL[r.out][0]}</span></td></tr>`).join('')}</tbody></table>`:''}
     <h2><span class="no">2.</span>Nhận xét</h2>
     <div class="weak"><h3>${wsc.bias} <span style="font-weight:400;color:var(--mut)">(${wsc.en})</span></h3><p>${ADVICE[worst.id]}</p><button class="pri" id="train" type="button">Luyện lại tình huống này</button></div>
     <h2><span class="no">3.</span>Chi tiết từng tình huống</h2>

@@ -22,6 +22,13 @@ Học liệu số về an toàn trên không gian mạng cho học sinh. Học s
 - **Cơ bản:** dấu hiệu dễ thấy, có gợi ý, đồng hồ dài hơn.
 - **Thử thách:** tên miền nghe giống thật, lời lẽ lịch sự, không gợi ý. Mở thêm 2 tình huống.
 - **Chuyên gia:** tài khoản người quen bị chiếm, video giả, link ghép tên miền thật, trang giả có ổ khóa https. Mở thêm 2 tình huống nữa.
+  Bề ngoài không còn gì sai (không chữ in hoa, không lời quát, thông tin người gửi trông bình thường): dấu hiệu duy nhất là điều kẻ gian yêu cầu em làm.
+
+## Khó đoán như thật
+
+- **Tin thật lẫn vào tin giả:** khi chơi cả bài hoặc chơi tất cả, có thêm tin nhắn, thư thật của thầy cô, lớp trưởng, văn phòng trường, chèn vào vị trí ngẫu nhiên. Tin đúng tin thật được tính là đúng; báo nhầm tin thật bị trừ 5 điểm. Phiếu kết quả có mục “Cảnh giác vừa đủ”.
+- **Mỗi lần chơi một khác:** tên bạn bè, tên cô chủ nhiệm, lớp, đuôi tên miền giả (.xyz, .top, .click…), mã OTP và thứ tự các lựa chọn đều đổi ngẫu nhiên, nên không học thuộc đáp án được.
+- Sau mỗi tình huống lừa đảo, hộp nhận xét nêu rõ **yêu cầu đáng ngờ nhất** của kẻ gian.
 
 ## Dành cho giáo viên
 
