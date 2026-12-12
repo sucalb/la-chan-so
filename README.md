@@ -1,6 +1,6 @@
 # Lá chắn số
 
-Học liệu số về an toàn trên không gian mạng cho học sinh. Học sinh trải nghiệm 7 tình huống lừa đảo trực tuyến trong giao diện giống ứng dụng thật. Trò chơi đo thời gian phản ứng, hành vi kiểm tra, mức leo thang rồi lập phiếu kết quả.
+Học liệu số về an toàn trên không gian mạng cho học sinh. Học sinh trải nghiệm 7 tình huống (11 ở cấp cao nhất) lừa đảo trực tuyến trong giao diện giống ứng dụng thật. Trò chơi đo thời gian phản ứng, hành vi kiểm tra, mức leo thang rồi lập phiếu kết quả.
 
 **Dùng thử:** https://sucalb.github.io/la-chan-so/
 
@@ -13,15 +13,15 @@ Học liệu số về an toàn trên không gian mạng cho học sinh. Học s
 
 | Bài | Nội dung | Tình huống |
 |---|---|---|
-| 1 | Nhận diện tin nhắn và cuộc gọi lừa đảo | Mạo danh giáo viên (Zalo), bạn thân bị hack (Messenger), cuộc gọi giả giọng người thân |
-| 2 | Bảo vệ tài khoản, mật khẩu và thiết bị | Email học bổng giả, cảnh báo virus giả trên trình duyệt |
-| 3 | An toàn khi giao dịch trực tuyến | Từ thiện giả + app ngân hàng, mã QR thanh toán bị dán đè |
+| 1 | Nhận diện tin nhắn và cuộc gọi lừa đảo | Mạo danh giáo viên, bạn thân bị hack, cuộc gọi giả giọng người thân, bạn xin mã OTP (cấp 3) |
+| 2 | Bảo vệ tài khoản, mật khẩu và thiết bị | Email học bổng giả, cảnh báo virus giả, giả danh công an gọi video (cấp 3) |
+| 3 | An toàn khi giao dịch trực tuyến | Từ thiện giả, mã QR dán đè, việc nhẹ lương cao (cấp 2), shop bán đồ game (cấp 2) |
 
 ## Ba cấp độ
 
 - **Cơ bản:** dấu hiệu dễ thấy, có gợi ý, đồng hồ dài hơn.
-- **Thử thách:** tên miền nghe giống thật, lời lẽ lịch sự, không gợi ý.
-- **Chuyên gia:** tài khoản người quen bị chiếm, video giả, link ghép tên miền thật, trang giả có ổ khóa https.
+- **Thử thách:** tên miền nghe giống thật, lời lẽ lịch sự, không gợi ý. Mở thêm 2 tình huống.
+- **Chuyên gia:** tài khoản người quen bị chiếm, video giả, link ghép tên miền thật, trang giả có ổ khóa https. Mở thêm 2 tình huống nữa.
 
 ## Dành cho giáo viên
 
