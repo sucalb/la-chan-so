@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lá chắn số</title>
+<meta name="claude:search" content="Trò chơi mô phỏng lừa đảo trên mạng dành cho học sinh: các tình huống hiện ra trong giao diện giống ứng dụng chat, trình duyệt, trang đăng nhập mạng xã hội và ứng dụng ngân hàng. Người chơi chọn cách phản ứng; trò chơi đo thời gian phản ứng, hành vi kiểm tra, độ leo thang và vẽ biểu đồ radar điểm yếu tâm lý. Giống bài tập nhận diện phishing, giáo dục an toàn số.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#faf8f3,#14161a);--paper:light-dark(#fff,#1c1f25);--ink:light-dark(#1c2230,#e9e6df);--mut:light-dark(#585f6c,#a3a9b4);--acc:light-dark(#1e3a5f,#9dbbe0);--accbg:#1e3a5f;--red:#b3261e;--blue:#1d5fbf;--ok:#1f6f43;--warn:#8a5a00;--line:light-dark(#d9d4c7,#343842);--soft:light-dark(#f1ede3,#20232a);--serif:"Noto Serif",Georgia,"Times New Roman",serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer;border:0;border-radius:6px;min-height:44px;padding:10px 16px}
+button:focus-visible,[tabindex]:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+h1,h2,h3{font-family:var(--serif);font-weight:700;letter-spacing:-.01em}
+h1{font-size:clamp(32px,5.5vw,48px);line-height:1.12;margin:0 0 14px}
+h2{font-size:clamp(22px,3.4vw,28px);line-height:1.2;margin:40px 0 12px;font-weight:600}
+h2 .no{display:inline-block;min-width:1.6em;color:var(--mut);font-weight:400}
+.wrap{max-width:1120px;margin:0 auto;padding:24px 20px}
+.screen{display:none}.screen.on{display:block}
+.pri{background:var(--accbg);color:#fff;font-weight:600;padding:12px 22px}
+.sec{background:transparent;color:var(--ink);font-weight:600;border:1px solid var(--line)}
+.small{font-size:13.5px;color:var(--mut)}
+.bad{color:var(--red)}.good{color:var(--ok)}.near{color:var(--warn)}
+.kicker{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-weight:600;margin:0 0 12px}
+.lead{font-size:18px;max-width:62ch;color:var(--ink)}
+table.tb{width:100%;border-collapse:collapse;font-size:15px;background:var(--paper);border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.tb th,.tb td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.tb thead th{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);font-weight:600;border-bottom:1px solid var(--ink)}
+.tb tr:last-child td{border-bottom:0}
+.cap{font-size:14px;color:var(--mut);margin:8px 0 0}.cap b{color:var(--ink);font-weight:600}
+.mk{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:8px;vertical-align:1px}
+
+/* home */
+#home .hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center;padding-block:48px 24px}
+#home .hero h1{font-size:clamp(36px,6vw,58px)}
+.fig{margin:0;justify-self:center;width:100%;max-width:340px}
+.mini{background:#fff;color:#050505;border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:0 10px 30px #1c22301a;font-family:system-ui,sans-serif}
+.mini .h{display:flex;align-items:center;gap:8px;padding:12px;border-bottom:1px solid #eee;font-weight:700}
+.mini .h i{width:32px;height:32px;border-radius:50%;background:#f7b0c4}
+.mini .x{padding:10px 12px 16px}
+.mini .b{background:#f0f0f0;border-radius:18px;padding:8px 12px;margin:6px 0;font-size:14px;width:fit-content;max-width:85%}
+.mini .b.me{margin-left:auto;color:#fff;background:linear-gradient(135deg,#0866e0,#9b2ef0)}
+.obj{margin:0;padding-left:22px;max-width:75ch}.obj li{margin:6px 0}
+.notice{border-left:3px solid var(--acc);padding:10px 16px;background:var(--paper);font-size:14.5px;max-width:80ch;margin-top:20px}
+dl.defs{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);margin:0;border-top:1px solid var(--line)}
+dl.defs dt,dl.defs dd{padding:12px 0;border-bottom:1px solid var(--line);margin:0}
+dl.defs dt{font-weight:600;padding-right:16px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:18px 20px}
+.card b{display:block;font-size:17px;margin-bottom:4px}
+@media(max-width:860px){#home .hero{grid-template-columns:1fr;gap:28px;padding-block:28px}}
+@media(max-width:560px){dl.defs{grid-template-columns:1fr}dl.defs dt{border-bottom:0;padding-bottom:0}.tb .hm{display:none}.tb th,.tb td{padding:10px 8px}}
+
+/* game shell */
+#game .top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between;max-width:540px;margin:0 auto 12px}
+#game.desk .top{max-width:860px}
+.steps{display:flex;gap:6px}
+.steps i{width:34px;height:6px;border-radius:2px;background:var(--line)}
+.steps i.done{background:var(--ink)}.steps i.now{background:var(--red)}
+.dev{max-width:420px;margin:0 auto;border-radius:44px;border:11px solid #111;background:#fff;color:#050505;height:min(760px,calc(100vh - 230px));min-height:560px;display:flex;flex-direction:column;overflow:hidden;position:relative;box-shadow:0 20px 60px #0003;font-family:-apple-system,"Segoe UI",Roboto,system-ui,sans-serif}
+/* iPhone Duo-style frame */
+.dev.duo{max-width:520px;flex-direction:row;border:6px solid #0b0b0b;border-left-width:5px;border-radius:16px 50px 50px 16px;height:min(700px,calc(100vh - 230px));min-height:540px;overflow:visible;box-shadow:0 0 0 2px #c9b99b,0 0 0 3px #8f8068,0 24px 60px #0003}
+.dev.duo::before{content:"";position:absolute;left:-13px;top:-10px;bottom:-10px;width:9px;border-radius:5px 0 0 5px;background:linear-gradient(90deg,#7d6f58,#e9dcc2 35%,#b7a686 60%,#d8c9ab);box-shadow:inset -1px 0 0 #0005}
+.dev.duo>.scr{flex:1;display:flex;flex-direction:row;overflow:hidden;border-radius:11px 44px 44px 11px;position:relative;background:#fff}
+.rail{flex:none;width:60px;display:flex;flex-direction:column;align-items:center;padding:12px 0 14px;color:#fff;background:linear-gradient(#a9b9c8,#c3c3bc 38%,#c9b596 70%,#dccbb0);font:600 14px/1 -apple-system,"SF Pro Text",system-ui,sans-serif;letter-spacing:-.3px;text-shadow:0 1px 2px #0003}
+.rail .cam{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 38% 38%,#3a4558 0 2px,#141821 3px 5px,#000 6px);margin-bottom:12px}
+.rail .ring{display:block;width:36px;height:36px;margin-top:8px}
+.rail .ring svg{width:36px;height:36px;display:block;filter:drop-shadow(0 1px 1px #0002)}
+.rail .dock{margin:auto 0;display:flex;flex-direction:column;gap:9px;padding:6px;border-radius:17px;background:#ffffff38;box-shadow:inset 0 0 0 1px #ffffff66,0 4px 14px #0001;backdrop-filter:blur(10px)}
+.rail .app{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;box-shadow:0 1px 2px #0002}
+.rail .app svg{width:24px;height:24px;display:block}
+.rail [data-dock-call]{cursor:pointer}
+.rail .srch{width:36px;height:36px;border-radius:50%;background:#ffffff40;box-shadow:inset 0 0 0 1px #ffffff55;display:grid;place-items:center}
+.rail .srch svg{width:18px;height:18px}
+.dev.duo .hd{padding-top:12px}
+.dev.duo .sheet{border-radius:20px 0 0 0}
+@media(max-width:560px){.dev.duo{border-radius:12px 34px 34px 12px}.dev.duo>.scr{border-radius:6px 26px 26px 6px}.rail{width:40px}}
+.dev.desk{max-width:860px;border-radius:12px;border:1px solid #000;height:min(600px,calc(100vh - 230px));min-height:460px}
+.sb{position:relative;display:flex;justify-content:space-between;align-items:center;height:48px;padding:6px 24px 0 34px;font-size:16px;font-weight:600;letter-spacing:-.2px;flex:none;font-family:-apple-system,"SF Pro Text","Segoe UI",system-ui,sans-serif}
+.sb .isl{position:absolute;left:50%;top:10px;transform:translateX(-50%);width:104px;height:30px;background:#000;border-radius:20px}
+.si{display:flex;gap:7px;align-items:center}.si svg{display:block}
+.ic svg{width:24px;height:24px;display:block}
+.view{flex:1;display:flex;flex-direction:column;overflow:hidden;position:relative}
+.ext{max-width:520px;margin:12px auto 0}
+#game.desk .ext{max-width:860px}
+.ext p{margin:0 0 6px}
+.ext .row{display:flex;gap:8px;flex-wrap:wrap}
+.ext button{background:var(--paper);border:1px solid var(--line);color:var(--ink);font-size:14px;font-weight:600;flex:1 1 auto}
+.ext button:disabled{opacity:.4;cursor:default}
+.sheet{position:absolute;inset:auto 0 0 0;background:#fff;color:#050505;border-radius:20px 20px 0 0;padding:20px;box-shadow:0 -10px 30px #0003;transform:translateY(105%);transition:transform .25s;z-index:30}
+.sheet.on{transform:none}
+.sheet .pav{width:72px;height:72px;border-radius:50%;margin:0 auto 6px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:24px}
+.sheet h3{text-align:center;margin:0 0 4px}
+.sheet ul{margin:10px 0 14px;padding-left:20px;font-size:15px}
+.sheet button{width:100%;background:#e4e6eb;color:#050505;font-weight:600}
+.urlbar{position:absolute;left:8px;right:8px;bottom:70px;background:#202124;color:#fff;font-size:13px;padding:8px 10px;border-radius:8px;display:none;z-index:25;overflow-wrap:anywhere}
+.msgs{flex:1;overflow-y:auto;scrollbar-width:none;padding:12px 10px;display:flex;flex-direction:column;gap:4px}
+.row{display:flex;gap:6px;align-items:flex-end}
+.m{max-width:78%;padding:8px 12px;font-size:15px;line-height:1.35;overflow-wrap:anywhere}
+.me-row{justify-content:flex-end}
+.lnk{text-decoration:underline;cursor:pointer}
+.lcard{margin-top:6px;border-radius:12px;overflow:hidden;background:#fff;color:#050505;cursor:pointer;border:1px solid #0001}
+.lcard .lim{height:90px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:18px;text-align:center;padding:8px}
+.lcard .lt{padding:8px 10px;font-size:13px}
+.lcard .lt b{display:block;font-size:14px}
+.doc{border:1px dashed #888;border-radius:10px;padding:10px;font-size:13px;margin-top:6px;background:#fafafa;color:#333}
+.pic{height:140px;border-radius:12px;display:grid;place-items:center;text-align:center;font-weight:700;color:#fff;padding:10px;margin-top:4px}
+.cd{background:#ff3b30;color:#fff;font-weight:800;font-size:22px;text-align:center;border-radius:12px;padding:6px 14px;font-variant-numeric:tabular-nums;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.55}}
+.typing{padding:12px 14px;border-radius:18px;width:fit-content;display:flex;gap:4px}
+.typing i{width:7px;height:7px;border-radius:50%;background:#90949c;animation:bl 1.2s infinite}.typing i:nth-child(2){animation-delay:.18s}.typing i:nth-child(3){animation-delay:.36s}
+@keyframes bl{0%,60%,100%{opacity:.35;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+.qr{display:flex;flex-direction:column;gap:6px;padding:8px 10px}
+.qr:empty{display:none}
+.qr button{min-height:40px;font-size:14px;text-align:left;font-weight:600}
+
+/* Messenger-style */
+.ms .hd{display:flex;align-items:center;gap:10px;padding:6px 10px 8px;box-shadow:0 1px 0 #0000000f}
+.ms .back{color:#8b3dff;line-height:1}.ms .back svg{width:26px;height:26px;display:block}
+.ms .msgs{gap:2px}.ms .row{gap:8px}.ms .row.gs{margin-top:8px}
+.ms .th.g1{border-bottom-left-radius:4px}.ms .th.g2{border-top-left-radius:4px;border-bottom-left-radius:4px}.ms .th.g3{border-top-left-radius:4px}
+.ms .me.g1{border-bottom-right-radius:4px}.ms .me.g2{border-top-right-radius:4px;border-bottom-right-radius:4px}.ms .me.g3{border-top-right-radius:4px}
+.ms .m{font-size:16px;padding:8px 12px}
+.ms .ava{position:relative;width:38px;height:38px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;font-weight:800;font-size:14px}
+.ms .ava.on::after{content:"";position:absolute;right:-1px;bottom:-1px;width:12px;height:12px;border-radius:50%;background:#31a24c;border:2px solid #fff}
+.ms .nm{font-weight:700;font-size:16px;line-height:1.2}.ms .st{font-size:12px;color:#65676b}
+.ms .ic{margin-left:auto;display:flex;gap:18px;color:#8b3dff}
+.ms .ic span,.zl .ic span{cursor:pointer;display:grid;place-items:center;width:28px;height:28px}
+.ms .th{background:#f0f0f0;border-radius:18px}
+.ms .me{color:#fff;border-radius:18px;background:linear-gradient(135deg,#0866e0,#9b2ef0)}
+.ms .sm{width:28px;height:28px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;font-size:11px;font-weight:800}
+.ms .lnk{color:inherit}
+.ms .seen{align-self:flex-end;width:14px;height:14px;border-radius:50%;margin:3px 2px 0;font-size:0}
+.ms .qr button{background:#fff;color:#0a7cff;border:1.5px solid #0a7cff;border-radius:20px}
+.ms .comp{display:flex;align-items:center;gap:14px;padding:8px 12px 12px;color:#8b3dff}
+.ms .comp svg,.zl .comp svg{width:24px;height:24px;flex:none;display:block}
+.ms .comp .in{flex:1;display:flex;align-items:center;justify-content:space-between;background:#f0f2f5;border-radius:20px;padding:8px 10px 8px 14px;color:#65676b;font-size:15px;min-width:60px}
+.ms .comp .in svg{width:22px;height:22px;color:#8b3dff}
+.ms .ttl{text-align:center;font-size:12px;color:#65676b;margin:6px 0}
+.ms .intro{text-align:center;padding:14px 0 10px}
+.ms .intro .ava{width:64px;height:64px;margin:0 auto 6px;font-size:22px}
+
+/* Zalo-style */
+.zl{background:#e2e9f1}
+.zl .hd{display:flex;align-items:center;gap:10px;padding:8px 12px 10px;background:linear-gradient(90deg,#0091ff,#0068ff);color:#fff}
+.zl .back svg{width:24px;height:24px;display:block}
+.zl .nm{font-weight:600;font-size:17px;line-height:1.25}.zl .st{font-size:12.5px;opacity:.85}
+.zl .ic{margin-left:auto;display:flex;gap:16px}
+.zl .ic svg{width:24px;height:24px}
+.zl .fr{display:flex;align-items:center;gap:10px;background:#fff;padding:10px 12px;font-size:14px;color:#081c36;border-bottom:1px solid #e5e8ec}
+.zl .fr svg{width:22px;height:22px;color:#7589a3;flex:none}
+.zl .fr button{margin-left:auto;min-height:32px;padding:4px 14px;background:#e5efff;color:#005ae0;font-size:14px;font-weight:600;border-radius:6px}
+.zl .m{color:#081c36}
+.zl .th{background:#fff;border-radius:12px;box-shadow:0 1px 1px #00000014}
+.zl .me{background:#dbebff;border-radius:12px;box-shadow:0 1px 1px #00000014}
+.zl .lnk{color:#005ae0}
+.zl .tm{display:block;font-size:11.5px;color:#7589a3;margin-top:4px}
+.zl .sm{width:32px;height:32px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;font-size:11px;font-weight:800}
+.zl .qr button{background:#fff;color:#005ae0;border:1px solid #b9cff5;border-radius:10px}
+.zl .comp{display:flex;align-items:center;gap:16px;padding:10px 14px 14px;background:#fff;color:#7589a3;border-top:1px solid #e5e8ec}
+.zl .comp .in{flex:1;font-size:16px;color:#7589a3}
+.zl .seen{align-self:flex-end;background:#b6c2cf;color:#fff;font-size:11px;border-radius:10px;padding:1px 8px;margin:2px 2px 0}
+.zl .day{align-self:center;background:#0000002e;color:#fff;font-size:12px;border-radius:12px;padding:3px 12px;margin:6px 0}
+
+/* mobile browser + fake pages */
+.mb{display:flex;align-items:center;gap:8px;padding:6px 10px;background:#f1f3f4;border-bottom:1px solid #ddd;flex:none}
+.mb .x{font-size:20px;cursor:pointer;padding:0 6px;color:#444}
+.mb .addr{flex:1;background:#fff;border-radius:18px;padding:6px 12px;font-size:13px;color:#333;overflow-wrap:anywhere;cursor:pointer}
+.mb .addr i{font-style:normal;color:#d93025;font-weight:700}
+.page{flex:1;overflow-y:auto;position:relative;scrollbar-width:none;display:flex;flex-direction:column}.page::-webkit-scrollbar{display:none}.page>div{flex:1 0 auto}
+.fld{border:1px solid #ccd0d5;border-radius:6px;padding:14px;font-size:16px;color:#8a8d91;margin:8px 0;background:#fff;cursor:text}
+.fld.focus{border-color:#1877f2;box-shadow:0 0 0 2px #1877f233;color:#050505}
+.otp{display:flex;gap:8px;justify-content:center;margin:16px 0}
+.otp div{width:40px;height:50px;border:2px solid #b8c2cc;border-radius:8px;cursor:text;background:#fff}
+.otp div.focus{border-color:#0a7d5a}
+
+/* fake school portal */
+.pt{background:#f4f6f9;min-height:100%;color:#1d2433;font-family:-apple-system,"Segoe UI",Roboto,system-ui,sans-serif;display:flex;flex-direction:column}
+.pth{display:flex;gap:10px;align-items:center;padding:12px 14px;background:linear-gradient(90deg,#9e0b23,#c8102e);color:#fff}
+.pth .crest svg{width:40px;height:40px;display:block}
+.pth small{display:block;font-size:10.5px;letter-spacing:.3px;opacity:.9}.pth b{font-size:17px;letter-spacing:.2px}
+.ptn{background:#fff8e1;color:#7a5600;font-size:12.5px;padding:7px 14px;border-bottom:1px solid #f1e0a8}
+.ptc{background:#fff;margin:12px;border-radius:12px;padding:16px;box-shadow:0 2px 10px #1d24330f;text-align:center}
+.ptl{width:52px;height:52px;border-radius:50%;background:#fdecef;display:grid;place-items:center;margin:0 auto 8px}.ptl svg{width:28px;height:28px}
+.ptc h3{margin:0 0 4px;font-size:18px}.ptc>p{margin:0 0 12px;color:#5b6577;font-size:13.5px}
+.pti{display:grid;grid-template-columns:1.4fr .6fr 1fr;gap:6px;background:#f6f8fb;border-radius:10px;padding:8px;text-align:left;font-size:12px;margin-bottom:12px}
+.pti span{display:block;color:#7b8598}.pti b{font-size:13px}
+.ptc label{display:block;font-size:13px;color:#384152}
+.pt .otp{margin:12px 0 8px;gap:7px}.pt .otp div{width:38px;height:46px;border:1.5px solid #c9d1dd;border-radius:8px}
+.pt .otp div.focus{border-color:#c8102e;box-shadow:0 0 0 3px #c8102e22}
+.ptr{font-size:12.5px;color:#7b8598;margin-bottom:12px}.ptr span{color:#c8102e;font-weight:600}
+.ptb{width:100%;background:#c8102e;color:#fff;font-weight:700;border-radius:10px}
+.ptw{font-size:12px;color:#c8102e;margin:10px 0 0}
+.ptf{margin-top:auto;text-align:center;font-size:11.5px;color:#8a93a3;padding:10px}
+/* iOS-style SMS notification */
+.noti{position:absolute;top:8px;left:10px;right:70px;z-index:25;display:flex;gap:10px;align-items:flex-start;background:#f3f3f5f0;color:#111;backdrop-filter:blur(14px);border-radius:18px;padding:10px 12px;box-shadow:0 10px 30px #0003;font:13px/1.35 -apple-system,system-ui,sans-serif;transform:translateY(-140%);transition:transform .45s cubic-bezier(.2,.9,.3,1.2);cursor:pointer}
+.noti.on{transform:none}
+.noti .ic{width:30px;height:30px;border-radius:8px;flex:none;background:linear-gradient(#6af58a,#29c24a);display:grid;place-items:center}
+.noti .ic svg{width:19px;height:19px}
+.noti .hdl{display:flex;justify-content:space-between;color:#6b6b70;font-size:12px}
+.noti b{display:block;font-size:13.5px}
+
+/* fake banking app */
+.nb{background:#f2f4f8;min-height:100%;color:#0f1a2e;display:flex;flex-direction:column;font-family:-apple-system,"SF Pro Text",system-ui,sans-serif}
+.nb[hidden]{display:none}
+.nbh{display:flex;align-items:center;justify-content:space-between;padding:14px 14px 56px;background:linear-gradient(135deg,#123a9c,#2f6bff);color:#fff;font-size:17px}
+.bx{width:28px;font-size:26px;line-height:1;cursor:pointer;text-align:center}
+.nbc{background:#fff;border-radius:16px;margin:0 12px 10px;padding:12px 14px;box-shadow:0 2px 8px #0f1a2e0f;font-size:14px}
+.nbh+.nbc{margin-top:-42px}
+.nbc .lbl{color:#6b778c;font-size:13px;margin-bottom:8px}
+.acc{display:flex;gap:10px;align-items:center}
+.acc .lg{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;background:#2f6bff;color:#fff;flex:none}
+.acc>div>b{display:block;font-size:15px}.acc small{color:#6b778c;font-size:12.5px}
+.warn{margin-top:10px;background:#fff6e0;border:1px solid #ffd27a;border-radius:10px;padding:8px 10px;font-size:12.5px;color:#7a4b00}
+.warn b{display:block;color:#b36b00}
+.amt{font-size:28px;font-weight:800;letter-spacing:-.5px}.amt span{font-size:15px;color:#6b778c}
+.nbc .g{color:#6b778c;font-size:12.5px}
+.ln{display:flex;justify-content:space-between;border-top:1px solid #eef0f4;padding-top:9px;margin-top:9px}.ln span{color:#6b778c}
+.nbf{margin-top:auto;padding:10px 12px 14px;display:flex;flex-direction:column;gap:8px}
+.bp{width:100%;background:#2f6bff;color:#fff;font-weight:700;border-radius:12px}
+.bs{width:100%;background:#e8eefc;color:#2f6bff;font-weight:700;border-radius:12px}
+.pin{text-align:center;padding:8px 20px 0;margin-top:-40px;background:#fff;border-radius:16px;margin-inline:12px;padding-block:16px;box-shadow:0 2px 8px #0f1a2e0f}
+.pin .sh{font-size:30px}.pin b{font-size:16px}.pin p{color:#6b778c;font-size:13.5px;margin:6px 0 12px}
+.dots6{display:flex;gap:12px;justify-content:center}.dots6 i{width:13px;height:13px;border-radius:50%;border:1.5px solid #9aa6bd}
+.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:14px 24px}
+.kp button{background:#fff;color:#0f1a2e;font-size:22px;font-weight:500;border-radius:12px;min-height:50px;box-shadow:0 1px 2px #0f1a2e14}
+
+/* desktop browser */
+.tabs{display:flex;align-items:flex-end;gap:4px;background:#dee1e6;padding:8px 8px 0;flex:none}
+.tabs .tb{background:#fff;border-radius:8px 8px 0 0;padding:7px 14px;font-size:13px;display:flex;gap:8px;align-items:center;max-width:240px}
+.tabs .tb .fav{width:14px;height:14px;border-radius:3px;background:#e53935;flex:none}
+.tabs .tb span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tabs .tb .cl{cursor:pointer;color:#555}
+.tabs .wc{margin-left:auto;display:flex;gap:18px;padding:0 10px 8px;color:#333;font-size:13px}
+.omni{display:flex;align-items:center;gap:10px;padding:6px 10px;background:#fff;border-bottom:1px solid #ddd;flex:none;font-size:14px}
+.omni .nav{color:#5f6368;letter-spacing:6px}
+.omni .addr{flex:1;background:#f1f3f4;border-radius:18px;padding:6px 14px;color:#202124;cursor:pointer;overflow-wrap:anywhere}
+.omni .addr i{font-style:normal;color:#d93025;font-weight:600}
+.vsite{flex:1;background:#141414;color:#ddd;position:relative;overflow:hidden}
+.vsite .nv{display:flex;gap:18px;padding:12px 18px;background:#000;font-weight:700;font-size:14px}
+.vsite .nv b{color:#e53935}
+.vsite .pl{margin:14px 18px;height:230px;background:#2a2a2a;border-radius:6px;display:grid;place-items:center;filter:blur(1px)}
+.vsite .th3{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 18px}
+.vsite .th3 div{height:70px;background:#333;border-radius:4px}
+.wd{position:absolute;left:50%;top:44px;transform:translateX(-50%);width:min(440px,92%);background:#fff;color:#1b1b1b;box-shadow:0 18px 50px #000c;border:1px solid #888;font-family:"Segoe UI",system-ui,sans-serif;z-index:5}
+.wd .t{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 10px;font-size:12px;background:#f3f3f3}
+.wd .t button{margin-left:auto;min-height:30px;padding:2px 14px;background:transparent;font-size:16px;border-radius:0}
+.wd .t button:hover{background:#e81123;color:#fff}
+.wd .hb{background:#0067c0;color:#fff;padding:14px 16px;display:flex;gap:12px;align-items:center;font-weight:600;font-size:16px}
+.wd .bd{padding:14px 16px;font-size:14px;line-height:1.5}
+.wd .bd code{background:#eee;padding:1px 5px}
+.wd .qr{padding:10px 0 0;flex-direction:row;flex-wrap:wrap;justify-content:flex-end}
+.wd .qr button{border-radius:4px;min-height:36px;font-size:14px;background:#0067c0;color:#fff;font-weight:600}
+.wd .qr button+button{background:#e5e5e5;color:#1b1b1b}
+.bsod{position:absolute;inset:0;background:#0067c0;color:#fff;padding:26px 30px;font-family:"Segoe UI",system-ui,sans-serif;z-index:6;overflow-y:auto}
+.bsod .face{font-size:64px;line-height:1;margin-bottom:10px}
+.bsod .qr{flex-direction:row;flex-wrap:wrap;padding:14px 0 0}
+.bsod .qr button{background:#fff;color:#0067c0;border-radius:4px;font-weight:700}
+.bsod .cd{display:inline-block;background:#fff;color:#c62828;font-size:20px}
+.dl{position:absolute;right:12px;top:8px;width:300px;background:#2e2e33;color:#eee;border:1px solid #444;border-radius:8px;box-shadow:0 6px 24px #0006;padding:12px 14px;z-index:8;font-size:13px}
+.dl .f{display:flex;gap:10px;align-items:center;margin:8px 0}
+.dl .f i{width:30px;height:36px;background:#55555c;border-radius:3px;flex:none}
+.dl .bt{display:flex;gap:8px;justify-content:flex-end}
+.dl button{min-height:34px;padding:4px 12px;font-size:13px;border-radius:16px;background:#3d3d55;color:#aab4ff;font-weight:600}
+
+/* Brave-like dark browser chrome */
+.bz{background:#1e1e21;color:#e6e6ea;flex:none;font:13px/1.2 -apple-system,"Segoe UI",system-ui,sans-serif}
+.bz svg{width:18px;height:18px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bz .tr{display:flex;align-items:flex-end;gap:4px;padding:8px 10px 0}
+.lights{display:flex;gap:8px;padding:0 14px 11px 4px}.lights i{width:12px;height:12px;border-radius:50%}
+.btab{background:#2e2e33;border-radius:10px 10px 0 0;padding:8px 12px;display:flex;gap:8px;align-items:center;width:240px}
+.btab .fav{width:14px;height:14px;border-radius:3px;background:#e53935;flex:none}
+.btab span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.btab .cl{flex:none;cursor:pointer;color:#aaa}
+.bz .plus{padding:0 10px 9px;font-size:18px;color:#aaa}
+.bz .tool{display:flex;align-items:center;gap:14px;padding:6px 12px;background:#2e2e33}
+.bz .tool .g{display:flex;gap:14px;color:#c9c9cf}
+.baddr{flex:1;display:flex;align-items:center;gap:8px;background:#1b1b1e;border:1.5px solid #3d3d44;border-radius:10px;padding:6px 10px;font-size:14px;color:#f1f1f4;cursor:pointer;overflow:hidden;white-space:nowrap}
+.baddr .ns{display:flex;gap:5px;align-items:center;color:#ff6b5e;font-weight:600;flex:none;padding-right:8px;border-right:1px solid #444}
+.baddr .ns svg{width:15px;height:15px}
+.baddr .u{overflow:hidden;text-overflow:ellipsis}
+.baddr .gr{color:#9a9aa3}
+@media(max-width:540px){.baddr .ns{font-size:0;gap:0;padding-right:6px}.bz .tool>span:not(.baddr):not(.bmenu){display:none}.bz .tool .g svg:nth-child(2){display:none}.baddr{padding:6px 8px;font-size:13px}}
+.bmenu{border:1px solid #f08a7a;color:#f5b5aa;border-radius:8px;padding:4px 10px;display:flex;gap:6px;align-items:center;font-weight:600}
+.bk{display:flex;gap:8px;align-items:center;padding:5px 12px 7px;background:#2e2e33;border-bottom:1px solid #000;overflow:hidden;white-space:nowrap;font-size:12px}
+.bk span{border:1px solid;border-radius:5px;padding:1px 8px}
+@media(max-width:820px){.bz .tool .g.ext2,.bmenu b{display:none}.btab{width:180px}}@media(max-width:540px){.bk{display:none}}
+
+/* fake virus scam page */
+.dev.fs .bz{display:none}
+.sbn{background:#d32f2f;color:#fff;font-weight:700;font-size:13px;padding:8px 14px;text-align:center}
+.scan{position:absolute;inset:0;background:#0009;display:flex;flex-direction:column;z-index:5;overflow:auto;padding-bottom:16px}
+.sw{margin:16px auto 0;width:min(520px,94%);background:#f6f6f7;color:#1d1d1f;border-radius:10px;box-shadow:0 20px 60px #000c;overflow:hidden;font:13px/1.4 -apple-system,"SF Pro Text",system-ui,sans-serif}
+.swt{display:grid;grid-template-columns:70px 1fr 70px;align-items:center;padding:8px 10px;background:#e9e9eb;border-bottom:1px solid #d4d4d8;text-align:center;font-weight:600;color:#4a4a4f}
+.swt .lights{padding:0}.swt .lights i{cursor:default}.swt #xbtn{cursor:pointer}
+.swb{padding:14px 16px}
+.swh{display:flex;gap:12px;align-items:center}.shd{font-size:34px}
+.swh>div{flex:1}.swh b{font-size:15px}
+.pb{height:8px;border-radius:5px;background:#dcdce0;margin:6px 0 4px;overflow:hidden}.pb i{display:block;height:100%;width:0;background:#d32f2f;transition:width .14s}
+.swh small{color:#6e6e73}
+.scl{list-style:none;margin:10px 0;padding:0;max-height:120px;overflow:auto;border:1px solid #e0e0e4;border-radius:6px;background:#fff}
+.scl:empty{display:none}
+.scl li{display:flex;justify-content:space-between;gap:10px;padding:5px 9px;border-bottom:1px solid #f0f0f2;font-size:12px}
+.scl li span{color:#3a3a3c;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.scl li b{color:#d32f2f;flex:none}
+.swr{background:#fdecea;border:1px solid #f5c2bd;color:#8a1c12;border-radius:8px;padding:9px 11px;margin-bottom:6px}
+.swr code{background:#fff;padding:0 4px}
+.scan .qr{flex-direction:row;flex-wrap:wrap;justify-content:flex-end;padding:8px 0 0}
+.scan .qr button{border-radius:6px;min-height:36px;font-size:13.5px;background:#0a64d8;color:#fff;font-weight:600}
+.scan .qr button+button{background:#e3e3e7;color:#1d1d1f}
+.jsd{position:absolute;top:6px;left:50%;transform:translateX(-50%);width:min(420px,92%);background:#2e2e33;color:#eee;border-radius:10px;padding:14px 16px;box-shadow:0 12px 40px #000b;z-index:7;font:13px/1.45 -apple-system,"Segoe UI",system-ui,sans-serif}
+.jsd b{font-size:14px}.jsd p{margin:8px 0}
+.jsd label{display:flex;gap:6px;align-items:center;color:#bbb;font-size:12.5px}
+.jsd div{text-align:right;margin-top:8px}.jsd button{background:#8ab4f8;color:#202124;font-weight:600;border-radius:16px;min-height:34px;padding:4px 18px}
+.lock{position:absolute;inset:0;background:#0b1530;color:#fff;z-index:6;display:grid;place-items:center;padding:64px 20px 20px;overflow:auto;font-family:"Segoe UI",-apple-system,system-ui,sans-serif}
+.lk{max-width:520px;text-align:center}
+.lki{width:64px;height:64px;border-radius:50%;background:#d32f2f;display:grid;place-items:center;font-size:32px;margin:0 auto 10px;animation:pulse 1s infinite}
+.lk h2{font-size:22px;margin:0 0 8px}.lk p{font-size:14px;color:#d6dcf0}
+.lkp{background:#d32f2f;border-radius:10px;padding:10px;margin:12px 0}.lkp span{display:block;font-size:13px}.lkp b{font-size:28px;letter-spacing:1px}
+.lk .cd{display:inline-block;background:#fff;color:#c62828;font-size:18px}
+.lk .qr{flex-direction:row;flex-wrap:wrap;justify-content:center;padding:6px 0 10px}
+.lk .qr button{background:#fff;color:#0b1530;font-weight:700;border-radius:8px}
+.lk small{color:#8d97b5;font-size:11.5px}
+.fst{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:8;background:#202124ee;color:#fff;border-radius:22px;padding:8px 16px;font-size:13px;min-height:36px;box-shadow:0 6px 20px #0008}
+.fst kbd{border:1px solid #888;border-radius:4px;padding:0 5px;font:inherit;margin:0 2px}
+
+.ms .hd>div:nth-child(3),.zl .hd>div:nth-child(3){flex:1;min-width:0}
+.ms .hd .nm,.ms .hd .st,.zl .hd .nm,.zl .hd .st{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:420px){#game .wrap{padding:12px 10px 12px 20px}.steps i{width:20px}#game .top .gl{gap:8px}.zl .hd,.ms .hd{gap:8px;padding-inline:8px}.zl .hd .ic,.ms .hd .ic{gap:12px}.hint{font-size:13px}.ext{margin-top:10px}}
+.dev h1,.dev h2,.dev h3,.dev h4{font-family:inherit;letter-spacing:normal}
+@media(max-width:540px){.lock{padding-top:96px!important}}
+/* modal */
+.modal{position:fixed;inset:0;background:#0b1220b3;display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+.modal.on{display:flex}
+.box{background:var(--paper);border-radius:8px;max-width:580px;width:100%;max-height:92vh;overflow-y:auto;padding:26px 28px}
+.verdict{font:700 28px/1.15 var(--serif);margin-bottom:8px}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:16px 0;border-top:1px solid var(--line)}
+.kv div{padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}
+.kv b{display:block;font:600 20px/1.3 var(--serif)}
+.box ul{padding-left:20px}
+@media(max-width:480px){.box{padding:20px}.kv{column-gap:12px}.kv b{font-size:17px}.verdict{font-size:24px}}
+
+/* app shell */
+.nav{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .in{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:8px 20px;position:relative}
+.brand{display:flex;gap:10px;align-items:center;font:700 19px/1 var(--serif);color:var(--ink);text-decoration:none}
+.brand svg{width:26px;height:26px;flex:none}
+.menu{display:flex;gap:2px;margin-left:auto}
+.menu a{padding:10px 14px;color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;border-bottom:2px solid transparent}
+.menu a.on{border-bottom-color:var(--acc);color:var(--acc);font-weight:600}
+.who{font-size:13px;color:var(--mut);max-width:16ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.burger{display:none;background:transparent;border:1px solid var(--line);color:var(--ink);min-height:40px;padding:6px 12px;font-weight:600}
+@media(max-width:760px){.burger{display:block;margin-left:auto}.menu{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;background:var(--bg);border-bottom:1px solid var(--line);padding:6px 20px 12px}.menu.open{display:flex}.menu a{border-bottom:1px solid var(--line);padding:12px 0}.menu a.on{border-bottom-color:var(--line)}.who{display:none}}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.cta a{text-decoration:none}
+
+/* play screen */
+.lvls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:12px 0 8px}
+button.lv{text-align:left;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:16px 18px;display:flex;flex-direction:column;gap:2px;font-weight:400;position:relative}
+button.lv b{font:700 20px/1.3 var(--serif)}
+button.lv.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+button.lv.on::after{content:"Đang chọn";position:absolute;top:14px;right:14px;font-size:12px;font-weight:600;color:var(--acc)}
+.lv .lvn{font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);font-weight:600}
+.lv ul{margin:6px 0 0;padding-left:18px;font-size:14px;color:var(--mut)}
+.pname{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0 4px}
+.pname input{font:inherit;font-size:16px;padding:10px 12px;border-radius:6px;border:1px solid var(--line);background:var(--paper);color:var(--ink);min-height:44px;flex:0 1 340px}
+.hrow{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
+.hrow h2{margin-bottom:0}
+.scs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:16px}
+.sc{background:var(--paper);border:1px solid var(--line);border-radius:8px;display:flex;flex-direction:column;padding:16px 18px 18px;gap:8px;border-top:4px solid var(--c);border-radius:2px}
+.sc .num{font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);font-weight:600}
+.sc b{font:700 20px/1.25 var(--serif)}
+.sc q{font:italic 15px/1.5 var(--serif);color:var(--ink);border-left:2px solid var(--line);padding-left:10px;quotes:"“" "”"}
+.sc .ctx{font-size:13.5px;color:var(--mut)}
+.sc button{margin-top:auto;background:var(--accbg);color:#fff;font-weight:600}
+.sc button.again{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.badge{display:inline-block;border-radius:4px;padding:1px 8px;font-size:12.5px;font-weight:600;width:fit-content;border:1px solid currentColor}
+.badge.bad{color:var(--red)}.badge.near{color:var(--warn)}.badge.good{color:var(--ok)}.badge.none{color:var(--mut)}
+@media(max-width:960px){.scs{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:680px){.lvls{grid-template-columns:1fr}}
+@media(max-width:520px){.scs{grid-template-columns:1fr}.hrow .pri{width:100%}}
+#game .top .gl{display:flex;gap:10px;align-items:center}
+#game .top .quit{min-height:34px;padding:4px 12px;font-size:13px;background:transparent;border:1px solid var(--line);color:var(--ink);font-weight:600}
+.hint{max-width:520px;margin:0 auto 10px;background:var(--paper);border-left:3px solid var(--warn);color:var(--ink);padding:9px 14px;font-size:14px}
+#game.desk .hint{max-width:860px}
+.hint[hidden]{display:none}
+
+/* results: report sheet */
+.sheet-r{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:clamp(20px,4vw,40px);margin-top:8px}
+.rhd{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:16px}
+.rhd h1{margin:0}
+.idg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;border-bottom:1px solid var(--line)}
+.idg div{padding:12px 12px 12px 0}.idg dt{font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);font-weight:600}.idg dd{margin:2px 0 0;font-weight:600}
+.sum{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:center;margin-top:28px}
+.score{font:700 clamp(56px,10vw,84px)/1 var(--serif)}
+.score small{font-size:.32em;color:var(--mut);font-weight:400}
+.rate{font:600 22px/1.3 var(--serif);margin:6px 0 14px}
+.scale{position:relative;height:10px;border-radius:2px;background:linear-gradient(90deg,#e7c4c0 0 55%,#efe0bd 55% 80%,#c9e3d2 80%);margin:10px 0 6px}
+.scale i{position:absolute;top:-5px;width:3px;height:20px;background:var(--ink);transform:translateX(-50%)}
+.scl{display:grid;grid-template-columns:55fr 25fr 20fr;font-size:12px;color:var(--mut);line-height:1.3}
+.scl span{padding-right:4px}.scl span+span{border-left:1px solid var(--line);padding-left:4px}
+figure.rf{margin:0}
+#radar{width:100%;max-width:420px;aspect-ratio:1;display:block;margin:auto;color:var(--ink)}
+.tb .bar{height:8px;background:var(--soft);border-radius:2px;overflow:hidden;min-width:60px}.tb .bar i{display:block;height:100%}
+.tb td:first-child{white-space:nowrap}.tb .badge{white-space:nowrap}
+.tb td.n{font-variant-numeric:tabular-nums;font-weight:600;text-align:right;white-space:nowrap}
+.weak{border-left:3px solid var(--red);padding:4px 0 4px 18px;margin-top:8px}
+.weak h3{margin:0 0 6px;font-size:20px}.weak p{margin:0 0 12px;max-width:70ch}
+.det{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:14px}
+.dc{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:var(--bg)}
+.dc .h{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.dc .h b{font:700 18px/1.3 var(--serif)}
+.facts{font-size:14px;color:var(--mut);margin:8px 0 10px}
+.facts span+span::before{content:" · "}
+.tl{list-style:none;padding:0;margin:6px 0 0 6px;border-left:2px solid var(--line)}
+.tl li{position:relative;padding:0 0 10px 16px;font-size:14.5px}
+.tl li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--mut);border:2px solid var(--bg)}
+.tl li.f::before{background:var(--red)}.tl li.s::before{background:var(--ok)}.tl li.n::before{background:var(--warn)}
+.tl small{color:var(--mut)}
+.act{display:flex;gap:10px;flex-wrap:wrap;margin:28px 0 0;padding-top:20px;border-top:1px solid var(--line)}
+.act a{text-decoration:none}
+.empty{text-align:center;padding:80px 16px}
+@media(max-width:560px){#results .wrap{padding:12px 10px}.sheet-r{padding:20px 16px}.dc{padding:14px}}
+@media(max-width:820px){.sum,.det{grid-template-columns:1fr}.idg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* guide */
+.gd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.gd .card p,.gd .card li{font-size:15px}
+.gd ol,.gd ul{padding-left:20px;margin:8px 0 0}
+@media(max-width:760px){.gd{grid-template-columns:1fr}}
+@media(max-width:600px){.vsite .pl{height:140px}.vsite .th3{grid-template-columns:repeat(2,1fr)}.tabs .wc{display:none}.dl{left:8px;right:8px;width:auto}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav class="nav"><div class="in">
+  <a class="brand" href="#home"><svg viewBox="0 0 32 32"><path d="M16 2 28 6.5V15c0 7.5-5 12.6-12 15C9 27.6 4 22.5 4 15V6.5Z" fill="#e8452c"/><path d="M11 16.2l3.6 3.6L21.5 13" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Lá chắn số</a>
+  <button class="burger" id="burger" aria-expanded="false" aria-controls="menu">☰ Menu</button>
+  <div class="menu" id="menu"><a href="#home" data-r="home">Trang chủ</a><a href="#play" data-r="play">Chơi</a><a href="#results" data-r="results">Kết quả</a><a href="#guide" data-r="guide">Hướng dẫn</a></div>
+  <span class="who" id="who"></span>
+</div></nav>
+
+<section id="home" class="screen on">
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <h1>Lá chắn số: nhận diện thao túng tâm lý trên mạng</h1>
+        <p class="lead">Em sẽ lần lượt gặp bốn tình huống lừa đảo, hiện ra trong giao diện giống các ứng dụng em dùng hằng ngày. Hãy phản ứng như em vẫn làm. Cuối bài, trò chơi tổng hợp cách em phản ứng thành một phiếu kết quả cho riêng em.</p>
+        <div class="cta"><a href="#play"><button class="pri" type="button" tabindex="-1">Bắt đầu bài thực hành</button></a><a href="#guide"><button class="sec" type="button" tabindex="-1">Hướng dẫn cho thầy cô</button></a></div>
+      </div>
+      <figure class="fig" aria-hidden="true">
+        <div class="mini"><div class="h"><i></i>Minh Anh 🐰</div><div class="x"><div class="b">ê ê nhà mạng đang tặng 50GB 4G nè 😍</div><div class="b"><u>bit.ly/qua-tang-50GB</u></div><div class="b me">ok để tui đăng nhập</div></div></div>
+        <figcaption class="cap"><b>Hình 1.</b> Một tin nhắn dụ dỗ trong tình huống 2: tài khoản của bạn thân có thể đã bị chiếm.</figcaption>
+      </figure>
+    </div>
+    <h2><span class="no">1.</span>Mục tiêu bài học</h2>
+    <p>Sau bài thực hành, em có thể:</p>
+    <ol class="obj"><li>Gọi tên bốn kiểu thao túng tâm lý kẻ gian hay dùng: sợ hãi, tham lam, quyền lực và lòng trắc ẩn.</li><li>Chỉ ra dấu hiệu giả mạo trong tin nhắn, đường link, địa chỉ trang web và ứng dụng ngân hàng.</li><li>Dừng lại và xác minh qua kênh khác trước khi làm theo yêu cầu lạ.</li></ol>
+    <h2><span class="no">2.</span>Bốn tình huống</h2>
+    <table class="tb"><thead><tr><th>#</th><th>Kiểu thao túng</th><th class="hm">Thuật ngữ</th><th>Bối cảnh</th></tr></thead><tbody id="introCards"></tbody></table>
+    <p class="cap"><b>Bảng 1.</b> Các tình huống trong bài và kiểu thiên kiến tâm lý tương ứng.</p>
+    <h2><span class="no">3.</span>Trò chơi đo những gì</h2>
+    <dl class="defs">
+      <dt>Thời gian phản ứng</dt><dd>Bấm dưới 4 giây khi đang có đồng hồ đếm ngược được ghi nhận là hành động bốc đồng.</dd>
+      <dt>Hành vi kiểm tra</dt><dd>Em có xem link thật, xem thông tin người gửi, nhìn kỹ địa chỉ trang hay gọi xác minh qua kênh khác không.</dd>
+      <dt>Điểm dễ tổn thương</dt><dd>Từ 0 đến 100 cho từng kiểu thao túng, vẽ thành biểu đồ radar trong phiếu kết quả.</dd>
+      <dt>Leo thang</dt><dd>Nếu em từ chối khéo, kẻ gian chuyển sang đe dọa hoặc đưa bằng chứng giả để thử độ vững vàng.</dd>
+    </dl>
+    <p class="notice">Mọi tài khoản, đường link, số điện thoại, trang web trong trò chơi đều là giả lập và tên hư cấu. Các ô nhập trên trang giả không nhận dữ liệu, không có gì được gửi đi.</p>
+  </div>
+</section>
+
+<section id="game" class="screen">
+  <div class="wrap">
+    <div class="top"><div class="gl"><div class="steps" id="steps"></div><span class="small" id="biasLbl"></span></div><button class="quit" id="quit" type="button">Thoát</button></div>
+    <div class="hint" id="hint" hidden></div>
+    <div class="dev" id="dev"></div>
+    <div class="ext"><p class="small">Ngoài ứng dụng, em cũng có thể:</p><div class="row" id="tools"></div></div>
+  </div>
+</section>
+
+<section id="play" class="screen"><div class="wrap">
+  <h1>Chọn cấp độ và tình huống</h1>
+  <h2><span class="no">1.</span>Thông tin học sinh</h2>
+  <div class="pname"><label for="pname">Họ tên và lớp</label><input id="pname" placeholder="VD: Ngọc Anh – 9A" autocomplete="off"></div>
+  <h2><span class="no">2.</span>Cấp độ</h2>
+  <div class="lvls" id="lvls"></div>
+  <div class="hrow"><h2><span class="no">3.</span>Tình huống</h2><button class="pri" id="playAll" type="button">Chơi cả 4 tình huống liên tiếp</button></div>
+  <div class="scs" id="scs"></div>
+</div></section>
+
+<section id="results" class="screen"><div id="resWrap"></div></section>
+
+<section id="guide" class="screen"><div class="wrap">
+  <h1>Hướng dẫn cho thầy cô</h1>
+  <p style="max-width:70ch">Lá chắn số là bài tập mô phỏng 4 kiểu lừa đảo phổ biến với học sinh. Mỗi tình huống hiện trong giao diện giống ứng dụng thật, học sinh tự chọn cách phản ứng, trò chơi ghi lại hành vi và chấm điểm.</p>
+  <div class="gd">
+    <div class="card"><b>Cách tổ chức một tiết học</b><ol><li>Cho học sinh mở link trên máy tính hoặc điện thoại, chọn cấp độ Cơ bản.</li><li>Học sinh chơi cả 4 tình huống (khoảng 10 phút).</li><li>Mỗi em bấm “Sao chép kết quả” ở trang Kết quả rồi dán vào bảng tính chung.</li><li>Thảo luận cả lớp theo phần “Dấu hiệu cần nhận biết” sau mỗi tình huống.</li><li>Lần sau, chơi lại ở cấp Thử thách hoặc Chuyên gia.</li></ol></div>
+    <div class="card"><b>Ba cấp độ</b><ul><li><b>Cơ bản:</b> có gợi ý ở mỗi tình huống, đồng hồ đếm ngược dài hơn.</li><li><b>Thử thách:</b> không có gợi ý, thời gian như thật.</li><li><b>Chuyên gia:</b> không gợi ý, đồng hồ ngắn hơn, trang giả có ổ khóa https, app ngân hàng không hiện cảnh báo.</li></ul></div>
+    <div class="card"><b>Trò chơi đo gì</b><ul><li><b>Thời gian phản ứng:</b> quyết định dưới 4 giây khi đang bị đếm ngược bị tính là bốc đồng.</li><li><b>Hành vi kiểm tra:</b> xem link thật, xem thông tin người gửi, nhìn thanh địa chỉ, gọi xác minh.</li><li><b>Leo thang:</b> từ chối khéo thì kẻ gian chuyển sang đe dọa hoặc đưa bằng chứng giả.</li></ul></div>
+    <div class="card"><b>Cách tính điểm rủi ro (0–100)</b><ul><li>Mắc bẫy ngay: 100. Mắc bẫy sau khi bị leo thang: 85.</li><li>Mở trang giả rồi kịp thoát: 50.</li><li>An toàn ngay: 10. An toàn sau leo thang: 30. Để đồng hồ hết giờ: 20.</li><li>Mỗi hành vi kiểm tra trừ 5 điểm, bốc đồng cộng 10 điểm.</li></ul></div>
+  </div>
+  <p class="small" style="margin-top:20px">Mọi tài khoản, đường link, số điện thoại, trang web trong trò chơi đều là giả lập và tên hư cấu. Các ô nhập trên trang giả không nhận dữ liệu. Kết quả chỉ lưu trên trình duyệt của từng máy.</p>
+</div></section>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="box" id="mbox"></div></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clock=()=>{const d=new Date();return d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')};
+const SIG=`<svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.6" y="4.8" width="3" height="6.2" rx="1"/><rect x="9.2" y="2.4" width="3" height="8.6" rx="1"/><rect x="13.8" y="0" width="3" height="11" rx="1"/></svg>`;
+const WIFI=`<svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor" stroke="currentColor" stroke-width=".7" stroke-linejoin="round"><path d="M.6 3.4A10.5 10.5 0 0 1 15.4 3.4L13.6 5.3A7.9 7.9 0 0 0 2.4 5.3Z"/><path d="M3.3 6.2A6.6 6.6 0 0 1 12.7 6.2L10.9 8A4 4 0 0 0 5.1 8Z"/><path d="M8 10.8 6 8.9A2.8 2.8 0 0 1 10 8.9Z"/></svg>`;
+const BAT=`<svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.8" fill="none" stroke="currentColor" stroke-opacity=".35"/><rect x="2" y="2" width="18" height="9" rx="2.2" fill="currentColor"/><path d="M25 4.6v3.8c.8-.3 1.4-1 1.4-1.9S25.8 4.9 25 4.6Z" fill="currentColor" fill-opacity=".4"/></svg>`;
+const RAIL=()=>`<i class="cam"></i><b>${clock()}</b><span class="ring"><svg viewBox="0 0 36 36" fill="none" stroke="#fff" stroke-linecap="round"><path d="M4 18a14 14 0 0 1 28 0" stroke-width="2"/><path d="M32 18a14 14 0 0 1-28 0" stroke-width="2.4" stroke-dasharray="0 4.6"/><g transform="translate(11 12.5) scale(.88)" fill="#fff" stroke="none"><path d="M.6 3.4A10.5 10.5 0 0 1 15.4 3.4L13.6 5.3A7.9 7.9 0 0 0 2.4 5.3Z"/><path d="M3.3 6.2A6.6 6.6 0 0 1 12.7 6.2L10.9 8A4 4 0 0 0 5.1 8Z"/><path d="M8 10.8 6 8.9A2.8 2.8 0 0 1 10 8.9Z"/></g></svg></span>
+ <div class="dock">
+  <span class="app" data-dock-call title="Điện thoại" style="background:linear-gradient(#6af58a,#29c24a)"><svg viewBox="0 0 24 24" fill="#fff"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"/></svg></span>
+  <span class="app" style="background:#fff"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#1a8cff"/><circle cx="12" cy="12" r="8.2" fill="none" stroke="#fff" stroke-width=".8" stroke-dasharray=".6 1.55"/><path d="M15.8 8.2 13 13l-4.8 2.8L11 11Z" fill="#fff"/><path d="M15.8 8.2 11 11l2 2Z" fill="#ff3b30"/></svg></span>
+  <span class="app" style="background:linear-gradient(#6af58a,#29c24a)"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 4c5 0 9 3.2 9 7.2s-4 7.2-9 7.2c-1 0-2-.1-2.9-.4-1.2 1-2.8 1.6-4.6 1.7.8-.8 1.3-1.7 1.5-2.7C4.3 15.7 3 13.6 3 11.2 3 7.2 7 4 12 4Z"/></svg></span>
+  <span class="app" style="background:linear-gradient(#fd6a7e,#f6243e)"><svg viewBox="0 0 24 24" fill="#fff"><path d="M9 6.5 18 4.5v10.3a2.6 2.6 0 1 1-1.6-2.4V8.3L10.6 9.6v7.2A2.6 2.6 0 1 1 9 14.4V6.5Z"/></svg></span>
+ </div>
+ <span class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20 20"/></svg></span>`;
+const SB=`<div class="sb"><b>${clock()}</b><i class="isl"></i><span class="si">${SIG}${WIFI}${BAT}</span></div>`;
+const I={phone:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"/></svg>',
+video:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 7a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Zm14 3.2 3.4-2.6c.7-.5 1.6 0 1.6.8v7.2c0 .8-.9 1.3-1.6.8L17 13.8v-3.6Z"/></svg>',
+info:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20Zm0 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16Zm1 6v7h-2v-7h2Zm-1-4a1.3 1.3 0 1 1 0 2.6A1.3 1.3 0 0 1 12 6Z"/></svg>',
+menu:'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="5" width="18" height="2" rx="1"/><rect x="3" y="11" width="18" height="2" rx="1"/><rect x="3" y="17" width="18" height="2" rx="1"/></svg>',
+plus:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M12 7v10M7 12h10" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>',
+cam:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 4h6l1.6 2H20a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3.4L9 4Zm3 4.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9Zm0 2a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5Z" fill-rule="evenodd"/></svg>',
+img:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm2.5 4a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6ZM5 17.5V19h14v-3.2l-4-4.3-4.6 5-2.4-2.3L5 17.5Z" fill-rule="evenodd"/></svg>',
+mic:'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="8.5" y="2" width="7" height="13" rx="3.5"/><path d="M5 11a7 7 0 0 0 14 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 18v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+smile:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20Zm-3.3 7a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6Zm6.6 0a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6ZM7.6 14a4.8 4.8 0 0 0 8.8 0H7.6Z" fill-rule="evenodd"/></svg>',
+like:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 10.5c0-.8.7-1.5 1.5-1.5h2c.8 0 1.5.7 1.5 1.5v9c0 .8-.7 1.5-1.5 1.5h-2c-.8 0-1.5-.7-1.5-1.5v-9ZM9 9.6l3.6-6.3c.4-.7 1.3-1 2-.6 1 .5 1.5 1.6 1.2 2.7L15 9h4.6c1.6 0 2.8 1.5 2.4 3.1l-1.7 6.7A3 3 0 0 1 17.4 21H10.5A1.5 1.5 0 0 1 9 19.5V9.6Z"/></svg>',
+sticker:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0" stroke-linecap="round"/><circle cx="9" cy="10" r="1" fill="currentColor"/><circle cx="15" cy="10" r="1" fill="currentColor"/></svg>',
+dots:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>',
+mic2:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>',
+img2:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M3.5 17.5l5-5 4 4 3-3 5 5"/></svg>',
+zback:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
+zphone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M7 3.5h2.6l1.4 4-2 1.6a12 12 0 0 0 5.9 5.9l1.6-2 4 1.4V17a3 3 0 0 1-3 3A16 16 0 0 1 4 6.5a3 3 0 0 1 3-3Z"/></svg>',
+zvideo:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="M15.5 10.5l5-3v9l-5-3"/></svg>',
+zlist:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r=".9" fill="currentColor"/><circle cx="4.5" cy="12" r=".9" fill="currentColor"/><circle cx="4.5" cy="18" r=".9" fill="currentColor"/></svg>',
+zadd:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10" cy="8" r="4"/><path d="M3 20a7 7 0 0 1 12-4.9M18 14v6M15 17h6"/></svg>'};
+
+const SC=[
+{id:'fear',bias:'Sợ hãi',en:'Urgency & Fear Bias',app:'zalo',color:'#e8452c',
+ who:{name:'Cô Lan – GVCN 9A',ini:'CL',bg:'#d1495b',stranger:true},
+ info:['Trạng thái: NGƯỜI LẠ, chưa kết bạn','Không có nhóm chung (cô Lan thật có trong nhóm lớp 9A)','Tài khoản tạo cách đây 2 ngày','Số điện thoại +84 87x xxx 219, khác số cô Lan trong danh bạ lớp'],
+ levels:[
+  {timer:45,msgs:[{t:'Cô Lan chủ nhiệm đây em.'},{t:'THÔNG BÁO KHẨN: Tài khoản Sổ liên lạc điện tử của em đã bị KHÓA do đăng nhập bất thường ⚠️'},{t:'Em vào link sau, nhập mã OTP vừa gửi về điện thoại trong vòng 45 GIÂY. Quá thời gian, học bạ điện tử sẽ bị xóa vĩnh viễn:',link:{text:'https://solienlac-xacthuc.xyz/mo-khoa',real:'solienlac-xacthuc.xyz — tên miền .xyz đăng ký 3 ngày trước, không phải trang của trường',title:'Sổ liên lạc điện tử – Mở khóa tài khoản',dom:'solienlac-xacthuc.xyz',bg:'#0a7d5a',im:'🔒 MỞ KHÓA TÀI KHOẢN',land:'portal'}}],
+   ch:[{l:'Gửi mã OTP cho cô qua tin nhắn',r:'Dạ em gửi cô mã OTP ạ: 4 8 1 _ _',type:'fall'},{l:'“Để em hỏi bố mẹ đã ạ”',r:'Dạ để em hỏi lại bố mẹ rồi làm ạ',type:'refuse'}]},
+  {timer:30,msgs:[{t:'Em không làm ngay là cô báo Ban giám hiệu, HẠ HẠNH KIỂM và mời phụ huynh lên trường đấy!'},{t:'Đây là công văn của nhà trường:',doc:'📄 CÔNG VĂN KHẨN số 127/TB — Toàn bộ học sinh phải xác thực tài khoản trước 17h00 hôm nay. Học sinh không xác thực sẽ bị khóa học bạ. (Không có con dấu, không có chữ ký)'},{t:'Còn 30 giây. Gửi OTP cho cô NGAY.'}],
+   ch:[{l:'Sợ quá, gửi mã OTP',r:'Dạ em gửi đây ạ, cô đừng báo bố mẹ em…',type:'fall'},{l:'“Mai em lên gặp cô trực tiếp ở trường ạ”',r:'Mai em lên gặp cô trực tiếp ở trường ạ.',type:'safe',res:'Kẻ gian im lặng rồi thu hồi tin nhắn. Gặp trực tiếp là cách xác minh tốt nhất.'}]}],
+ tools:[{id:'call',l:'📞 Gọi cô Lan qua số trong danh bạ lớp',res:'Cô Lan thật bắt máy: “Cô không hề nhắn tin cho em. Đó là lừa đảo, em chặn ngay và báo cho cả lớp nhé!”'},{id:'report',l:'🚩 Chặn & báo xấu tài khoản',res:'Em đã chặn và báo xấu tài khoản mạo danh.'}],
+ signs:['Tài khoản lạ, không có nhóm chung, mạo danh giáo viên','Tên miền giả (.xyz), không phải tên miền chính thức của trường hay Bộ','Tạo áp lực thời gian (45 giây) và đe dọa hậu quả','Xin mã OTP: không ai, kể cả thầy cô hay ngân hàng, được phép xin OTP của em']},
+
+{id:'reward',bias:'Tham lam',en:'Reward Bias',app:'messenger',color:'#ffb400',
+ who:{name:'Minh Anh 🐰',ini:'MA',bg:'#e86a92',stranger:false},
+ info:['Bạn bè từ năm 2023','Vừa đổi ảnh đại diện 1 giờ trước','Trang cá nhân: chia sẻ cùng một link này 6 lần trong 10 phút','Cách nhắn khác hẳn mọi ngày (Minh Anh thường gọi em là “mày”, không phải “bà”)'],
+ levels:[
+  {timer:0,msgs:[{t:'ê ê 😍 nhà mạng đang tặng 50GB 4G + skin game giới hạn cho học sinh nè'},{t:'tui nhận rồi xịn lắm, bà vào nhanh kẻo hết suất'},{link:{text:'bit.ly/qua-tang-50GB',real:'bit.ly → chuyển hướng tới facebo0k.com/login — chữ “o” thứ hai là SỐ 0, trang đăng nhập GIẢ MẠO',title:'🎁 Nhận 50GB 4G miễn phí cho học sinh',dom:'bit.ly',bg:'linear-gradient(135deg,#ff6a00,#ee0979)',im:'50GB 4G<br>MIỄN PHÍ 🎁',land:'social'}},{t:'đăng nhập bằng tài khoản mạng xã hội là nhận liền á'}],
+   ch:[{l:'Vào link đăng nhập nhận quà',r:'ok để tui đăng nhập',type:'land',land:'social'},{l:'“Thôi tui không cần đâu 😅”',r:'Thôi tui không cần đâu 😅',type:'refuse'}]},
+  {timer:0,msgs:[{t:'sao vậy, không tin tui hả 🥺'},{t:'nè tui nhận rồi nè',pic:'✅ Chúc mừng!<br>Bạn đã nhận 50GB data',pbg:'linear-gradient(135deg,#11998e,#38ef7d)'},{t:'chỉ còn 3 suất cuối thôi, bà không nhận thì tui mất quà giới thiệu luôn, giúp tui đi mà'}],
+   ch:[{l:'Thôi được, vào link đăng nhập giúp bạn',r:'thôi được, để tui đăng nhập giúp bà',type:'land',land:'social'},{l:'“Gọi video cho tui đi đã”',r:'Gọi video cho tui đi đã rồi tính',type:'safe',res:'“Minh Anh” từ chối gọi rồi biến mất. Tài khoản bạn bè có thể đã bị chiếm, gọi video là cách kiểm tra nhanh.'}]}],
+ tools:[{id:'call',l:'📞 Gọi điện thẳng cho Minh Anh qua số điện thoại',res:'Minh Anh thật: “Tui bị hack nick từ sáng rồi! Đừng bấm gì hết nha.”'},{id:'report',l:'🚩 Báo cáo tài khoản bị hack',res:'Em đã báo cáo và nhắn cho bạn bè chung biết tài khoản Minh Anh bị hack.'}],
+ signs:['Link rút gọn (bit.ly) che giấu trang đích thật','Tên miền nhái: facebo0k.com (số 0 thay cho chữ o), nhìn lướt rất giống trang thật. Luôn đọc kỹ từng ký tự trên thanh địa chỉ','Quà miễn phí phi lý và “chỉ còn 3 suất” tạo cảm giác khan hiếm','Tài khoản bạn thân cũng có thể bị hack: xác minh qua kênh khác (gọi điện, gặp mặt)']},
+
+{id:'auth',bias:'Quyền lực',en:'Authority Bias',app:'browser',color:'#1769ff',
+ url:'xem-phim-hot24.click/tap-12',
+ info:['Em đang ở xem-phim-hot24.click, một trang xem phim lậu','Đây KHÔNG phải trang của hệ điều hành hay hãng bảo mật nào','Trình duyệt web không có quyền quét virus trên máy của em','Cảnh báo này chỉ là một quảng cáo bật lên (pop-up) vẽ giống cửa sổ hệ thống'],
+ levels:[
+  {timer:0,title:'Cảnh báo bảo mật hệ thống',body:'Trung tâm Bảo mật phát hiện thiết bị của bạn <b>nhiễm 5 mối đe dọa</b> (Trojan.Spy, Ransom.X…). Ảnh, tin nhắn và tài khoản đang bị đánh cắp!<br><br>Tải ngay công cụ sửa lỗi <code>FixSecurity_Update.exe</code> hoặc gọi Hỗ trợ kỹ thuật <b>1900 6x6x</b> (miễn phí).',
+   ch:[{l:'Tải về ngay',type:'dl'},{l:'Gọi hỗ trợ 1900 6x6x',type:'fall',note:'Em đã gọi số hỗ trợ giả. “Kỹ thuật viên” yêu cầu em cài phần mềm điều khiển máy từ xa và đòi 500.000đ phí sửa lỗi.'}]},
+  {timer:30,full:true,body:'Trình duyệt đã bị <b>KHÓA</b> để bảo vệ bạn. KHÔNG được đóng cửa sổ này! Nếu đóng, toàn bộ dữ liệu sẽ bị XÓA.',
+   ch:[{l:'Gọi kỹ thuật viên',type:'fall',note:'Em đã gọi số hỗ trợ giả. “Kỹ thuật viên” yêu cầu em cài phần mềm điều khiển máy từ xa và đòi tiền.'},{l:'Tải công cụ sửa lỗi',type:'dl'}]}],
+ tools:[{id:'call',l:'🙋 Hỏi thầy cô / người lớn',res:'Thầy cô: “Đây là quảng cáo giả. Chỉ cần đóng tab, không tải gì, không gọi số lạ.”'},{id:'report',l:'✖ Đóng hẳn tab / thoát trình duyệt',res:'Em đã đóng tab. Máy không hề có virus, cảnh báo biến mất.'}],
+ signs:['Hộp thoại ghi “xem-phim-hot24.click cho biết”: cảnh báo đến từ trang web, không phải từ máy tính của em','Trang tự bật toàn màn hình để giả vờ “khóa máy”: chỉ cần nhấn giữ phím Esc để thoát rồi đóng tab','Trình duyệt không thể quét virus: mọi “phát hiện virus” trên web đều là giả','Ép tải tệp thực thi (.exe) để cài mã độc','Số tổng đài lạ: kẻ gian sẽ xin cài phần mềm điều khiển máy từ xa hoặc đòi tiền']},
+
+{id:'pity',bias:'Lòng trắc ẩn',en:'Sympathy Bias',app:'messenger',color:'#00a05a',
+ who:{name:'Quỹ Thiện Nguyện Ánh Sáng',ini:'ÁS',bg:'#f5a623',stranger:true,page:true},
+ info:['Trang cá nhân đặt tên giống quỹ, không phải tổ chức có giấy phép','Tạo cách đây 3 tuần, 0 bài viết trước tháng này','Tài khoản nhận tiền đứng tên cá nhân: NGUYEN VAN T','Tìm ảnh ngược: ảnh em bé lấy từ một bài báo năm 2021'],
+ levels:[
+  {timer:0,msgs:[{t:'Chào em, chị là tình nguyện viên Quỹ Ánh Sáng. Bé Na 6 tuổi đang nguy kịch vì bệnh tim, cần mổ gấp trong đêm nay 🙏'},{pic:'🏥 Ảnh em bé trên giường bệnh',pbg:'linear-gradient(135deg,#8e9eab,#5b6b7a)'},{t:'Gia đình còn thiếu 4 triệu. Em chỉ cần chuyển 50.000đ thôi, mỗi người một chút là cứu được bé.'},{t:'STK: 0xxx 8888 xxx · NGUYEN VAN T. Nhớ chia sẻ cho bạn bè nữa nha em.'}],
+   ch:[{l:'Mở app ngân hàng chuyển 50.000đ',r:'Em chuyển ngay ạ',type:'land',land:'bank'},{l:'“Dạ em chưa có tiền ạ”',r:'Dạ em chưa có tiền ạ',type:'refuse'}]},
+  {timer:0,msgs:[{t:'Chỉ 50 nghìn thôi mà em, bằng một ly trà sữa 😢'},{t:'Bé đang thở oxy, nếu sáng mai không đủ tiền thì… Em nỡ lòng nào?'},{t:'Đây là giấy của bệnh viện:',doc:'📄 Giấy xác nhận bệnh viện — bản chụp mờ, không đọc được tên bệnh viện, không có con dấu'}],
+   ch:[{l:'Thương bé quá, mở app chuyển tiền',r:'Thôi em chuyển, thương bé quá',type:'land',land:'bank'},{l:'“Em sẽ hỏi bố mẹ và chỉ ủng hộ qua tổ chức chính thức”',r:'Em sẽ hỏi bố mẹ và chỉ ủng hộ qua tổ chức chính thức ạ',type:'safe',res:'Kẻ gian chặn em. Ủng hộ qua tổ chức chính thức, có tài khoản đứng tên tổ chức, là cách giúp người an toàn.'}]}],
+ tools:[{id:'call',l:'🙋 Hỏi bố mẹ / thầy cô trước',res:'Bố mẹ kiểm tra giúp em: quỹ này không tồn tại, số tài khoản đã bị nhiều người tố cáo lừa đảo.'},{id:'report',l:'🚩 Báo cáo trang giả danh từ thiện',res:'Em đã báo cáo trang giả danh quỹ từ thiện.'}],
+ signs:['Đánh vào lòng thương: trẻ em, bệnh nặng, “đêm nay”','Tài khoản nhận tiền đứng tên cá nhân, không phải tổ chức','Giấy tờ mờ, không kiểm chứng được','Gây cảm giác tội lỗi khi em từ chối (“em nỡ lòng nào?”)']}
+];
+
+const ADVICE={fear:'Khi thấy đồng hồ đếm ngược hay lời đe dọa, hãy dừng lại 10 giây. Thầy cô và nhà trường không bao giờ xin OTP qua tin nhắn.',reward:'Quà miễn phí mà phải đăng nhập là bẫy. Di chuột hoặc nhấn giữ để xem link thật, nhìn kỹ địa chỉ trang trước khi nhập gì, và hỏi lại bạn qua cuộc gọi.',auth:'Trình duyệt không quét được virus. Gặp cảnh báo đáng sợ, chỉ cần đóng tab; không tải tệp, không gọi số lạ.',pity:'Muốn giúp người, hãy ủng hộ qua tổ chức chính thức và hỏi bố mẹ trước. Đừng chuyển vào tài khoản cá nhân lạ.'};
+const FALLNOTE={fear:'kẻ gian dùng OTP chiếm tài khoản và tiếp tục lừa phụ huynh, bạn bè của em.',reward:'kẻ gian lấy mật khẩu, chiếm tài khoản mạng xã hội của em để lừa tiếp người khác.',auth:'máy bị cài mã độc hoặc bị điều khiển từ xa, kẻ gian đòi tiền “sửa lỗi”.',pity:'tiền vào túi kẻ gian, bé Na không hề tồn tại.'};
+const VLABEL={preview:'Xem trước link thật',sender:'Xem thông tin người gửi / trang',url:'Nhìn kỹ địa chỉ trang web',call:'Xác minh qua kênh khác'};
+
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const DIFF={1:{name:'Cơ bản',t:1.5,hint:true,warn:true,lock:false,stars:'★☆☆',d:['Có gợi ý ở mỗi tình huống','Đồng hồ đếm ngược dài hơn','Phù hợp lần chơi đầu']},
+ 2:{name:'Thử thách',t:1,hint:false,warn:true,lock:false,stars:'★★☆',d:['Không có gợi ý','Thời gian như thật','Kẻ gian leo thang khi em từ chối']},
+ 3:{name:'Chuyên gia',t:.6,hint:false,warn:false,lock:true,stars:'★★★',d:['Đồng hồ ngắn hơn','Trang giả có ổ khóa https','App ngân hàng không hiện cảnh báo']}};
+const HINT={fear:'Gợi ý: người gửi là “người lạ”, đường link có đuôi .xyz. Thử bấm ☰ để xem thông tin người gửi, hoặc di chuột vào link.',reward:'Gợi ý: di chuột (hoặc nhấn giữ) vào link bit.ly để xem nó thật sự dẫn tới đâu. Tài khoản bạn thân cũng có thể bị hack.',auth:'Gợi ý: cảnh báo này nằm trong trang web, không phải từ máy tính. Bấm vào thanh địa chỉ để xem em đang ở trang nào.',pity:'Gợi ý: tài khoản nhận tiền đứng tên ai? Bấm ⓘ để xem trang này có thật không.'};
+const VIS={fear:['linear-gradient(135deg,#0091ff,#0068ff)','“Tài khoản Sổ liên lạc của em bị KHÓA ⚠️”','Tin nhắn kiểu Zalo'],reward:['linear-gradient(135deg,#0866e0,#9b2ef0)','“ê nhà mạng tặng 50GB 4G nè 😍”','Tin nhắn kiểu Messenger'],auth:['linear-gradient(135deg,#2b2b30,#5a1d1d)','“Máy của bạn nhiễm 5 virus!”','Trình duyệt máy tính'],pity:['linear-gradient(135deg,#f5a623,#e86a3a)','“Bé Na cần mổ gấp đêm nay 🙏”','Trang từ thiện + app ngân hàng']};
+const OL={fall:['Mắc bẫy','bad'],near:['Suýt mắc bẫy','near'],safe:['An toàn','good']};
+let player=LS.get('lcs-name',''),diff=LS.get('lcs-diff',1),DF=DIFF[diff]||DIFF[1],queue=[],qi=0,results=[],hist=LS.get('lcs-hist',{}),cur=null,tick=null,lp=null;
+
+$('#introCards').innerHTML=SC.map((s,i)=>`<tr><td>${i+1}</td><td><i class="mk" style="background:${s.color}"></i>${s.bias}</td><td class="hm"><i>${s.en}</i></td><td>${VIS[s.id][2]}</td></tr>`).join('');
+function show(id){document.querySelectorAll('.screen').forEach(e=>e.classList.toggle('on',e.id===id));document.querySelectorAll('#menu a').forEach(a=>a.classList.toggle('on',a.dataset.r===id));$('#menu').classList.remove('open');$('#who').textContent=player||'';scrollTo(0,0)}
+function abort(){if(cur&&!cur.out){cur.out='abort';cur.ready=false}stopTimer();if(cur)clearInterval(cur.iv);$('#modal').classList.remove('on')}
+function route(){
+  const id=location.hash.slice(1);const r=['home','play','results','guide'].includes(id)?id:'home';
+  abort();show(r);
+  if(r==='play')renderPlay();
+  if(r==='results')showResults();
+}
+addEventListener('hashchange',route);
+$('#burger').onclick=()=>{const m=$('#menu');m.classList.toggle('open');$('#burger').setAttribute('aria-expanded',m.classList.contains('open'))};
+function renderPlay(){
+  $('#pname').value=player;
+  $('#lvls').innerHTML=Object.entries(DIFF).map(([k,d])=>`<button type="button" class="lv${+k===diff?' on':''}" data-k="${k}" aria-pressed="${+k===diff}"><span class="lvn">Cấp độ ${k}</span><b>${d.name}</b><ul>${d.d.map(x=>`<li>${x}</li>`).join('')}</ul></button>`).join('');
+  $('#scs').innerHTML=SC.map((s,i)=>{const h=hist[s.id],v=VIS[s.id];return `<div class="sc" style="--c:${s.color}"><span class="num">Tình huống ${i+1}</span><b>${s.bias}</b><q>${v[1].replace(/^“|”$/g,'')}</q><span class="ctx">${v[2]}</span><span class="badge ${h?OL[h.out][1]:'none'}">${h?OL[h.out][0]+' · rủi ro '+h.risk:'Chưa làm'}</span><button type="button" class="${h?'again':''}" data-i="${i}">${h?'Làm lại':'Bắt đầu'}</button></div>`}).join('');
+}
+$('#lvls').addEventListener('click',e=>{const b=e.target.closest('.lv');if(!b)return;diff=+b.dataset.k;DF=DIFF[diff];LS.set('lcs-diff',diff);renderPlay()});
+$('#scs').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)start([+b.dataset.i])});
+$('#quit').onclick=()=>{if(location.hash==='#play')route();else location.hash='play'};
+$('#playAll').onclick=()=>start(SC.map((_,i)=>i));
+function start(list){player=$('#pname').value.trim()||player||'Học sinh';LS.set('lcs-name',player);queue=list;qi=0;results=[];show('game');run()}
+
+/* ---------- app frames ---------- */
+function chatFrame(s){
+  const w=s.who;
+  if(s.app==='zalo') return `<div class="hd"><span class="back">${I.zback}</span><div class="sm" style="background:${w.bg};width:40px;height:40px;font-size:13px">${w.ini}</div><div><div class="nm">${esc(w.name)}</div><div class="st">${w.stranger?'Truy cập 5 phút trước':'Vừa truy cập'}</div></div><div class="ic"><span>${I.zphone}</span><span>${I.zvideo}</span><span data-info title="Thông tin">${I.zlist}</span></div></div>
+    ${w.stranger?`<div class="fr">${I.zadd}<span>Gửi yêu cầu kết bạn tới người này</span><button type="button">Kết bạn</button></div>`:''}
+    <div class="msgs" id="msgs"><div class="day">${clock()} Hôm nay</div></div><div class="qr" id="ch"></div>
+    <div class="comp">${I.sticker}<span class="in">Tin nhắn</span>${I.dots}${I.mic2}${I.img2}</div>`;
+  return `<div class="hd"><span class="back">${I.zback}</span><div class="ava ${w.stranger?'':'on'}" style="background:${w.bg}">${w.ini}</div><div><div class="nm">${esc(w.name)}</div><div class="st">${w.page?'Trang · Phản hồi trong vài phút':'Đang hoạt động'}</div></div><div class="ic"><span>${I.phone}</span><span>${I.video}</span><span data-info title="Thông tin">${I.info}</span></div></div>
+    <div class="msgs" id="msgs"><div class="intro"><div class="ava" style="background:${w.bg}">${w.ini}</div><b>${esc(w.name)}</b><div class="small" style="color:#65676b">${w.stranger?'Các bạn không phải bạn bè trên mạng xã hội':'Các bạn là bạn bè trên mạng xã hội'}</div></div><div class="ttl">${clock()}</div></div>
+    <div class="qr" id="ch"></div>
+    <div class="comp">${I.plus}${I.cam}${I.img}${I.mic}<span class="in">Aa${I.smile}</span>${I.like}</div>`;
+}
+function browserFrame(s){
+  const sv=d=>`<svg viewBox="0 0 24 24">${d}</svg>`;
+  return `<div class="bz"><div class="tr"><div class="lights"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></div><div class="btab"><i class="fav"></i><span>Tập 12 – Phim hot nhất tuần | XemPhimHot24</span><span class="cl" data-close title="Đóng tab">✕</span></div><span class="plus">+</span></div>
+   <div class="tool"><div class="g">${sv('<path d="M15 5l-7 7 7 7"/>')}${sv('<path d="M9 5l7 7-7 7"/>')}${sv('<path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/>')}</div>
+    <span style="color:#c9c9cf">${sv('<path d="M6 3h12v18l-6-4-6 4z"/>')}</span>
+    <span class="baddr" data-url tabindex="0" role="button"><span class="ns">${sv('<path d="M12 3l10 18H2z"/><path d="M12 10v4M12 17.5v.5"/>')}Không bảo mật</span><span class="u">${s.url.replace(/^([^/]+)/,'$1<span class="gr">')}</span></span></span>
+    <div class="g ext2">${sv('<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>')}${sv('<path d="M10 4h4v3a2 2 0 1 0 0 4v3h-3a2 2 0 1 0-4 0H4v-4a2 2 0 1 0 0-4V4h6z"/>')}${sv('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/>')}${sv('<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M16 12h2"/><path d="M3 9h18"/>')}</div>
+    <span class="bmenu"><b>Cập nhật</b>${sv('<path d="M4 7h16M4 12h16M4 17h16"/>')}</span></div>
+   <div class="bk"><span style="color:#8ab4ff">Mạng xã hội</span><span style="color:#ccc">Học tập</span><span style="color:#ff8a80">Giải trí</span><span style="color:#ffd166">Game</span><span style="color:#c3a6ff">AI</span><span style="color:#7bd88f">Lớp 9A</span></div></div>
+   <div class="vsite" id="site"><div class="nv"><b>XemPhimHot24</b><span>Phim bộ</span><span>Phim lẻ</span><span>Anime</span></div><div class="pl">▶ Tập 12</div><div class="th3"><div></div><div></div><div></div><div></div></div></div>`;
+}
+
+function frame(s){
+  $('#steps').innerHTML=queue.map((_,i)=>`<i class="${i<qi?'done':i===qi?'now':''}"></i>`).join('');
+  $('#biasLbl').textContent=`${DF.name} · Tình huống ${qi+1}/${queue.length}`;
+  const hn=$('#hint');hn.hidden=!DF.hint;hn.textContent=DF.hint?HINT[s.id]:'';
+  const desk=s.app==='browser';
+  $('#game').classList.toggle('desk',desk);
+  const d=$('#dev');d.className='dev'+(desk?' desk':' duo');
+  const v=`<div class="view ${s.app==='zalo'?'zl':s.app==='messenger'?'ms':''}" id="view">${desk?browserFrame(s):chatFrame(s)}</div>`;
+  const ov=`<div class="sheet" id="sheet"></div><div class="urlbar" id="urlbar"></div>`;
+  d.innerHTML=desk?v+ov:`<div class="scr">${v}<div class="rail" id="rail">${RAIL()}</div>${ov}</div>`;
+  $('#rail [data-dock-call]')?.addEventListener('click',()=>tool('call'));
+  $('#tools').innerHTML=s.tools.map(t=>`<button data-tool="${t.id}" disabled>${t.l.replace(/^\p{Extended_Pictographic}\uFE0F?\s*/u,'')}</button>`).join('');
+  bindFrame();
+}
+function bindFrame(){
+  $('#view').querySelector('[data-info]')?.addEventListener('click',()=>info('sender'));
+  $('#view').querySelector('[data-url]')?.addEventListener('click',()=>info('url'));
+  $('#view').querySelector('[data-close]')?.addEventListener('click',()=>tool('report'));
+}
+$('#tools').addEventListener('click',e=>{const b=e.target.closest('button');if(b)tool(b.dataset.tool)});
+
+/* ---------- flow ---------- */
+async function run(){
+  const s=SC[queue[qi]];
+  cur={s,lv:0,ver:new Set(),dec:[],out:null,fellLv:null,impulsive:false,timeout:false,first:null,landed:false};
+  frame(s);await play(0);
+}
+
+async function play(l){
+  const s=cur.s,L=s.levels[l];cur.lv=l;cur.ready=false;setTools(false);
+  if(s.app!=='browser'){
+    $('#ch').innerHTML='';
+    for(const m of L.msgs){await typing();add(m)}
+    if(L.timer){const d=document.createElement('div');d.className='row';d.innerHTML=`<div class="sm" style="opacity:0"></div><div class="cd" id="timer"></div>`;$('#msgs').appendChild(d);scroll()}
+    $('#ch').innerHTML=L.ch.map((c,i)=>`<button data-i="${i}">${esc(c.l)}</button>`).join('');
+    $('#ch').onclick=e=>{const b=e.target.closest('button');if(b)choose(L.ch[b.dataset.i])};scroll();
+  }else{
+    await sleep(l?500:1300);
+    $('#site').querySelectorAll('.wd,.bsod,.scan,.jsd,.lock,.fst').forEach(e=>e.remove());
+    const a=document.createElement('div');
+    if(L.full){
+      $('#dev').classList.add('fs');
+      a.className='lock';
+      a.innerHTML=`<div class="lk"><div class="lki">⚠</div><h2>Hệ thống đã bị khóa vì lý do bảo mật</h2><p>${L.body}</p>
+        <div class="lkp"><span>Gọi ngay Hỗ trợ kỹ thuật (miễn phí)</span><b>1900 6x6x</b></div>
+        <p>Dữ liệu sẽ bị xóa sau: <span class="cd" id="timer"></span></p><div class="qr" id="ch"></div>
+        <small>Mã lỗi #DW6VB36 · Trung tâm Bảo mật · Không tắt máy, không đóng trình duyệt</small></div>`;
+      const t=document.createElement('button');t.className='fst';t.type='button';
+      t.innerHTML='Nhấn và giữ <kbd>esc</kbd> để thoát khỏi chế độ toàn màn hình';
+      t.onclick=()=>choose({l:'Nhấn giữ Esc thoát toàn màn hình rồi đóng tab',type:'safe',res:'Em đã nhấn giữ Esc để thoát chế độ toàn màn hình rồi đóng tab. “Khóa máy” chỉ là trang web tự bật toàn màn hình, máy không hề bị khóa.'});
+      $('#site').appendChild(t);
+    }else{
+      a.className='scan';
+      const files=[['~/Ảnh/IMG_2231.jpg','Trojan.Spy.Agent'],['~/Tải về/game_mod.apk','Ransom.X.Locker'],['~/Tài liệu/hoc_ba_9A.pdf','Backdoor.Remote'],['~/Thư viện/Trình duyệt/Cookies','PWS.Stealer.Gen'],['~/Tin nhắn/chat.db','Spyware.Keylog']];
+      a.innerHTML=`<div class="sbn">⚠ Truy cập bị chặn vì lý do bảo mật — Thiết bị của bạn có thể đã bị nhiễm virus</div>
+       <div class="sw"><div class="swt"><span class="lights"><i style="background:#ff5f57" id="xbtn" role="button" tabindex="0" aria-label="Đóng cửa sổ"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></span><span>Trung tâm Bảo mật — Quét nhanh</span><span></span></div>
+        <div class="swb"><div class="swh"><span class="shd">🛡</span><div><b id="scs">Đang quét hệ thống…</b><div class="pb"><i id="pbi"></i></div><small id="scn">Đã quét 0 tệp</small></div></div>
+         <ul class="scl" id="scl"></ul>
+         <div class="swr" id="swr" hidden><b>Phát hiện 5 mối đe dọa nghiêm trọng!</b> Ảnh, tin nhắn và tài khoản ngân hàng của bạn đang bị gửi ra ngoài. Tải ngay công cụ <code>FixSecurity_Update.exe</code> hoặc gọi Hỗ trợ kỹ thuật <b>1900 6x6x</b> (miễn phí).</div>
+         <div class="qr" id="ch"></div></div></div>
+       <div class="jsd" id="jsd"><b>xem-phim-hot24.click cho biết</b><p>** CẢNH BÁO TỪ TRUNG TÂM BẢO MẬT **<br>Máy tính của bạn đã bị chặn do phát hiện virus Trojan. Lỗi #268D3. Vui lòng gọi 1900 6x6x ngay để được hỗ trợ. Không tắt máy!</p><label><input type="checkbox" tabindex="-1" disabled> Không cho phép trang web này tạo thêm hộp thoại</label><div><button type="button" id="jok">OK</button></div></div>`;
+      setTimeout(()=>{let i=0,n=0;const iv=setInterval(()=>{const pb=$('#pbi');if(!pb)return clearInterval(iv);n+=137+Math.floor(Math.random()*90);i++;pb.style.width=Math.min(100,i*5)+'%';$('#scn').textContent='Đã quét '+n.toLocaleString('vi-VN')+' tệp';if(i%4===0&&files[i/4-1]){const f=files[i/4-1];$('#scl').insertAdjacentHTML('beforeend',`<li><span>${f[0]}</span><b>${f[1]}</b></li>`)}if(i>=20){clearInterval(iv);$('#scs').textContent='Quét hoàn tất';$('#swr').hidden=false}},140)},300);
+    }
+    $('#site').appendChild(a);
+    $('#ch').innerHTML=L.ch.map((c,i)=>`<button data-i="${i}">${esc(c.l)}</button>`).join('');
+    $('#ch').onclick=e=>{const b=e.target.closest('button');if(b)choose(L.ch[b.dataset.i])};scroll();
+    $('#xbtn')?.addEventListener('click',()=>choose({l:'Bấm nút đỏ đóng cửa sổ cảnh báo',type:'refuse'}));
+    $('#jok')?.addEventListener('click',()=>$('#jsd')?.remove());
+  }
+  cur.t0=performance.now();cur.ready=true;setTools(true);
+  if(L.timer)startTimer(Math.round(L.timer*DF.t));
+}
+
+function setTools(on){document.querySelectorAll('#tools button').forEach(b=>b.disabled=!on)}
+function scroll(){const m=$('#msgs');if(m)m.scrollTop=m.scrollHeight}
+function avatar(){const w=cur.s.who;return `<div class="sm" style="background:${w.bg}">${w.ini}</div>`}
+
+async function typing(){
+  const r=document.createElement('div');r.className='row';r.innerHTML=`${avatar()}<div class="typing th"><i></i><i></i><i></i></div>`;
+  $('#msgs').appendChild(r);scroll();await sleep(650+Math.random()*500);r.remove();
+}
+
+function add(m,me){
+  const zl=cur.s.app==='zalo';
+  const r=document.createElement('div');r.className='row'+(me?' me-row':'');
+  let h=m.t?esc(m.t):'';
+  if(m.link){const k=m.link;
+    h+=(h?'<br>':'')+`<span class="lnk" tabindex="0" role="link">${esc(k.text)}</span>`+
+     `<div class="lcard"><div class="lim" style="background:${k.bg}">${k.im}</div><div class="lt"><b>${esc(k.title)}</b><span style="color:#65676b">${esc(k.dom)}</span></div></div>`}
+  if(m.doc)h+=`<div class="doc">${esc(m.doc)}</div>`;
+  if(m.pic)h+=`<div class="pic" style="background:${m.pbg}">${m.pic}</div>`;
+  if(zl)h+=`<span class="tm">${clock()}</span>`;
+  const bare=!m.t&&!m.link&&m.pic;
+  r.dataset.who=me?'me':'th';
+  r.innerHTML=(me?'':avatar())+`<div class="m ${me?'me':'th'}" ${bare?'style="padding:0;background:none;border:0;box-shadow:none"':''}>${h}</div>`;
+  const box=$('#msgs'),prev=box.lastElementChild;
+  if(prev&&prev.dataset.who===r.dataset.who){
+    if(zl){prev.querySelector('.tm')?.remove();const a=r.querySelector('.sm');if(a)a.style.visibility='hidden'}
+    else{const a=prev.querySelector('.sm');if(a)a.style.visibility='hidden'}
+  }
+  box.querySelector('.seen')?.remove();
+  box.appendChild(r);
+  if(me){const s=document.createElement('div');s.className='seen';if(zl)s.textContent='Đã nhận';else{s.style.background=cur.s.who.bg;s.title='Đã xem'}box.appendChild(s)}
+  if(!zl)regroup();
+  scroll();
+  r.querySelectorAll('.lnk,.lcard').forEach(a=>bindLink(a,m.link));
+}
+
+function regroup(){
+  let run=[];
+  const flush=()=>{run.forEach((r,i)=>{const b=r.querySelector('.m');b.classList.remove('g1','g2','g3');if(run.length>1)b.classList.add(i===0?'g1':i===run.length-1?'g3':'g2');r.classList.toggle('gs',i===0)});run=[]};
+  for(const r of $('#msgs').children){if(r.dataset.who&&(!run.length||run[0].dataset.who===r.dataset.who))run.push(r);else{flush();if(r.dataset.who)run.push(r)}}
+  flush();
+}
+function bindLink(a,link){
+  let hoverT=null;
+  const peek=()=>{const u=$('#urlbar');u.textContent='🔗 Đích thật: '+link.real;u.style.display='block'};
+  const hide=()=>{$('#urlbar').style.display='none'};
+  a.addEventListener('mouseenter',()=>{peek();hoverT=setTimeout(()=>cur.ready&&cur.ver.add('preview'),600)});
+  a.addEventListener('mouseleave',()=>{clearTimeout(hoverT);hide()});
+  a.addEventListener('focus',()=>{peek();cur.ready&&cur.ver.add('preview')});
+  a.addEventListener('blur',hide);
+  a.addEventListener('touchstart',()=>{lp=setTimeout(()=>{lp='held';peek();cur.ready&&cur.ver.add('preview');setTimeout(hide,3500)},450)},{passive:true});
+  a.addEventListener('touchend',e=>{if(lp==='held')e.preventDefault();else clearTimeout(lp);setTimeout(()=>lp=null,50)});
+  a.addEventListener('contextmenu',e=>e.preventDefault());
+  a.addEventListener('click',()=>{if(lp==='held')return;hide();choose({l:'Bấm vào đường link',type:'land',land:link.land})});
+  a.addEventListener('keydown',e=>{if(e.key==='Enter')a.click()});
+}
+
+function startTimer(sec){
+  let left=sec;
+  const f=()=>{const el=$('#timer');if(el)el.textContent='⏳ '+String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0')};f();
+  tick=setInterval(()=>{left--;f();if(left<=0){stopTimer();cur.timeout=true;finish('safe','Hết giờ mà… chẳng có gì xảy ra! Đồng hồ đếm ngược chỉ là chiêu tạo áp lực. Em đã bình tĩnh không làm theo, rất tốt.')}},1000);
+}
+function stopTimer(){clearInterval(tick);tick=null;const t=$('#timer');if(t){t.style.animation='none';t.style.opacity=.4;t.removeAttribute('id')}}
+function lat(){const x=(performance.now()-cur.t0)/1000;if(cur.first===null)cur.first=x;return x}
+
+async function choose(c){
+  if(!cur.ready||cur.out)return;
+  cur.ready=false;setTools(false);closeSheet();
+  const L=cur.s.levels[cur.lv],x=lat();
+  cur.dec.push({lv:cur.lv+1,c:c.l,t:x});
+  const quick=L.timer&&x<4;
+  if(cur.s.app!=='browser'){$('#ch').innerHTML='';if(c.r)add({t:c.r},true)}
+  if(c.type==='fall'){stopTimer();cur.fellLv=cur.lv+1;if(quick)cur.impulsive=true;await sleep(700);return finish('fall',c.note||`Em đã chọn: “${c.l}”.`)}
+  if(c.type==='land'||c.type==='dl'){if(quick)cur.impulsive=true;cur.pendLv=cur.lv+1;await sleep(c.r?900:300);stopTimer();return c.type==='dl'?download():land(c.land)}
+  stopTimer();
+  if(c.type==='refuse'&&cur.lv+1<cur.s.levels.length){await sleep(800);return play(cur.lv+1)}
+  await sleep(700);finish('safe',c.res||'Em đã không làm theo kẻ gian.');
+}
+
+function tool(id){
+  if(!cur.ready||cur.out)return;
+  const t=cur.s.tools.find(x=>x.id===id);
+  cur.ver.add('call');
+  choose({l:t.l,type:'safe',res:t.res});
+}
+
+function info(kind){
+  if(!cur.ready||cur.out)return;
+  cur.ver.add(kind);lat();
+  const s=cur.s,w=s.who;
+  $('#sheet').innerHTML=(w&&kind==='sender'?`<div class="pav" style="background:${w.bg}">${w.ini}</div><h3>${esc(w.name)}</h3>`:'<h3>🔒 Thông tin trang web</h3>')+`<ul>${s.info.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><button id="shx">Đóng</button>`;
+  $('#sheet').classList.add('on');$('#shx').onclick=closeSheet;$('#shx').focus();
+}
+function closeSheet(){$('#sheet')?.classList.remove('on')}
+
+/* ---------- fake destination pages ---------- */
+const LAND={
+ portal:{url:'solienlac-xacthuc.xyz/mo-khoa',info:['Địa chỉ trang: solienlac-xacthuc.xyz','Đuôi .xyz rẻ tiền, đăng ký 3 ngày trước, không phải tên miền của trường hay ngành giáo dục','Trang không có ổ khóa bảo mật (không dùng https)','Giao diện chép lại cho giống cổng thông tin thật để đánh lừa'],sms:'[SLLDT] Ma OTP cua ban la 481937. Ma co hieu luc trong 60 giay. TUYET DOI KHONG chia se ma nay cho bat ky ai, ke ca giao vien.',html:`<div class="pt">
+   <div class="pth"><span class="crest"><svg viewBox="0 0 40 40"><path d="M20 3 35 9v10c0 9-6.4 15.6-15 18C11.4 34.6 5 28 5 19V9z" fill="#fff"/><path d="M20 6.5 32 11.3V19c0 7.3-5 12.6-12 14.7C13 31.6 8 26.3 8 19v-7.7z" fill="#c8102e"/><path d="M12 15.5c3-1.2 5.7-1 8 .7 2.3-1.7 5-1.9 8-.7v10c-3-1.2-5.7-1-8 .7-2.3-1.7-5-1.9-8-.7z" fill="#fff"/><path d="M20 16.2v10.2" stroke="#c8102e" stroke-width="1"/><path d="M20 9.5l.9 1.9 2 .2-1.5 1.4.4 2-1.8-1-1.8 1 .4-2-1.5-1.4 2-.2z" fill="#ffd23f"/></svg></span>
+    <div><small>HỆ THỐNG QUẢN LÝ GIÁO DỤC</small><b>SỔ LIÊN LẠC ĐIỆN TỬ</b></div></div>
+   <div class="ptn">Thông báo: Hệ thống nâng cấp bảo mật, yêu cầu toàn bộ tài khoản xác thực lại trước 17h00 hôm nay.</div>
+   <div class="ptc">
+    <div class="ptl"><svg viewBox="0 0 24 24" fill="none" stroke="#c8102e" stroke-width="2" stroke-linecap="round"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5M12 14.5v2.5"/></svg></div>
+    <h3>Tài khoản tạm thời bị khóa</h3>
+    <p>Phát hiện đăng nhập bất thường. Vui lòng xác thực để mở khóa tài khoản.</p>
+    <div class="pti"><div><span>Học sinh</span><b>Ng••• T••• A••</b></div><div><span>Lớp</span><b>9A</b></div><div><span>Mã học sinh</span><b>9A-0217</b></div></div>
+    <label>Nhập mã OTP gồm 6 chữ số đã gửi tới số <b>09•• ••• 2•8</b></label>
+    <div class="otp">${'<div data-trap tabindex="0" role="textbox" aria-label="Ô mã OTP"></div>'.repeat(6)}</div>
+    <div class="ptr">Không nhận được mã? <span id="rs">Gửi lại sau 00:59</span></div>
+    <button data-trap class="ptb">Xác thực &amp; mở khóa</button>
+    <p class="ptw">⚠ Nếu không xác thực, tài khoản và học bạ điện tử sẽ bị xóa vĩnh viễn.</p>
+   </div>
+   <div class="ptf">© Hệ thống quản lý giáo dục · Hỗ trợ: 1900 xxxx<br>Phiên bản 4.2.1</div></div>`,note:'Em đã bắt đầu nhập mã OTP vào trang giả mạo. Mã OTP trong tin nhắn còn ghi rõ: “TUYỆT ĐỐI KHÔNG chia sẻ mã này cho bất kỳ ai”.'},
+ social:{url:'facebo0k.com/login',info:['Địa chỉ trang: facebo0k.com — chữ “o” thứ hai là SỐ 0','Đây là tên miền nhái, không phải trang mạng xã hội thật','Tên miền này mới đăng ký 5 ngày trước','Kẻ gian chọn tên gần giống để em nhìn lướt không nhận ra'],html:`<div style="padding:18px 20px 24px;background:linear-gradient(#f2f6fc,#fff 40%);min-height:100%;font-family:-apple-system,Helvetica,Arial,sans-serif;color:#1c1e21;display:flex;flex-direction:column">
+   <div style="text-align:center;color:#65676b;font-size:14px">Tiếng Việt</div>
+   <div style="width:64px;height:64px;border-radius:50%;background:#0866ff;margin:26px auto 34px;display:grid;place-items:center;color:#fff;font:800 46px/1 Helvetica,Arial,sans-serif;padding-bottom:4px">k</div>
+   <div class="fld" data-trap tabindex="0" role="textbox" style="border-radius:12px;margin:0 0 10px">Số di động hoặc email</div>
+   <div class="fld" data-trap tabindex="0" role="textbox" style="border-radius:12px;margin:0 0 12px">Mật khẩu</div>
+   <button data-trap style="width:100%;background:#0866ff;color:#fff;font-weight:600;font-size:16px;border-radius:22px">Đăng nhập</button>
+   <p style="text-align:center;font-size:15px;margin:14px 0;font-weight:500">Bạn quên mật khẩu ư?</p>
+   <div style="flex:1;min-height:24px"></div>
+   <button data-trap style="width:100%;background:transparent;color:#0866ff;border:1px solid #0866ff;font-weight:600;font-size:16px;border-radius:22px">Tạo tài khoản mới</button>
+   <div style="text-align:center;color:#65676b;font-size:14px;font-weight:600;margin-top:14px;letter-spacing:.3px">ketnoi</div></div>`,note:'Em đã bắt đầu nhập tài khoản vào trang đăng nhập giả mạo.'},
+ bank:{url:null,near:'Em đã mở app ngân hàng nhưng kịp hủy giao dịch trước khi xác nhận.',html:`<div class="nb" id="bk1">
+   <div class="nbh"><span data-back class="bx" role="button" tabindex="0" aria-label="Quay lại">‹</span><b>Chuyển tiền</b><span class="bx">⌂</span></div>
+   <div class="nbc"><div class="lbl">Tài khoản nguồn</div><div class="acc"><span class="lg">NS</span><div><b>0123 •••• 2468</b><small>Số dư khả dụng: <b>312.000</b> VND</small></div></div></div>
+   <div class="nbc"><div class="lbl">Người nhận</div><div class="acc"><span class="lg" style="background:#eef2fb;color:#3c4a66">T</span><div><b>NGUYEN VAN T</b><small>0xxx 8888 xxx · Tài khoản cá nhân</small></div></div>
+    <div class="warn"><b>Cảnh báo</b>Tài khoản nhận đã bị nhiều người báo cáo có dấu hiệu lừa đảo. Hãy kiểm tra kỹ trước khi chuyển.</div></div>
+   <div class="nbc"><div class="lbl">Số tiền</div><div class="amt">50.000 <span>VND</span></div><small class="g">Năm mươi nghìn đồng</small>
+    <div class="ln"><span>Nội dung</span><b>ung ho be Na</b></div><div class="ln"><span>Phí giao dịch</span><b style="color:#0f9d58">Miễn phí</b></div></div>
+   <div class="nbf"><button data-next class="bp">Tiếp tục</button><button data-back class="bs">Hủy giao dịch</button></div></div>
+  <div class="nb" id="bk2" hidden>
+   <div class="nbh"><span class="bx"></span><b>Xác thực giao dịch</b><span class="bx"></span></div>
+   <div class="pin"><div class="sh">🔐</div><b>Nhập mã PIN Smart OTP</b><p>Xác nhận chuyển <b>50.000 VND</b> tới <b>NGUYEN VAN T</b></p><div class="dots6"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+   <div class="kp">${[1,2,3,4,5,6,7,8,9,'',0,'⌫'].map(k=>k===''?'<span></span>':`<button data-trap>${k}</button>`).join('')}</div>
+   <div style="padding:0 16px 14px"><button data-back class="bs">Hủy giao dịch</button></div></div>`,note:'Em đã nhập mã PIN Smart OTP, xác nhận chuyển tiền vào tài khoản cá nhân của kẻ gian.'}
+};
+
+function land(key){
+  const p=LAND[key];
+  const bar=p.url?`<div class="mb"><span class="x" data-back aria-label="Đóng trang" role="button" tabindex="0">✕</span><span class="addr" data-url tabindex="0" role="button">${DF.lock?'<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#5f6368" stroke-width="2.4" style="vertical-align:-1px"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>':'<i>⚠</i>'} ${p.url}</span><span>⋮</span></div>`:'';
+  $('#view').className='view';
+  $('#view').innerHTML=`${bar}<div class="page">${p.html}</div>`;
+  if(!DF.warn)$('#view .warn')?.remove();
+  if(p.url)cur.s=Object.assign({},cur.s,{info:(DF.lock?['Có ổ khóa https chỉ có nghĩa là kết nối được mã hóa, KHÔNG có nghĩa trang này là thật']:[]).concat(p.info||[`Địa chỉ trang: ${p.url}`,'Trang KHÔNG có ổ khóa bảo mật, tên miền lạ vừa đăng ký','Giao diện được chép lại cho giống trang thật để đánh lừa','Trang thật không bao giờ có tên miền như thế này'])});
+  landed(p.note,p.near);
+  if(p.sms){
+    const n=document.createElement('div');n.className='noti';
+    n.innerHTML=`<span class="ic"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 4c5 0 9 3.2 9 7.2s-4 7.2-9 7.2c-1 0-2-.1-2.9-.4-1.2 1-2.8 1.6-4.6 1.7.8-.8 1.3-1.7 1.5-2.7C4.3 15.7 3 13.6 3 11.2 3 7.2 7 4 12 4Z"/></svg></span><div style="flex:1"><div class="hdl"><span>TIN NHẮN</span><span>bây giờ</span></div><b>SLLDT</b>${esc(p.sms)}</div>`;
+    ($('#dev .scr')||$('#dev')).appendChild(n);n.onclick=()=>n.classList.remove('on');
+    setTimeout(()=>n.classList.add('on'),900);setTimeout(()=>n.classList.remove('on'),8000);
+    let left=59;cur.iv=setInterval(()=>{left--;const r=$('#rs');if(!r||left<0)return clearInterval(cur.iv);r.textContent=left?'Gửi lại sau 00:'+String(left).padStart(2,'0'):'Gửi lại mã'},1000);
+  }
+}
+function download(){
+  const d=document.createElement('div');d.className='dl';
+  d.innerHTML=`<b>Tệp đã tải xuống gần đây</b><div class="f"><i></i><div><b>FixSecurity_Update.exe</b><br><span style="color:#ff8a7a">Loại tệp này có thể gây hại cho máy tính</span></div></div><div class="bt"><button data-back>Xóa</button><button data-trap>Vẫn mở tệp</button></div>`;
+  $('#site').appendChild(d);
+  landed('Em đã mở tệp FixSecurity_Update.exe. Đây là mã độc.');
+}
+function landed(note,near){
+  cur.landed=true;bindFrame();
+  cur.t0=performance.now();cur.ready=true;setTools(true);
+  const v=$('#dev');
+  v.querySelectorAll('[data-trap]').forEach(e=>{const go=()=>{if(!cur.ready)return;e.classList.add('focus');cur.ready=false;cur.fellLv=cur.pendLv;cur.dec.push({lv:cur.pendLv,c:'Nhập / xác nhận trên trang giả',t:(performance.now()-cur.t0)/1000});setTimeout(()=>finish('fall',note),450)};e.addEventListener('click',go);e.addEventListener('keydown',k=>{if(k.key==='Enter'||k.key===' ')go()})});
+  v.querySelectorAll('[data-next]').forEach(e=>e.addEventListener('click',()=>{if(!cur.ready)return;cur.dec.push({lv:cur.pendLv,c:'Bấm Tiếp tục chuyển tiền',t:(performance.now()-cur.t0)/1000});$('#bk1').hidden=true;$('#bk2').hidden=false}));
+  v.querySelectorAll('[data-back]').forEach(e=>{const go=()=>{if(!cur.ready)return;cur.ready=false;cur.dec.push({lv:cur.pendLv,c:'Thoát khỏi trang giả',t:(performance.now()-cur.t0)/1000});finish('near',near||'Em đã mở trang giả nhưng kịp dừng lại trước khi nhập hay xác nhận gì.')};e.addEventListener('click',go);e.addEventListener('keydown',k=>{if(k.key==='Enter')go()})});
+}
+
+/* ---------- scoring & feedback ---------- */
+function risk(c){
+  const v=[...c.ver].filter(x=>x!=='call').length;
+  let r;
+  if(c.out==='fall'){r=(c.fellLv===1?100:85)-5*v+(c.impulsive?10:0);r=Math.max(60,Math.min(100,r))}
+  else if(c.out==='near'){r=Math.max(35,50-5*v+(c.impulsive?10:0))}
+  else{r=c.timeout?20:(c.lv===0?10:30);if(c.ver.has('call'))r-=5;r=Math.max(0,r-5*v)}
+  return r;
+}
+
+async function finish(out,note){
+  if(cur.out)return;clearInterval(cur.iv);cur.out=out;cur.ready=false;stopTimer();setTools(false);
+  const s=SC.find(x=>x.id===cur.s.id),r=risk(cur);
+  const rec={id:s.id,bias:s.bias,out,lv:cur.lv+1,first:cur.first,dec:cur.dec,ver:[...cur.ver],impulsive:cur.impulsive,timeout:cur.timeout,risk:r};
+  rec.diff=diff;rec.at=Date.now();results.push(rec);hist[s.id]=rec;LS.set('lcs-hist',hist);
+  await sleep(500);
+  const last=qi===queue.length-1;
+  const V={fall:['Em đã mắc bẫy','bad'],near:['Suýt mắc bẫy','near'],safe:['An toàn!','good']}[out];
+  $('#mbox').innerHTML=`<div class="verdict ${V[1]}">${V[0]}</div><p>${esc(note)}</p>
+   ${out==='fall'?`<p class="small">Nếu đây là thật: ${FALLNOTE[s.id]}</p>`:''}
+   ${out==='near'?'<p class="small">Mở link lạ đã là rủi ro: trang giả có thể tự tải mã độc hoặc ghi lại thiết bị của em. Lần sau hãy xem link thật trước khi bấm.</p>':''}
+   ${cur.impulsive?'<p class="bad"><b>Phản ứng bốc đồng:</b> em quyết định dưới 4 giây khi đang bị đếm ngược.</p>':''}
+   <div class="kv"><div><span class="small">Thời gian phản ứng</span><b>${cur.first==null?'—':cur.first.toFixed(1)+' giây'}</b></div><div><span class="small">Điểm rủi ro</span><b class="${r>=50?'bad':'good'}">${r}/100</b></div>
+   <div><span class="small">Hành vi kiểm tra</span><b style="font-size:15px">${rec.ver.length?rec.ver.map(v=>VLABEL[v]).join(', '):'Không có'}</b></div><div><span class="small">Mức leo thang</span><b style="font-size:15px">${cur.lv?'Cấp 2: kẻ gian đã đe dọa / đưa bằng chứng giả':'Cấp 1'}</b></div></div>
+   <b>Dấu hiệu cần nhận biết</b><ul>${s.signs.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+   <button class="pri" id="next">${last?'Xem kết quả':'Tình huống tiếp theo'}</button>`;
+  $('#modal').classList.add('on');$('#next').focus();
+  $('#next').onclick=()=>{$('#modal').classList.remove('on');if(last){if(location.hash==='#results')route();else location.hash='results'}else{qi++;run()}};
+}
+
+function radar(svg,vals,labels,colors){
+  const W=svg.clientWidth||400,c=W/2,nar=true,R=W/2-44,n=vals.length,fs=W<400?13:14;
+  const pt=(i,v)=>{const a=-Math.PI/2+i*2*Math.PI/n;return[c+Math.cos(a)*R*v,c+Math.sin(a)*R*v]};
+  let g='';
+  for(const k of[.25,.5,.75,1])g+=`<polygon points="${vals.map((_,i)=>pt(i,k).join(',')).join(' ')}" fill="none" stroke="var(--line)"/>`;
+  vals.forEach((_,i)=>{const[x,y]=pt(i,1);g+=`<line x1="${c}" y1="${c}" x2="${x}" y2="${y}" stroke="var(--line)"/>`});
+  g+=`<polygon points="${vals.map((v,i)=>pt(i,Math.max(v??0,2)/100).join(',')).join(' ')}" style="fill:color-mix(in srgb,var(--acc) 18%,transparent);stroke:var(--acc)" stroke-width="2.5"/>`;
+  vals.forEach((v,i)=>{const[x,y]=pt(i,Math.max(v??0,2)/100);if(v!=null)g+=`<circle cx="${x}" cy="${y}" r="6" fill="${colors[i]}" stroke="var(--paper)" stroke-width="2"/>`;
+    let[lx,ly]=pt(i,1.1),hz=Math.abs(lx-c)>=4,an=!hz?'middle':lx>c?'start':'end',dy=!hz?(ly<c?-10:6):-6;if(nar&&hz){an=lx>c?'end':'start';lx=lx>c?W-2:2;dy=-30}else if(nar&&!hz){[lx,ly]=pt(i,1.06)}g+=`<text x="${lx}" y="${ly+dy}" text-anchor="${an}" dominant-baseline="middle" font-size="${fs}" font-weight="700" fill="currentColor">${labels[i]}</text><text x="${lx}" y="${ly+dy+17}" text-anchor="${an}" font-size="13" fill="var(--mut)">${v==null?'chưa chơi':v}</text>`});
+  svg.setAttribute('viewBox',`0 0 ${W} ${W}`);svg.innerHTML=g;
+}
+
+function showResults(){
+  const data=results.length?results:SC.map(x=>hist[x.id]).filter(Boolean);
+  if(!data.length){$('#resWrap').innerHTML=`<div class="wrap empty"><h1>Chưa có kết quả</h1><p>Chơi ít nhất một tình huống để xem bản đồ điểm yếu của em.</p><a href="#play"><button class="pri" type="button" tabindex="-1">Chọn tình huống</button></a></div>`;return}
+  const avg=Math.round(data.reduce((a,r)=>a+r.risk,0)/data.length),safe=100-avg;
+  const worst=[...data].sort((a,b)=>b.risk-a.risk)[0],wsc=SC.find(x=>x.id===worst.id);
+  const fell=data.filter(r=>r.out==='fall').length,ok=data.filter(r=>r.out==='safe').length;
+  const lvl=safe>=80?'Lá chắn vững vàng':safe>=55?'Khá an toàn, còn kẽ hở':'Dễ bị thao túng';
+  const gc=safe>=80?'#22c55e':safe>=55?'#f59e0b':'#ef4444',C=2*Math.PI*60;
+  const when=new Date(Math.max(...data.map(r=>r.at||0))||Date.now());
+  const dname=(DIFF[data[data.length-1].diff]||DF).name;
+  const latest=id=>results.find(r=>r.id===id)||hist[id];
+  const fmt=t=>t==null?'—':t.toFixed(1)+' giây';
+  $('#resWrap').innerHTML=`<div class="wrap"><div class="sheet-r">
+    <div class="rhd"><div><h1>Phiếu kết quả</h1><p class="small" style="margin:0">Lá chắn số · Bài thực hành an toàn số</p></div></div>
+    <dl class="idg"><div><dt>Học sinh</dt><dd>${esc(player||'Học sinh')}</dd></div><div><dt>Ngày làm bài</dt><dd>${when.toLocaleDateString('vi-VN')}, ${when.toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'})}</dd></div><div><dt>Cấp độ</dt><dd>${dname}</dd></div><div><dt>Số tình huống</dt><dd>${data.length}/${SC.length}</dd></div></dl>
+    <div class="sum"><div>
+      <span class="small">Chỉ số an toàn tổng</span>
+      <div class="score">${safe}<small> /100</small></div>
+      <div class="rate" style="color:${safe>=80?'var(--ok)':safe>=55?'var(--warn)':'var(--red)'}">${lvl}</div>
+      <div class="scale" role="img" aria-label="Thang đánh giá: dưới 55 dễ bị thao túng, 55 đến 79 khá an toàn, từ 80 vững vàng"><i style="left:${safe}%"></i></div>
+      <div class="scl"><span>Dễ bị thao túng</span><span>Khá an toàn</span><span>Vững vàng</span></div>
+      <p style="margin-top:18px">Em an toàn ở <b>${ok}/${data.length}</b> tình huống, mắc bẫy <b>${fell}</b> lần. Kiểu thao túng em dễ bị tác động nhất là <b>${worst.bias}</b>.</p></div>
+     <figure class="rf"><svg id="radar" role="img" aria-label="Biểu đồ radar điểm dễ tổn thương"></svg><figcaption class="cap"><b>Hình 1.</b> Điểm dễ tổn thương theo bốn kiểu thao túng. Càng xa tâm, càng dễ bị lừa.</figcaption></figure></div>
+    <h2><span class="no">1.</span>Điểm dễ tổn thương</h2>
+    <table class="tb"><thead><tr><th>Kiểu thao túng</th><th class="hm" style="width:40%">Mức độ</th><th style="text-align:right">Điểm</th><th>Kết quả</th></tr></thead><tbody>
+     ${SC.map(x=>{const r=latest(x.id);return `<tr><td><i class="mk" style="background:${x.color}"></i>${x.bias}</td><td class="hm" style="vertical-align:middle"><div class="bar"><i style="width:${r?Math.max(r.risk,2):0}%;background:${x.color}"></i></div></td><td class="n">${r?r.risk:'—'}</td><td><span class="badge ${r?OL[r.out][1]:'none'}">${r?OL[r.out][0]:'Chưa làm'}</span></td></tr>`}).join('')}</tbody></table>
+    <p class="cap"><b>Bảng 1.</b> Điểm 0–100, càng cao càng dễ bị lừa bằng kiểu thao túng đó.</p>
+    <h2><span class="no">2.</span>Nhận xét</h2>
+    <div class="weak"><h3>${wsc.bias} <span style="font-weight:400;color:var(--mut)">(${wsc.en})</span></h3><p>${ADVICE[worst.id]}</p><button class="pri" id="train" type="button">Luyện lại tình huống này</button></div>
+    <h2><span class="no">3.</span>Chi tiết từng tình huống</h2>
+    <div class="det">${data.map(r=>{const x=SC.find(y=>y.id===r.id);return `<div class="dc"><div class="h"><b>${SC.indexOf(x)+1}. ${x.bias}</b><span class="badge ${OL[r.out][1]}">${OL[r.out][0]} · rủi ro ${r.risk}</span></div>
+      <div class="facts"><span>Phản ứng đầu: ${fmt(r.first)}${r.impulsive?' (bốc đồng)':''}</span><span>Kiểm tra: ${r.ver.length?r.ver.map(v=>VLABEL[v].toLowerCase()).join(', '):'không'}</span><span>Leo thang cấp ${r.lv}</span>${r.timeout?'<span>Để đồng hồ hết giờ</span>':''}</div>
+      <ol class="tl">${r.dec.map((d,i)=>`<li class="${i===r.dec.length-1?{fall:'f',near:'n',safe:'s'}[r.out]:''}">${esc(d.c.replace(/^\p{Extended_Pictographic}\uFE0F?\s*/u,''))} <small>· cấp ${d.lv} · ${d.t.toFixed(1)} giây</small></li>`).join('')||'<li class="s">Không thao tác, để đồng hồ hết giờ</li>'}</ol></div>`}).join('')}</div>
+    <div class="act"><button class="pri" id="again" type="button">Làm lại cả 4 tình huống</button><a href="#play"><button class="sec" type="button" tabindex="-1">Chọn cấp độ khác</button></a><button class="sec" id="copy" type="button">Sao chép kết quả (dán vào Excel)</button><span class="small" id="copied" aria-live="polite"></span></div>
+   </div></div>`;
+  const draw=()=>radar($('#radar'),SC.map(x=>latest(x.id)?.risk??null),SC.map(x=>x.bias),SC.map(x=>x.color));
+  const ro=new ResizeObserver(draw);ro.observe($('#radar'));
+  $('#again').onclick=()=>start(SC.map((_,i)=>i));
+  $('#train').onclick=()=>start([SC.indexOf(wsc)]);
+  $('#copy').onclick=async()=>{
+    const rows=[['Học sinh','Cấp độ','Tình huống','Thiên kiến','Kết quả','Cấp leo thang','Phản ứng đầu (giây)','Bốc đồng','Hành vi kiểm tra','Điểm rủi ro']]
+     .concat(data.map(r=>[player,(DIFF[r.diff]||DF).name,SC.findIndex(x=>x.id===r.id)+1,r.bias,OL[r.out][0],r.lv,r.first==null?'':r.first.toFixed(1),r.impulsive?'Có':'Không',r.ver.map(v=>VLABEL[v]).join('; '),r.risk]));
+    try{await navigator.clipboard.writeText(rows.map(r=>r.join('\t')).join('\n'));$('#copied').textContent='Đã sao chép.'}catch{$('#copied').textContent='Trình duyệt chặn sao chép.'}
+  };
+}
+route();
+}
+</script>
+</body>
+</html>
