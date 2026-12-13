@@ -1,6 +1,6 @@
 # Lá chắn số
 
-Học liệu số về an toàn trên không gian mạng cho học sinh. Học sinh trải nghiệm 7 tình huống (12 ở cấp cao nhất) lừa đảo trực tuyến trong giao diện giống ứng dụng thật. Trò chơi đo thời gian phản ứng, hành vi kiểm tra, mức leo thang rồi lập phiếu kết quả.
+Học liệu số về an toàn trên không gian mạng cho học sinh. Học sinh trải nghiệm 8 tình huống (15 ở cấp cao nhất, cùng một tình huống nối tiếp khi mắc bẫy) lừa đảo trực tuyến trong giao diện giống ứng dụng thật. Trò chơi đo thời gian phản ứng, hành vi kiểm tra, mức leo thang rồi lập phiếu kết quả.
 
 **Dùng thử:** https://sucalb.github.io/la-chan-so/
 
@@ -20,8 +20,8 @@ Học liệu số về an toàn trên không gian mạng cho học sinh. Học s
 ## Ba cấp độ
 
 - **Cơ bản:** dấu hiệu dễ thấy, có gợi ý, đồng hồ dài hơn.
-- **Thử thách:** tên miền nghe giống thật, lời lẽ lịch sự, không gợi ý. Mở thêm 2 tình huống.
-- **Chuyên gia:** tài khoản người quen bị chiếm, video giả, link ghép tên miền thật, trang giả có ổ khóa https. Mở thêm 2 tình huống nữa.
+- **Thử thách:** tên miền nghe giống thật, lời lẽ lịch sự, không gợi ý, thanh địa chỉ dài bị cắt như trên điện thoại. Mở thêm 5 tình huống.
+- **Chuyên gia:** tài khoản người quen bị chiếm, video giả, link ghép tên miền thật, trang giả có ổ khóa https, tên miền dùng chữ cái nước ngoài nhìn giống hệt chữ thật. Mở thêm 2 tình huống nữa.
   Bề ngoài không còn gì sai (không chữ in hoa, không lời quát, thông tin người gửi trông bình thường): dấu hiệu duy nhất là điều kẻ gian yêu cầu em làm.
 
 ## Khó đoán như thật
@@ -32,6 +32,11 @@ Học liệu số về an toàn trên không gian mạng cho học sinh. Học s
 - **Tài khoản bị chiếm có sẵn lịch sử trò chuyện:** khung chat với bạn thân, cô chủ nhiệm, lớp trưởng hiện cả tin nhắn thật mấy hôm trước, rồi tin lừa nối tiếp đúng giọng (cả tin thật và tin giả đều có lịch sử, nên không phân biệt được bằng cách đó).
 - **Tin nhắn mạo danh ngân hàng (từ cấp Thử thách):** tin giả mang tên “NganHangNS” nằm ngay dưới các tin báo số dư thật trong cùng luồng SMS.
 - **Trang giả lấy mã theo thời gian thực:** trang đăng nhập giả lấy mật khẩu, rồi đòi mã OTP vừa gửi về máy (tin OTP ghi rõ “đăng ký trên thiết bị mới”), báo “Đăng nhập thành công” và hiện số dư như thật. Học sinh chỉ biết mình mắc bẫy khi xem phân tích. Thoát sau khi đã nhập mật khẩu vẫn tính là mắc bẫy. Các ô nhập chỉ là hình vẽ, không nhận và không gửi dữ liệu nào.
+- **Nhóm lớp có lượt thích, bình luận giả:** tài khoản một bạn bị chiếm gửi link “bình chọn” vào nhóm lớp, ngay sau đó các nick clone mang tên bạn cùng lớp hô “bầu rồi” và thả tim.
+- **Bị làm phiền khi đang bận (từ cấp Thử thách):** đang làm bài kiểm tra online có đếm giờ, thông báo xin mã và tin nhắn mã liên tục bật lên.
+- **Lừa đảo kéo dài nhiều ngày (từ cấp Thử thách):** người lạ làm quen, gửi đề, tặng thẻ cào suốt một tuần rồi mới nhờ mượn tài khoản ngân hàng để nhận tiền hộ.
+- **Lừa lần hai sau khi mắc bẫy:** mắc bẫy ở bất kỳ tình huống nào thì ngay sau đó có một “trung tâm hỗ trợ nạn nhân” nhắn hứa lấy lại tiền, đòi phí hoặc mã OTP.
+- **Tên miền bị cắt và tên miền đồng hình:** bấm thanh địa chỉ để xem địa chỉ đầy đủ, phần tên miền thật được tô màu, và tên mà máy tính đọc thật (xn--…) khi tên miền dùng chữ cái nước ngoài.
 
 ## Dành cho giáo viên
 
